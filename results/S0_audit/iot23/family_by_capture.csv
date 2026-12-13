@@ -1,0 +1,8 @@
+,CTU-Honeypot-Capture-4-1,CTU-Honeypot-Capture-5-1,CTU-IoT-Malware-Capture-1-1,CTU-IoT-Malware-Capture-17-1,CTU-IoT-Malware-Capture-20-1,CTU-IoT-Malware-Capture-21-1,CTU-IoT-Malware-Capture-3-1,CTU-IoT-Malware-Capture-33-1,CTU-IoT-Malware-Capture-34-1,CTU-IoT-Malware-Capture-35-1,CTU-IoT-Malware-Capture-36-1,CTU-IoT-Malware-Capture-39-1,CTU-IoT-Malware-Capture-42-1,CTU-IoT-Malware-Capture-43-1,CTU-IoT-Malware-Capture-44-1,CTU-IoT-Malware-Capture-48-1,CTU-IoT-Malware-Capture-49-1,CTU-IoT-Malware-Capture-52-1,CTU-IoT-Malware-Capture-60-1,CTU-IoT-Malware-Capture-7-1,CTU-IoT-Malware-Capture-8-1,CTU-IoT-Malware-Capture-9-1,Somfy-01
+benign,452,1374,469275,31438,3193,3272,4536,1380791,1923,8262389,2663,1943,4420,17415523,211,3734,3665,1794,2476,75955,2181,22548,130
+scanning,0,0,539465,27311187,0,0,145597,39459055,122,0,0,19997492,0,32092509,0,3387007,5404959,19779564,0,0,0,6355745,0
+botnet_c2,0,0,8,13662049,0,0,8,13614745,6706,93,13642432,375,3,7426164,25,845,1923,20,95,11339175,8222,0,0
+ddos,0,0,0,13655172,0,0,0,0,14394,2185302,0,0,0,65803,1,0,0,0,3578457,39584,0,0,0
+UNMAPPED,0,0,0,5,16,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+other,0,0,0,4,0,0,5962,0,0,3,3,190,0,0,0,2752,0,0,0,0,0,0,0
+malware,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,14,0,0,0,0,0,0

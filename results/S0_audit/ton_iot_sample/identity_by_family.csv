@@ -1,0 +1,10 @@
+family,flows,src_ips,dst_ips,top_src_share,src_ips_also_benign
+benign,50000,40,558,0.43782,40
+injection_web,40000,5,19,0.484225,1
+backdoor,20000,3,5,0.99285,1
+bruteforce,20000,2,32,0.5135,1
+ddos,20000,4,13,0.8333,1
+dos,20000,4,80,0.9343,2
+malware,20000,5,6,0.4673,1
+scanning,20000,4,26,0.43255,2
+mitm,1043,6,121,0.5023969319271333,4

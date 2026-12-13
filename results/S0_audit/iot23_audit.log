@@ -1,0 +1,74 @@
+CTU-Honeypot-Capture-4-1                 452 flows  attack 0.000  dup 0.210  conflicts      0  2018-10-25     21.9 h  {'benign': 452}
+CTU-Honeypot-Capture-5-1               1,374 flows  attack 0.000  dup 0.189  conflicts      0  2018-09-21      5.5 h  {'benign': 1374}
+CTU-IoT-Malware-Capture-1-1        1,008,748 flows  attack 0.535  dup 0.983  conflicts    930  2018-05-09    111.9 h  {'scanning': 539465, 'benign': 469275, 'botnet_c2': 8}
+CTU-IoT-Malware-Capture-17-1      54,659,855 flows  attack 0.999  dup 1.000  conflicts    539  2018-09-06     24.0 h  {'scanning': 27311187, 'botnet_c2': 13662049, 'ddos': 13655172, 'benign': 31438, 'UNMAPPED': 5, 'other': 4}
+CTU-IoT-Malware-Capture-20-1           3,209 flows  attack 0.005  dup 0.616  conflicts      0  2018-10-02     24.0 h  {'benign': 3193, 'UNMAPPED': 16}
+CTU-IoT-Malware-Capture-21-1           3,286 flows  attack 0.004  dup 0.709  conflicts      0  2018-10-03     23.9 h  {'benign': 3272, 'UNMAPPED': 14}
+CTU-IoT-Malware-Capture-3-1          156,103 flows  attack 0.971  dup 0.871  conflicts      1  2018-05-19     36.1 h  {'scanning': 145597, 'other': 5962, 'benign': 4536, 'botnet_c2': 8}
+CTU-IoT-Malware-Capture-33-1      54,454,591 flows  attack 0.975  dup 1.000  conflicts    580  2018-12-20     24.0 h  {'scanning': 39459055, 'botnet_c2': 13614745, 'benign': 1380791}
+CTU-IoT-Malware-Capture-34-1          23,145 flows  attack 0.917  dup 0.798  conflicts      5  2018-12-21     24.0 h  {'ddos': 14394, 'botnet_c2': 6706, 'benign': 1923, 'scanning': 122}
+CTU-IoT-Malware-Capture-35-1      10,447,787 flows  attack 0.209  dup 0.844  conflicts     75  2018-12-21     24.0 h  {'benign': 8262389, 'botnet_c2': 93, 'other': 3, 'ddos': 2185302}
+CTU-IoT-Malware-Capture-36-1      13,645,098 flows  attack 1.000  dup 1.000  conflicts      0  2018-12-21     24.0 h  {'botnet_c2': 13642432, 'benign': 2663, 'other': 3}
+CTU-IoT-Malware-Capture-39-1      20,000,000 flows  attack 1.000  dup 1.000  conflicts      1  2019-01-09      2.2 h  {'scanning': 19997492, 'benign': 1943, 'botnet_c2': 375, 'other': 190}
+CTU-IoT-Malware-Capture-42-1           4,426 flows  attack 0.001  dup 0.526  conflicts      0  2019-01-10      8.3 h  {'benign': 4420, 'malware': 3, 'botnet_c2': 3}
+CTU-IoT-Malware-Capture-43-1      57,000,000 flows  attack 0.695  dup 0.999  conflicts      2  2019-01-10      0.9 h  {'scanning': 32092509, 'benign': 17415523, 'botnet_c2': 7426164, 'malware': 1, 'ddos': 65803}
+CTU-IoT-Malware-Capture-44-1             237 flows  attack 0.110  dup 0.401  conflicts      0  2019-01-10      1.9 h  {'benign': 211, 'botnet_c2': 25, 'ddos': 1}
+CTU-IoT-Malware-Capture-48-1       3,394,338 flows  attack 0.999  dup 0.988  conflicts     16  2019-02-28      9.8 h  {'scanning': 3387007, 'benign': 3734, 'other': 2752, 'botnet_c2': 845}
+CTU-IoT-Malware-Capture-49-1       5,410,561 flows  attack 0.999  dup 0.999  conflicts      1  2019-02-28      7.3 h  {'scanning': 5404959, 'benign': 3665, 'botnet_c2': 1923, 'malware': 14}
+CTU-IoT-Malware-Capture-52-1      19,781,378 flows  attack 1.000  dup 1.000  conflicts      0  2019-03-08     14.7 h  {'scanning': 19779564, 'benign': 1794, 'botnet_c2': 20}
+CTU-IoT-Malware-Capture-60-1       3,581,028 flows  attack 0.999  dup 1.000  conflicts      1  2019-09-20     24.0 h  {'ddos': 3578457, 'benign': 2476, 'botnet_c2': 95}
+CTU-IoT-Malware-Capture-7-1       11,454,714 flows  attack 0.993  dup 0.997  conflicts      2  2018-07-20     24.0 h  {'botnet_c2': 11339175, 'benign': 75955, 'ddos': 39584}
+CTU-IoT-Malware-Capture-8-1           10,403 flows  attack 0.790  dup 0.802  conflicts      0  2018-07-31     24.0 h  {'botnet_c2': 8222, 'benign': 2181}
+CTU-IoT-Malware-Capture-9-1        6,378,293 flows  attack 0.997  dup 0.998  conflicts      0  2018-07-25     24.0 h  {'scanning': 6355745, 'benign': 22548}
+Somfy-01                                 130 flows  attack 0.000  dup 0.046  conflicts      0  2019-07-03      1.4 h  {'benign': 130}
+{
+ "rows": 261419156,
+ "captures": 23,
+ "families": {
+  "benign": 27695886,
+  "scanning": 154472702,
+  "botnet_c2": 59702888,
+  "ddos": 19538713,
+  "UNMAPPED": 35,
+  "other": 8914,
+  "malware": 18
+ },
+ "families_orig": {
+  "PartOfAHorizontalPortScan": 154471814,
+  "Okiru": 59648293,
+  "benign": 27695886,
+  "DDoS": 19538713,
+  "C&C-HeartBeat": 33673,
+  "C&C": 20022,
+  "Attack": 8911,
+  "C&C-PartOfAHorizontalPortScan": 888,
+  "C&C-HeartBeat-Attack": 834,
+  "C&C-FileDownload": 53,
+  "C&C-Torii": 30,
+  "FileDownload": 18,
+  "C&C-HeartBeat-FileDownload": 11,
+  "PartOfAHorizontalPortScan-Attack": 5,
+  "Okiru-Attack": 3,
+  "C&C-Mirai": 2
+ },
+ "unmapped_labels": {
+  "PartOfAHorizontalPortScan-Attack": 5,
+  "C&C-Torii": 30
+ },
+ "behaviour_duplicates_within_captures": 259542922,
+ "conflicting_behaviour_groups_within_captures": 2153,
+ "ip_only_rule_accuracy": 0.6801,
+ "capped_captures": {
+  "CTU-IoT-Malware-Capture-39-1": "20000000 capped_first_20000000",
+  "CTU-IoT-Malware-Capture-43-1": "57000000 capped_first_57000000 (conversion stopped by low memory; first 57 parts in file order)"
+ },
+ "limitation": "duplicates and conflicts counted within captures only; capped captures keep their first N flows in file order"
+}
+   family     flows  captures  src_ips  top_src_share  src_ips_also_benign
+ scanning 154472702        11        9         0.3835                    9
+botnet_c2  59702888        17       13         0.3529                   13
+   benign  27695886        23    48524         0.6289                48524
+     ddos  19538713         7        7         0.6989                    7
+    other      8914         6        8         0.6687                    8
+ UNMAPPED        35         3        3         0.4571                    3
+  malware        18         3        3         0.7222                    3

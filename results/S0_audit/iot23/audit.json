@@ -1,0 +1,579 @@
+{
+ "manifest": {
+  "commit": "e49614a",
+  "dirty": true,
+  "config": {
+   "stage": "S0",
+   "dataset": "iot23"
+  },
+  "config_hash": "dd5604dbb5ff",
+  "time": "2026-11-21 13:43:02",
+  "python": "3.10.11"
+ },
+ "result": {
+  "audit": {
+   "rows": 261419156,
+   "captures": 23,
+   "families": {
+    "benign": 27695886,
+    "scanning": 154472702,
+    "botnet_c2": 59702888,
+    "ddos": 19538713,
+    "UNMAPPED": 35,
+    "other": 8914,
+    "malware": 18
+   },
+   "families_orig": {
+    "PartOfAHorizontalPortScan": 154471814,
+    "Okiru": 59648293,
+    "benign": 27695886,
+    "DDoS": 19538713,
+    "C&C-HeartBeat": 33673,
+    "C&C": 20022,
+    "Attack": 8911,
+    "C&C-PartOfAHorizontalPortScan": 888,
+    "C&C-HeartBeat-Attack": 834,
+    "C&C-FileDownload": 53,
+    "C&C-Torii": 30,
+    "FileDownload": 18,
+    "C&C-HeartBeat-FileDownload": 11,
+    "PartOfAHorizontalPortScan-Attack": 5,
+    "Okiru-Attack": 3,
+    "C&C-Mirai": 2
+   },
+   "unmapped_labels": {
+    "PartOfAHorizontalPortScan-Attack": 5,
+    "C&C-Torii": 30
+   },
+   "behaviour_duplicates_within_captures": 259542922,
+   "conflicting_behaviour_groups_within_captures": 2153,
+   "ip_only_rule_accuracy": 0.6801,
+   "capped_captures": {
+    "CTU-IoT-Malware-Capture-39-1": "20000000 capped_first_20000000",
+    "CTU-IoT-Malware-Capture-43-1": "57000000 capped_first_57000000 (conversion stopped by low memory; first 57 parts in file order)"
+   },
+   "limitation": "duplicates and conflicts counted within captures only; capped captures keep their first N flows in file order"
+  },
+  "by_capture": [
+   {
+    "capture": "CTU-Honeypot-Capture-4-1",
+    "flows": 452,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 452
+    },
+    "attack_share": 0.0,
+    "src_ips": 1,
+    "attacker_src_ips": 0,
+    "behaviour_duplicates": 95,
+    "duplicate_share": 0.2102,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-10-25 12:06:37.400158882",
+    "ts_max": "2018-10-26 09:58:24.130403996",
+    "hours": 21.86
+   },
+   {
+    "capture": "CTU-Honeypot-Capture-5-1",
+    "flows": 1374,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 1374
+    },
+    "attack_share": 0.0,
+    "src_ips": 24,
+    "attacker_src_ips": 0,
+    "behaviour_duplicates": 259,
+    "duplicate_share": 0.1885,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-09-21 09:40:22.965529919",
+    "ts_max": "2018-09-21 15:09:33.267977953",
+    "hours": 5.49
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-1-1",
+    "flows": 1008748,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 539465,
+     "benign": 469275,
+     "botnet_c2": 8
+    },
+    "attack_share": 0.5348,
+    "src_ips": 15004,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 991428,
+    "duplicate_share": 0.9828,
+    "conflicting_behaviour_groups": 930,
+    "ts_min": "2018-05-09 15:30:31.015073061",
+    "ts_max": "2018-05-14 07:24:43.030512094",
+    "hours": 111.9
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-17-1",
+    "flows": 54659855,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 27311187,
+     "botnet_c2": 13662049,
+     "ddos": 13655172,
+     "benign": 31438,
+     "UNMAPPED": 5,
+     "other": 4
+    },
+    "attack_share": 0.9994,
+    "src_ips": 12077,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 54649510,
+    "duplicate_share": 0.9998,
+    "conflicting_behaviour_groups": 539,
+    "ts_min": "2018-09-06 09:43:20.739948988",
+    "ts_max": "2018-09-07 09:43:11.695975065",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-20-1",
+    "flows": 3209,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 3193,
+     "UNMAPPED": 16
+    },
+    "attack_share": 0.005,
+    "src_ips": 3,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 1978,
+    "duplicate_share": 0.6164,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-10-02 11:12:49.600292921",
+    "ts_max": "2018-10-03 11:11:49.550107002",
+    "hours": 23.98
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-21-1",
+    "flows": 3286,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 3272,
+     "UNMAPPED": 14
+    },
+    "attack_share": 0.0043,
+    "src_ips": 3,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 2331,
+    "duplicate_share": 0.7094,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-10-03 13:22:33.710598946",
+    "ts_max": "2018-10-04 13:16:40.666495085",
+    "hours": 23.9
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-3-1",
+    "flows": 156103,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 145597,
+     "other": 5962,
+     "benign": 4536,
+     "botnet_c2": 8
+    },
+    "attack_share": 0.9709,
+    "src_ips": 961,
+    "attacker_src_ips": 2,
+    "behaviour_duplicates": 135954,
+    "duplicate_share": 0.8709,
+    "conflicting_behaviour_groups": 1,
+    "ts_min": "2018-05-19 18:57:19.958005905",
+    "ts_max": "2018-05-21 07:04:46.965802908",
+    "hours": 36.12
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-33-1",
+    "flows": 54454591,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 39459055,
+     "botnet_c2": 13614745,
+     "benign": 1380791
+    },
+    "attack_share": 0.9746,
+    "src_ips": 7316,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 54440668,
+    "duplicate_share": 0.9997,
+    "conflicting_behaviour_groups": 580,
+    "ts_min": "2018-12-20 20:10:05.010307074",
+    "ts_max": "2018-12-21 20:09:59.503372908",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-34-1",
+    "flows": 23145,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "ddos": 14394,
+     "botnet_c2": 6706,
+     "benign": 1923,
+     "scanning": 122
+    },
+    "attack_share": 0.9169,
+    "src_ips": 2,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 18463,
+    "duplicate_share": 0.7977,
+    "conflicting_behaviour_groups": 5,
+    "ts_min": "2018-12-21 14:50:16.870899916",
+    "ts_max": "2018-12-22 14:50:13.942226887",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-35-1",
+    "flows": 10447787,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 8262389,
+     "botnet_c2": 93,
+     "other": 3,
+     "ddos": 2185302
+    },
+    "attack_share": 0.2092,
+    "src_ips": 1556,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 8819661,
+    "duplicate_share": 0.8442,
+    "conflicting_behaviour_groups": 75,
+    "ts_min": "2018-12-21 14:34:02.657233",
+    "ts_max": "2018-12-22 14:33:57.289244890",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-36-1",
+    "flows": 13645098,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "botnet_c2": 13642432,
+     "benign": 2663,
+     "other": 3
+    },
+    "attack_share": 0.9998,
+    "src_ips": 370,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 13638242,
+    "duplicate_share": 0.9995,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-12-21 12:36:49.340184927",
+    "ts_max": "2018-12-22 12:36:39.268060923",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-39-1",
+    "flows": 20000000,
+    "capped": true,
+    "cap_note": "20000000 capped_first_20000000",
+    "families": {
+     "scanning": 19997492,
+     "benign": 1943,
+     "botnet_c2": 375,
+     "other": 190
+    },
+    "attack_share": 0.9999,
+    "src_ips": 384,
+    "attacker_src_ips": 2,
+    "behaviour_duplicates": 19998291,
+    "duplicate_share": 0.9999,
+    "conflicting_behaviour_groups": 1,
+    "ts_min": "2019-01-09 20:25:13.914901018",
+    "ts_max": "2019-01-09 22:34:47.531229972",
+    "hours": 2.16
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-42-1",
+    "flows": 4426,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 4420,
+     "malware": 3,
+     "botnet_c2": 3
+    },
+    "attack_share": 0.0014,
+    "src_ips": 3,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 2327,
+    "duplicate_share": 0.5258,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2019-01-10 13:34:42.523475885",
+    "ts_max": "2019-01-10 21:55:30.030004978",
+    "hours": 8.35
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-43-1",
+    "flows": 57000000,
+    "capped": true,
+    "cap_note": "57000000 capped_first_57000000 (conversion stopped by low memory; first 57 parts in file order)",
+    "families": {
+     "scanning": 32092509,
+     "benign": 17415523,
+     "botnet_c2": 7426164,
+     "malware": 1,
+     "ddos": 65803
+    },
+    "attack_share": 0.6945,
+    "src_ips": 423,
+    "attacker_src_ips": 2,
+    "behaviour_duplicates": 56930607,
+    "duplicate_share": 0.9988,
+    "conflicting_behaviour_groups": 2,
+    "ts_min": "2019-01-10 18:22:53.721088886",
+    "ts_max": "2019-01-10 19:19:31.671821117",
+    "hours": 0.94
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-44-1",
+    "flows": 237,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 211,
+     "botnet_c2": 25,
+     "ddos": 1
+    },
+    "attack_share": 0.1097,
+    "src_ips": 2,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 95,
+    "duplicate_share": 0.4008,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2019-01-10 20:06:28.860070944",
+    "ts_max": "2019-01-10 22:01:02.953054905",
+    "hours": 1.91
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-48-1",
+    "flows": 3394338,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 3387007,
+     "benign": 3734,
+     "other": 2752,
+     "botnet_c2": 845
+    },
+    "attack_share": 0.9989,
+    "src_ips": 2150,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 3353956,
+    "duplicate_share": 0.9881,
+    "conflicting_behaviour_groups": 16,
+    "ts_min": "2019-02-28 18:15:33.981529951",
+    "ts_max": "2019-03-01 04:01:54.022135973",
+    "hours": 9.77
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-49-1",
+    "flows": 5410561,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 5404959,
+     "benign": 3665,
+     "botnet_c2": 1923,
+     "malware": 14
+    },
+    "attack_share": 0.9993,
+    "src_ips": 1258,
+    "attacker_src_ips": 2,
+    "behaviour_duplicates": 5403000,
+    "duplicate_share": 0.9986,
+    "conflicting_behaviour_groups": 1,
+    "ts_min": "2019-02-28 19:50:30.865907907",
+    "ts_max": "2019-03-01 03:10:17.668471098",
+    "hours": 7.33
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-52-1",
+    "flows": 19781378,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 19779564,
+     "benign": 1794,
+     "botnet_c2": 20
+    },
+    "attack_share": 0.9999,
+    "src_ips": 1345,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 19778781,
+    "duplicate_share": 0.9999,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2019-03-08 12:24:32.736898899",
+    "ts_max": "2019-03-09 03:08:51.193613052",
+    "hours": 14.74
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-60-1",
+    "flows": 3581028,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "ddos": 3578457,
+     "benign": 2476,
+     "botnet_c2": 95
+    },
+    "attack_share": 0.9993,
+    "src_ips": 4,
+    "attacker_src_ips": 2,
+    "behaviour_duplicates": 3580730,
+    "duplicate_share": 0.9999,
+    "conflicting_behaviour_groups": 1,
+    "ts_min": "2019-09-20 00:40:41.665906906",
+    "ts_max": "2019-09-21 00:39:50.773122072",
+    "hours": 23.99
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-7-1",
+    "flows": 11454714,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "botnet_c2": 11339175,
+     "benign": 75955,
+     "ddos": 39584
+    },
+    "attack_share": 0.9934,
+    "src_ips": 6411,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 11424369,
+    "duplicate_share": 0.9974,
+    "conflicting_behaviour_groups": 2,
+    "ts_min": "2018-07-20 15:31:24.348571062",
+    "ts_max": "2018-07-21 15:31:19.130022049",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-8-1",
+    "flows": 10403,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "botnet_c2": 8222,
+     "benign": 2181
+    },
+    "attack_share": 0.7903,
+    "src_ips": 2,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 8345,
+    "duplicate_share": 0.8022,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-07-31 13:15:11.474174023",
+    "ts_max": "2018-08-01 13:15:06.734905005",
+    "hours": 24.0
+   },
+   {
+    "capture": "CTU-IoT-Malware-Capture-9-1",
+    "flows": 6378293,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "scanning": 6355745,
+     "benign": 22548
+    },
+    "attack_share": 0.9965,
+    "src_ips": 2489,
+    "attacker_src_ips": 1,
+    "behaviour_duplicates": 6363826,
+    "duplicate_share": 0.9977,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2018-07-25 08:53:47.741324902",
+    "ts_max": "2018-07-26 08:53:15.007148027",
+    "hours": 23.99
+   },
+   {
+    "capture": "Somfy-01",
+    "flows": 130,
+    "capped": false,
+    "cap_note": "",
+    "families": {
+     "benign": 130
+    },
+    "attack_share": 0.0,
+    "src_ips": 11,
+    "attacker_src_ips": 0,
+    "behaviour_duplicates": 6,
+    "duplicate_share": 0.0462,
+    "conflicting_behaviour_groups": 0,
+    "ts_min": "2019-07-03 13:16:59.172194958",
+    "ts_max": "2019-07-03 14:39:58.255805969",
+    "hours": 1.38
+   }
+  ],
+  "identity_by_family": [
+   {
+    "family": "scanning",
+    "flows": 154472702,
+    "captures": 11,
+    "src_ips": 9,
+    "top_src_share": 0.3835,
+    "src_ips_also_benign": 9
+   },
+   {
+    "family": "botnet_c2",
+    "flows": 59702888,
+    "captures": 17,
+    "src_ips": 13,
+    "top_src_share": 0.3529,
+    "src_ips_also_benign": 13
+   },
+   {
+    "family": "benign",
+    "flows": 27695886,
+    "captures": 23,
+    "src_ips": 48524,
+    "top_src_share": 0.6289,
+    "src_ips_also_benign": 48524
+   },
+   {
+    "family": "ddos",
+    "flows": 19538713,
+    "captures": 7,
+    "src_ips": 7,
+    "top_src_share": 0.6989,
+    "src_ips_also_benign": 7
+   },
+   {
+    "family": "other",
+    "flows": 8914,
+    "captures": 6,
+    "src_ips": 8,
+    "top_src_share": 0.6687,
+    "src_ips_also_benign": 8
+   },
+   {
+    "family": "UNMAPPED",
+    "flows": 35,
+    "captures": 3,
+    "src_ips": 3,
+    "top_src_share": 0.4571,
+    "src_ips_also_benign": 3
+   },
+   {
+    "family": "malware",
+    "flows": 18,
+    "captures": 3,
+    "src_ips": 3,
+    "top_src_share": 0.7222,
+    "src_ips_also_benign": 3
+   }
+  ]
+ }
+}

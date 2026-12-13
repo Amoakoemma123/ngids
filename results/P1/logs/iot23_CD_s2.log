@@ -1,0 +1,41 @@
+[04:38:50] iot23_p1: 5,794,475 flows
+  CD: test captures ['CTU-IoT-Malware-Capture-1-1', 'CTU-IoT-Malware-Capture-20-1', 'CTU-IoT-Malware-Capture-21-1', 'CTU-IoT-Malware-Capture-34-1', 'CTU-IoT-Malware-Capture-36-1', 'CTU-IoT-Malware-Capture-44-1', 'CTU-IoT-Malware-Capture-52-1']; families test-only [], train-only ['malware']
+[04:39:11] seed 2: frame 5,628,379 rows; targets {'train': 192894, 'val': 42950, 'test': 30083}
+[04:39:32]   identity_only_lr: X (265927, 400)
+[04:39:34]     lr {'C': 0.1} val macroF1 0.7584
+[04:39:37]     lr {'C': 1.0} val macroF1 0.7613
+[04:39:40]     lr {'C': 10.0} val macroF1 0.7613
+[04:39:40]   identity_only_lr: test macroF1 0.0736 supported 0.1226  recall@1%FPR 0.000  attack acc seen nan unseen 0.000
+[04:39:40]   rf_flow: X (265927, 31)
+[04:39:55]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.7936
+[04:40:05]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8182
+[04:40:17]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.8187
+[04:40:26]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8297
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:40:26]   rf_flow: test macroF1 0.1544 supported 0.2289  recall@1%FPR 0.101  attack acc seen nan unseen 0.107
+[04:40:27]   rf_matched: X (265927, 47)
+[04:40:36]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.6113
+[04:40:47]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.6019
+[04:40:57]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.6198
+[04:41:06]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.6102
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:41:07]   rf_matched: test macroF1 0.3156 supported 0.4843  recall@1%FPR 0.002  attack acc seen nan unseen 0.314
+[04:41:07]   rf_flow+identity: X (265927, 431)
+[04:42:06]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.9241
+[04:42:13]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.9297
+[04:42:27]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.9303
+[04:42:34]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.9295
+[04:42:34]   rf_flow+identity: test macroF1 0.1184 supported 0.1973  recall@1%FPR 0.389  attack acc seen nan unseen 0.092
+[04:43:25]   graphs: train 2784 windows, val 2474 windows, test 2414 windows
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:46:34]   gnn_sage: test macroF1 0.3095 supported 0.4523  recall@1%FPR 0.293  attack acc seen nan unseen 0.269  (epoch 26/47, cap False, 183.4 s)
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:55:33]   gnn_gcn: test macroF1 0.3557 supported 0.3595  recall@1%FPR 0.214  attack acc seen nan unseen 0.172  (epoch 99/120, cap False, 536.4 s)
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[05:00:50]   gnn_gat: test macroF1 0.2712 supported 0.3819  recall@1%FPR 0.317  attack acc seen nan unseen 0.203  (epoch 26/47, cap False, 313.8 s)
+[05:00:51] saved CD_s2_a791a23015ea_3ef4fb9.json (1329.9 s)

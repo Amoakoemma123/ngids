@@ -1,0 +1,16 @@
+# Split protocols (PIPELINE.md, S2). Fractions are of deduplicated flows.
+R:   # random stratified, reference only
+  train: 0.70
+  val: 0.15
+  test: 0.15
+T:   # chronological: train on the past, validate on the next period, test on the future
+  train: 0.60
+  val: 0.15
+  test: 0.25
+H:   # host-disjoint: attacker source IPs in test do not appear in train/val
+  test_attacker_share: 0.30
+L:   # leave-one-attack-family-out; base split for the known part
+  base: T
+  min_family_flows: 500
+seeds: [0, 1, 2, 3, 4]
+windows_minutes: [1, 5, 10, 30]

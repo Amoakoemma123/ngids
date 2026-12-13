@@ -1,0 +1,37 @@
+[04:14:23] iot23_p1: 5,794,475 flows
+  CD: test captures ['CTU-Honeypot-Capture-4-1', 'CTU-IoT-Malware-Capture-17-1', 'CTU-IoT-Malware-Capture-34-1', 'CTU-IoT-Malware-Capture-35-1', 'CTU-IoT-Malware-Capture-44-1', 'CTU-IoT-Malware-Capture-60-1', 'CTU-IoT-Malware-Capture-7-1']; families test-only [], train-only ['malware']
+[04:14:44] seed 1: frame 5,642,907 rows; targets {'train': 162920, 'val': 28797, 'test': 72261}
+[04:15:06]   identity_only_lr: X (263978, 400)
+[04:15:07]     lr {'C': 0.1} val macroF1 0.7431
+[04:15:10]     lr {'C': 1.0} val macroF1 0.7431
+[04:15:14]     lr {'C': 10.0} val macroF1 0.7431
+[04:15:14]   identity_only_lr: test macroF1 0.1028 supported 0.1285  recall@1%FPR 0.000  attack acc seen nan unseen 0.000
+[04:15:14]   rf_flow: X (263978, 31)
+[04:15:23]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.8170
+[04:15:29]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8440
+[04:15:37]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.8422
+[04:15:43]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8456
+[04:15:44]   rf_flow: test macroF1 0.1459 supported 0.1804  recall@1%FPR 0.167  attack acc seen nan unseen 0.119
+[04:15:44]   rf_matched: X (263978, 47)
+[04:15:51]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.6798
+[04:15:58]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.6615
+[04:16:05]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.6799
+[04:16:12]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.6730
+[04:16:13]   rf_matched: test macroF1 0.2190 supported 0.2581  recall@1%FPR 0.636  attack acc seen nan unseen 0.325
+[04:16:13]   rf_flow+identity: X (263978, 431)
+[04:17:15]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.9312
+[04:17:23]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8913
+[04:17:36]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.9421
+[04:17:42]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8856
+[04:17:42]   rf_flow+identity: test macroF1 0.0557 supported 0.0696  recall@1%FPR 0.162  attack acc seen nan unseen 0.063
+[04:18:36]   graphs: train 3870 windows, val 3640 windows, test 1292 windows
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:24:07]   gnn_sage: test macroF1 0.1139 supported 0.1399  recall@1%FPR 0.443  attack acc seen nan unseen 0.138  (epoch 45/66, cap False, 325.3 s)
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:29:38]   gnn_gcn: test macroF1 0.1606 supported 0.2007  recall@1%FPR 0.511  attack acc seen nan unseen 0.235  (epoch 36/57, cap False, 328.6 s)
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[04:38:31]   gnn_gat: test macroF1 0.1290 supported 0.1613  recall@1%FPR 0.578  attack acc seen nan unseen 0.171  (epoch 39/60, cap False, 529.7 s)
+[04:38:31] saved CD_s1_eaf1f80f22f1_3ef4fb9.json (1457.7 s)

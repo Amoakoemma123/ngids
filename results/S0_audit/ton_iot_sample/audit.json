@@ -1,0 +1,124 @@
+{
+ "manifest": {
+  "commit": "6092244",
+  "dirty": true,
+  "config": {
+   "stage": "S0",
+   "dataset": "ton_iot_sample"
+  },
+  "config_hash": "5c7c0c2e077f",
+  "time": "2026-11-20 23:57:11",
+  "python": "3.10.11"
+ },
+ "result": {
+  "audit": {
+   "rows": 211043,
+   "families": {
+    "benign": 50000,
+    "injection_web": 40000,
+    "backdoor": 20000,
+    "bruteforce": 20000,
+    "ddos": 20000,
+    "dos": 20000,
+    "malware": 20000,
+    "scanning": 20000,
+    "mitm": 1043
+   },
+   "families_orig": {
+    "normal": 50000,
+    "backdoor": 20000,
+    "ddos": 20000,
+    "dos": 20000,
+    "injection": 20000,
+    "password": 20000,
+    "ransomware": 20000,
+    "scanning": 20000,
+    "xss": 20000,
+    "mitm": 1043
+   },
+   "unmapped_labels": [],
+   "duplicates_with_identifiers": 27041,
+   "duplicates_behaviour_only": 118607,
+   "behaviour_groups_with_conflicting_family": 104,
+   "missing_share": {},
+   "has_timestamps": false,
+   "src_ips": 51,
+   "dst_ips": 753,
+   "ip_only_rule_accuracy": 0.6479
+  },
+  "identity_by_family": [
+   {
+    "family": "benign",
+    "flows": 50000,
+    "src_ips": 40,
+    "dst_ips": 558,
+    "top_src_share": 0.43782,
+    "src_ips_also_benign": 40
+   },
+   {
+    "family": "injection_web",
+    "flows": 40000,
+    "src_ips": 5,
+    "dst_ips": 19,
+    "top_src_share": 0.484225,
+    "src_ips_also_benign": 1
+   },
+   {
+    "family": "backdoor",
+    "flows": 20000,
+    "src_ips": 3,
+    "dst_ips": 5,
+    "top_src_share": 0.99285,
+    "src_ips_also_benign": 1
+   },
+   {
+    "family": "bruteforce",
+    "flows": 20000,
+    "src_ips": 2,
+    "dst_ips": 32,
+    "top_src_share": 0.5135,
+    "src_ips_also_benign": 1
+   },
+   {
+    "family": "ddos",
+    "flows": 20000,
+    "src_ips": 4,
+    "dst_ips": 13,
+    "top_src_share": 0.8333,
+    "src_ips_also_benign": 1
+   },
+   {
+    "family": "dos",
+    "flows": 20000,
+    "src_ips": 4,
+    "dst_ips": 80,
+    "top_src_share": 0.9343,
+    "src_ips_also_benign": 2
+   },
+   {
+    "family": "malware",
+    "flows": 20000,
+    "src_ips": 5,
+    "dst_ips": 6,
+    "top_src_share": 0.4673,
+    "src_ips_also_benign": 1
+   },
+   {
+    "family": "scanning",
+    "flows": 20000,
+    "src_ips": 4,
+    "dst_ips": 26,
+    "top_src_share": 0.43255,
+    "src_ips_also_benign": 2
+   },
+   {
+    "family": "mitm",
+    "flows": 1043,
+    "src_ips": 6,
+    "dst_ips": 121,
+    "top_src_share": 0.5023969319271333,
+    "src_ips_also_benign": 4
+   }
+  ]
+ }
+}

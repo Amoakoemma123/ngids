@@ -1,0 +1,12 @@
+[14:39:05] ton_iot_full: 22,339,021 flows
+  H: families test-only [], train-only []
+[14:40:47] seed 0: frame 6,786,510 rows; targets {'train': 372042, 'val': 91463, 'test': 75173}
+Traceback (most recent call last):
+  File "<repo>\scripts\p1_run.py", line 232, in <module>
+    main()
+  File "<repo>\scripts\p1_run.py", line 160, in main
+    Xf = ff.transform(frame)
+  File "<repo>\ngids\features.py", line 31, in transform
+    return np.hstack(parts).astype(np.float32)
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 1.37 GiB for an array with shape (6786510, 54) and data type float32
+H exit 1

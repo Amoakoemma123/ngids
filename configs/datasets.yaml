@@ -1,0 +1,76 @@
+# Where each dataset lives and how to read it. Paths are relative to the project root unless absolute.
+# status: present | missing (S0 audit refuses to run on a missing dataset and says what to download).
+
+ton_iot_sample:
+  status: present
+  description: TON_IoT train_test_network.csv (class-balanced sample, no timestamps). Pilot use only (P1 under R/H).
+  path: data/raw/ton_iot/train_test_network.csv
+  loader: ton_iot
+  has_ts: false
+
+ton_iot_full:
+  status: present
+  description: TON_IoT network dataset, full chronological CSVs (Network_dataset_*.csv) with the ts column.
+  path: data/raw/ton_iot/network
+  loader: ton_iot
+  has_ts: true
+  source: UNSW Canberra TON_IoT, Processed_Network_dataset, downloaded 2026-11-20 (23 files, 22,339,021 flows,
+    ts 2019-04-02..2019-04-29; integrity checked (complete rows, same header, valid ts))
+
+iot23:
+  status: missing
+  description: IoT-23 labelled Zeek conn.log files (lighter version, without PCAPs).
+  path: data/raw/iot23
+  loader: iot23
+  has_ts: true
+  source: Stratosphere Laboratory IoT-23 page (confirm URL and size before downloading)
+
+ciciot2023:
+  status: missing
+  description: CICIoT2023. Public CSVs lack IPs and timestamps; graphs need its PCAPs processed with Zeek (Decision D2).
+  path: data/raw/ciciot2023
+  loader: null
+  has_ts: false
+
+nf_bot_iot:
+  status: present
+  description: NF-BoT-IoT (UQ NetFlow v1, 12 nProbe features, 600,100 flows, no timestamps). MaGOS-IDS replication arm (P3).
+  path: data/raw/nf_bot_iot/v1/data/NF-BoT-IoT.csv
+  loader: netflow
+  has_ts: false
+  source: UQ RDM https://rdm.uq.edu.au/files/48fa1900-ef9c-11ed-827d-e762de186848 (SHA-1 verified 2026-11-20)
+
+nf_bot_iot_v2:
+  status: present
+  description: NF-BoT-IoT-v2 (UQ NetFlow v2, 43 features; only the shared set is read; no timestamps).
+  path: data/raw/nf_bot_iot/v2/data/NF-BoT-IoT-v2.csv
+  loader: netflow
+  has_ts: false
+  source: UQ RDM https://rdm.uq.edu.au/files/b97fa3c0-ef9c-11ed-8007-832d3bc76ba8 (SHA-1 verified 2026-11-20)
+
+nf_ton_iot:
+  status: present
+  description: NF-ToN-IoT (UQ NetFlow v1, 12 nProbe features, no timestamps). P4 cross-dataset arm (same capture as
+    TON_IoT, different feature extractor).
+  path: data/raw/nf_ton_iot/v1/data/NF-ToN-IoT.csv
+  loader: netflow
+  mapping: ton_iot
+  has_ts: false
+  source: UQ RDM https://rdm.uq.edu.au/files/2ad93cd0-ef9c-11ed-827d-e762de186848 (SHA-1 verified 2026-11-21)
+
+iot23_p1:
+  status: present
+  description: IoT-23 reduced for P1 (scripts/p1_iot23_prep.py). Per capture, first occurrences of each behaviour+family
+    (<= 150,000 per capture and family) plus a context sample (<= 2,000 flows per 5-min window). Host identity
+    namespaced as '<capture>|<ip>' (IPs are reused across captures). Captures 39-1 and 43-1 as capped at conversion.
+  path: data/interim/p1/iot23_p1.parquet
+  loader: prebuilt
+  has_ts: true
+  source: built from data/interim/iot23 (IoT-23 full release, MD5 verified 2026-11-21)
+
+iot23_p1_test:
+  status: present
+  description: Smoke-test subset of iot23_p1 (captures 3-1 and 34-1; scripts/p1_iot23_prep.py test mode).
+  path: data/interim/p1/iot23_p1_test.parquet
+  loader: prebuilt
+  has_ts: true

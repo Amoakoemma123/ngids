@@ -1,0 +1,63 @@
+{
+ "manifest": {
+  "commit": "f642139",
+  "dirty": false,
+  "config": {
+   "script": "p2_m4_memorisation",
+   "arm": "ton_global_cut",
+   "gap": 300
+  },
+  "config_hash": "107a40043798",
+  "time": "2026-11-24 23:34:07",
+  "python": "3.10.11"
+ },
+ "result": {
+  "memory_hosts": 54,
+  "test_benign_flows": 367615,
+  "benign_fpr": 0.009915264611074085,
+  "episodes": 148,
+  "episode_detection": 0.6081081081081081,
+  "hosts": 13,
+  "hosts_detected": 11,
+  "by_status": {
+   "active_no_attack": {
+    "episodes": 1,
+    "detected": 0
+   },
+   "prior_attack": {
+    "episodes": 146,
+    "detected": 90
+   },
+   "unseen": {
+    "episodes": 1,
+    "detected": 0
+   }
+  },
+  "by_family": {
+   "backdoor": {
+    "episodes": 106,
+    "detected": 53
+   },
+   "bruteforce": {
+    "episodes": 8,
+    "detected": 8
+   },
+   "ddos": {
+    "episodes": 6,
+    "detected": 4
+   },
+   "injection_web": {
+    "episodes": 6,
+    "detected": 6
+   },
+   "malware": {
+    "episodes": 5,
+    "detected": 2
+   },
+   "mitm": {
+    "episodes": 17,
+    "detected": 17
+   }
+  }
+ }
+}

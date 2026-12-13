@@ -1,0 +1,323 @@
+{
+ "manifest": {
+  "commit": "044817b",
+  "dirty": false,
+  "config": {
+   "script": "p2_g2a_episodes",
+   "dataset": "ton_iot_full",
+   "gaps": [
+    60,
+    300,
+    1800
+   ]
+  },
+  "config_hash": "3f68c5190ac1",
+  "time": "2026-11-24 20:53:22",
+  "python": "3.10.11"
+ },
+ "result": {
+  "dataset": "ton_iot_full",
+  "cuts_flow_60_75": [
+   1556225458.0,
+   1556253214.0
+  ],
+  "orientation": {
+   "ton": {
+    "attack_flows": 21542641,
+    "flipped_to_dst": 336212,
+    "ambiguous": 241,
+    "attacker_hosts_by_family": {
+     "scanning": 49,
+     "injection_web": 10,
+     "ddos": 8,
+     "bruteforce": 6,
+     "dos": 3,
+     "malware": 2,
+     "backdoor": 2,
+     "mitm": 2
+    }
+   }
+  },
+  "gaps": {
+   "60": {
+    "episodes": 421,
+    "hosts": 56,
+    "by_status": {
+     "unseen": 52,
+     "passive_only": 0,
+     "active_no_attack": 4,
+     "prior_attack": 365
+    },
+    "first_contact_strict": 52,
+    "first_contact_lenient": 52,
+    "first_contact_strict_by_period": {
+     "train": 51,
+     "test": 1
+    },
+    "first_contact_lenient_by_period": {
+     "train": 51,
+     "test": 1
+    },
+    "by_period_status": {
+     "test": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 223
+     },
+     "train": {
+      "unseen": 51,
+      "passive_only": 0,
+      "active_no_attack": 3,
+      "prior_attack": 129
+     },
+     "val": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 13
+     }
+    },
+    "by_family_status": {
+     "backdoor": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 113
+     },
+     "bruteforce": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 10
+     },
+     "ddos": {
+      "unseen": 2,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 72
+     },
+     "dos": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "injection_web": {
+      "unseen": 2,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 53
+     },
+     "malware": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 36
+     },
+     "mitm": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 46
+     },
+     "scanning": {
+      "unseen": 47,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 33
+     }
+    },
+    "by_stream_status": null,
+    "episodes_with_new_pairs": 141,
+    "median_flows_per_episode": 4.0
+   },
+   "300": {
+    "episodes": 238,
+    "hosts": 56,
+    "by_status": {
+     "unseen": 52,
+     "passive_only": 0,
+     "active_no_attack": 4,
+     "prior_attack": 182
+    },
+    "first_contact_strict": 52,
+    "first_contact_lenient": 52,
+    "first_contact_strict_by_period": {
+     "train": 51,
+     "test": 1
+    },
+    "first_contact_lenient_by_period": {
+     "train": 51,
+     "test": 1
+    },
+    "by_period_status": {
+     "test": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 146
+     },
+     "train": {
+      "unseen": 51,
+      "passive_only": 0,
+      "active_no_attack": 3,
+      "prior_attack": 31
+     },
+     "val": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 5
+     }
+    },
+    "by_family_status": {
+     "backdoor": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 105
+     },
+     "bruteforce": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 8
+     },
+     "ddos": {
+      "unseen": 2,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 13
+     },
+     "dos": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "injection_web": {
+      "unseen": 2,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 13
+     },
+     "malware": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 5
+     },
+     "mitm": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 17
+     },
+     "scanning": {
+      "unseen": 47,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 19
+     }
+    },
+    "by_stream_status": null,
+    "episodes_with_new_pairs": 112,
+    "median_flows_per_episode": 1.0
+   },
+   "1800": {
+    "episodes": 183,
+    "hosts": 56,
+    "by_status": {
+     "unseen": 52,
+     "passive_only": 0,
+     "active_no_attack": 4,
+     "prior_attack": 127
+    },
+    "first_contact_strict": 52,
+    "first_contact_lenient": 52,
+    "first_contact_strict_by_period": {
+     "train": 51,
+     "test": 1
+    },
+    "first_contact_lenient_by_period": {
+     "train": 51,
+     "test": 1
+    },
+    "by_period_status": {
+     "test": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 106
+     },
+     "train": {
+      "unseen": 51,
+      "passive_only": 0,
+      "active_no_attack": 3,
+      "prior_attack": 18
+     },
+     "val": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 3
+     }
+    },
+    "by_family_status": {
+     "backdoor": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 84
+     },
+     "bruteforce": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 6
+     },
+     "ddos": {
+      "unseen": 2,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 10
+     },
+     "dos": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "injection_web": {
+      "unseen": 2,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 11
+     },
+     "malware": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 4
+     },
+     "mitm": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "scanning": {
+      "unseen": 47,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 8
+     }
+    },
+    "by_stream_status": null,
+    "episodes_with_new_pairs": 95,
+    "median_flows_per_episode": 1.0
+   }
+  }
+ }
+}

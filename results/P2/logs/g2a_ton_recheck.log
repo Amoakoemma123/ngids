@@ -1,0 +1,4 @@
+﻿  ton: {'attack_flows': 21542641, 'flipped_to_dst': 336212, 'ambiguous': 241, 'attacker_hosts_by_family': {'scanning': 49, 'injection_web': 10, 'ddos': 8, 'bruteforce': 6, 'dos': 3, 'mitm': 2, 'backdoor': 2, 'malware': 2}}
+gap 60: 421 episodes, strict FC 52, lenient 52
+gap 300: 238 episodes, strict FC 52, lenient 52
+gap 1800: 183 episodes, strict FC 52, lenient 52

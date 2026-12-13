@@ -1,0 +1,27 @@
+[02:29:25] ton_iot_full: 22,339,021 flows
+  H: families test-only [], train-only ['backdoor', 'malware']
+[02:30:10] seed 4: frame 5,662,254 rows; targets {'train': 348908, 'val': 83593, 'test': 150491}
+[02:30:27]   identity_only_lr: X (582992, 400)
+[02:30:36]     lr {'C': 0.1} val macroF1 0.7436
+[02:30:45]     lr {'C': 1.0} val macroF1 0.8190
+[02:30:52]     lr {'C': 10.0} val macroF1 0.8007
+[02:30:53]   identity_only_lr: test macroF1 0.0556 supported 0.0556  recall@1%FPR 0.534  attack acc seen 0.000 unseen 0.020
+[02:30:53]   rf_flow: X (582992, 53)
+[02:31:25]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.8496
+[02:31:53]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8355
+[02:32:24]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.8612
+[02:32:52]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8363
+[02:32:54]   rf_flow: test macroF1 0.7555 supported 0.7555  recall@1%FPR 0.989  attack acc seen 0.697 unseen 0.889
+[02:32:54]   rf_matched: X (582992, 69)
+[02:33:28]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.7728
+[02:34:00]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.7481
+[02:34:37]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.7686
+[02:35:09]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.7370
+[02:35:11]   rf_matched: test macroF1 0.7110 supported 0.7110  recall@1%FPR 0.976  attack acc seen 0.609 unseen 0.914
+[02:35:11]   rf_flow+identity: X (582992, 453)
+[02:36:17]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.9908
+[02:36:45]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.9690
+[02:37:29]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.9886
+[02:37:53]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.9666
+[02:37:55]   rf_flow+identity: test macroF1 0.6723 supported 0.6723  recall@1%FPR 1.000  attack acc seen 0.607 unseen 0.883
+[02:38:20]   graphs: train 1604 windows, val 1598 windows, test 1604 windows

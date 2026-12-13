@@ -1,0 +1,201 @@
+{
+ "manifest": {
+  "commit": "6092244",
+  "dirty": true,
+  "config": {
+   "stage": "S0",
+   "dataset": "ton_iot_full"
+  },
+  "config_hash": "14678f2e2c1e",
+  "time": "2026-11-21 00:02:27",
+  "python": "3.10.11"
+ },
+ "result": {
+  "audit": {
+   "rows": 22339021,
+   "families": {
+    "scanning": 7140161,
+    "ddos": 6165008,
+    "dos": 3375328,
+    "injection_web": 2561603,
+    "bruteforce": 1718568,
+    "benign": 796380,
+    "backdoor": 508116,
+    "malware": 72805,
+    "mitm": 1052
+   },
+   "families_orig": {
+    "scanning": 7140161,
+    "ddos": 6165008,
+    "dos": 3375328,
+    "xss": 2108944,
+    "password": 1718568,
+    "normal": 796380,
+    "backdoor": 508116,
+    "injection": 452659,
+    "ransomware": 72805,
+    "mitm": 1052
+   },
+   "unmapped_labels": [],
+   "duplicates_with_identifiers": 2509527,
+   "duplicates_behaviour_only": 16103268,
+   "behaviour_groups_with_conflicting_family": 30290,
+   "missing_share": {
+    "src_bytes": 0.0
+   },
+   "has_timestamps": true,
+   "src_ips": 23414,
+   "dst_ips": 6523,
+   "ip_only_rule_accuracy": 0.6386,
+   "ts_min": "2019-04-02 09:45:58",
+   "ts_max": "2019-04-29 14:45:56",
+   "ts_span_hours": 653.0,
+   "ts_monotone_share": 1.0,
+   "protocol_T": {
+    "cuts": {
+     "train_end": "2019-04-25 20:50:58",
+     "val_end": "2019-04-26 04:33:34"
+    },
+    "flows_by_family_and_part": {
+     "backdoor": {
+      "train": 0,
+      "val": 0,
+      "test": 508116
+     },
+     "benign": {
+      "train": 393269,
+      "val": 35496,
+      "test": 367615
+     },
+     "bruteforce": {
+      "train": 0,
+      "val": 0,
+      "test": 1718568
+     },
+     "ddos": {
+      "train": 2041995,
+      "val": 3315357,
+      "test": 807656
+     },
+     "dos": {
+      "train": 3375328,
+      "val": 0,
+      "test": 0
+     },
+     "injection_web": {
+      "train": 452659,
+      "val": 0,
+      "test": 2108944
+     },
+     "malware": {
+      "train": 0,
+      "val": 0,
+      "test": 72805
+     },
+     "mitm": {
+      "train": 0,
+      "val": 0,
+      "test": 1052
+     },
+     "scanning": {
+      "train": 7140161,
+      "val": 0,
+      "test": 0
+     }
+    }
+   }
+  },
+  "identity_by_family": [
+   {
+    "family": "scanning",
+    "flows": 7140161,
+    "src_ips": 64,
+    "dst_ips": 292,
+    "top_src_share": 0.47300880190236605,
+    "src_ips_also_benign": 17,
+    "first_ts": "2019-04-23 12:10:10",
+    "last_ts": "2019-04-24 09:22:45"
+   },
+   {
+    "family": "ddos",
+    "flows": 6165008,
+    "src_ips": 13,
+    "dst_ips": 49,
+    "top_src_share": 0.41396621058723687,
+    "src_ips_also_benign": 7,
+    "first_ts": "2019-04-25 14:48:47",
+    "last_ts": "2019-04-26 07:33:32"
+   },
+   {
+    "family": "dos",
+    "flows": 3375328,
+    "src_ips": 7,
+    "dst_ips": 128,
+    "top_src_share": 0.9722498080186578,
+    "src_ips_also_benign": 5,
+    "first_ts": "2019-04-24 18:13:42",
+    "last_ts": "2019-04-25 02:50:21"
+   },
+   {
+    "family": "injection_web",
+    "flows": 2561603,
+    "src_ips": 12,
+    "dst_ips": 79,
+    "top_src_share": 0.39902943586496425,
+    "src_ips_also_benign": 5,
+    "first_ts": "2019-04-25 05:49:20",
+    "last_ts": "2019-04-27 12:40:53"
+   },
+   {
+    "family": "bruteforce",
+    "flows": 1718568,
+    "src_ips": 7,
+    "dst_ips": 68,
+    "top_src_share": 0.632113480525647,
+    "src_ips_also_benign": 2,
+    "first_ts": "2019-04-26 13:45:48",
+    "last_ts": "2019-04-27 03:47:45"
+   },
+   {
+    "family": "benign",
+    "flows": 796380,
+    "src_ips": 23360,
+    "dst_ips": 6080,
+    "top_src_share": 0.20134483538009493,
+    "src_ips_also_benign": 23360,
+    "first_ts": "2019-04-02 09:45:58",
+    "last_ts": "2019-04-29 14:45:56"
+   },
+   {
+    "family": "backdoor",
+    "flows": 508116,
+    "src_ips": 4,
+    "dst_ips": 11,
+    "top_src_share": 0.9994607530563887,
+    "src_ips_also_benign": 2,
+    "first_ts": "2019-04-28 07:29:59",
+    "last_ts": "2019-04-29 09:45:33"
+   },
+   {
+    "family": "malware",
+    "flows": 72805,
+    "src_ips": 5,
+    "dst_ips": 6,
+    "top_src_share": 0.5035643156376622,
+    "src_ips_also_benign": 1,
+    "first_ts": "2019-04-28 03:49:50",
+    "last_ts": "2019-04-28 06:05:25"
+   },
+   {
+    "family": "mitm",
+    "flows": 1052,
+    "src_ips": 6,
+    "dst_ips": 121,
+    "top_src_share": 0.5066539923954373,
+    "src_ips_also_benign": 4,
+    "first_ts": "2019-04-29 12:20:42",
+    "last_ts": "2019-04-29 14:45:29"
+   }
+  ]
+ }
+}

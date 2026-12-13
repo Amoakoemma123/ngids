@@ -1,0 +1,87 @@
+{
+ "manifest": {
+  "commit": "6092244",
+  "dirty": true,
+  "config": {
+   "stage": "S0",
+   "dataset": "nf_bot_iot"
+  },
+  "config_hash": "07dbc9a7a690",
+  "time": "2026-11-20 23:57:22",
+  "python": "3.10.11"
+ },
+ "result": {
+  "audit": {
+   "rows": 600100,
+   "families": {
+    "scanning": 470655,
+    "ddos": 56844,
+    "dos": 56833,
+    "benign": 13859,
+    "other": 1909
+   },
+   "families_orig": {
+    "Reconnaissance": 470655,
+    "DDoS": 56844,
+    "DoS": 56833,
+    "Benign": 13859,
+    "Theft": 1909
+   },
+   "unmapped_labels": [],
+   "duplicates_with_identifiers": 0,
+   "duplicates_behaviour_only": 560199,
+   "behaviour_groups_with_conflicting_family": 31799,
+   "missing_share": {
+    "missed_bytes": 1.0,
+    "src_ip_bytes": 1.0,
+    "dst_ip_bytes": 1.0
+   },
+   "has_timestamps": false,
+   "src_ips": 15,
+   "dst_ips": 129,
+   "ip_only_rule_accuracy": 0.7901
+  },
+  "identity_by_family": [
+   {
+    "family": "scanning",
+    "flows": 470655,
+    "src_ips": 8,
+    "dst_ips": 8,
+    "top_src_share": 0.2641998916403735,
+    "src_ips_also_benign": 8
+   },
+   {
+    "family": "ddos",
+    "flows": 56844,
+    "src_ips": 8,
+    "dst_ips": 8,
+    "top_src_share": 0.3925304341707128,
+    "src_ips_also_benign": 8
+   },
+   {
+    "family": "dos",
+    "flows": 56833,
+    "src_ips": 8,
+    "dst_ips": 8,
+    "top_src_share": 0.3926064082487287,
+    "src_ips_also_benign": 8
+   },
+   {
+    "family": "benign",
+    "flows": 13859,
+    "src_ips": 15,
+    "dst_ips": 129,
+    "top_src_share": 0.23327801428674508,
+    "src_ips_also_benign": 15
+   },
+   {
+    "family": "other",
+    "flows": 1909,
+    "src_ips": 4,
+    "dst_ips": 4,
+    "top_src_share": 0.6741749607124149,
+    "src_ips_also_benign": 4
+   }
+  ]
+ }
+}

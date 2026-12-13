@@ -1,0 +1,26 @@
+﻿  CTU-Honeypot-Capture-4-1: {'attack_flows': 0, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {}}
+  CTU-Honeypot-Capture-5-1: {'attack_flows': 0, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {}}
+  CTU-IoT-Malware-Capture-1-1: {'attack_flows': 539473, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1, 'scanning': 1}}
+  CTU-IoT-Malware-Capture-17-1: {'attack_flows': 54628417, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'other': 1, 'botnet_c2': 1, 'scanning': 1, 'ddos': 1}}
+  CTU-IoT-Malware-Capture-20-1: {'attack_flows': 16, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-21-1: {'attack_flows': 14, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-3-1: {'attack_flows': 151567, 'flipped_to_dst': 0, 'ambiguous': 1, 'attacker_hosts_by_family': {'other': 2, 'scanning': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-33-1: {'attack_flows': 53073800, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'scanning': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-34-1: {'attack_flows': 21222, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'scanning': 1, 'botnet_c2': 1, 'ddos': 1}}
+  CTU-IoT-Malware-Capture-35-1: {'attack_flows': 2185398, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'other': 1, 'ddos': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-36-1: {'attack_flows': 13642435, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'other': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-39-1: {'attack_flows': 19998057, 'flipped_to_dst': 0, 'ambiguous': 1, 'attacker_hosts_by_family': {'other': 2, 'scanning': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-42-1: {'attack_flows': 6, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'malware': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-43-1: {'attack_flows': 39584477, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'ddos': 1, 'scanning': 1, 'botnet_c2': 1, 'malware': 1}}
+  CTU-IoT-Malware-Capture-44-1: {'attack_flows': 26, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1, 'ddos': 1}}
+  CTU-IoT-Malware-Capture-48-1: {'attack_flows': 3390604, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1, 'other': 1, 'scanning': 1}}
+  CTU-IoT-Malware-Capture-49-1: {'attack_flows': 5406896, 'flipped_to_dst': 0, 'ambiguous': 1, 'attacker_hosts_by_family': {'malware': 2, 'scanning': 1, 'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-52-1: {'attack_flows': 19779584, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1, 'scanning': 1}}
+  CTU-IoT-Malware-Capture-60-1: {'attack_flows': 3578552, 'flipped_to_dst': 40, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1, 'ddos': 1}}
+  CTU-IoT-Malware-Capture-7-1: {'attack_flows': 11378759, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1, 'ddos': 1}}
+  CTU-IoT-Malware-Capture-8-1: {'attack_flows': 8222, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'botnet_c2': 1}}
+  CTU-IoT-Malware-Capture-9-1: {'attack_flows': 6355745, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'scanning': 1}}
+  Somfy-01: {'attack_flows': 0, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {}}
+gap 60: 360 episodes, strict FC 6, lenient 11
+gap 300: 147 episodes, strict FC 6, lenient 11
+gap 1800: 96 episodes, strict FC 6, lenient 11

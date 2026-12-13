@@ -1,0 +1,128 @@
+{
+ "manifest": {
+  "commit": "acb542a",
+  "dirty": true,
+  "config": {
+   "stage": "S0",
+   "dataset": "nf_ton_iot"
+  },
+  "config_hash": "71584bae232b",
+  "time": "2026-11-21 00:19:14",
+  "python": "3.10.11"
+ },
+ "result": {
+  "audit": {
+   "rows": 1379274,
+   "families": {
+    "injection_web": 568483,
+    "ddos": 326345,
+    "benign": 270279,
+    "bruteforce": 156299,
+    "scanning": 21467,
+    "dos": 17717,
+    "backdoor": 17247,
+    "mitm": 1295,
+    "malware": 142
+   },
+   "families_orig": {
+    "injection": 468539,
+    "ddos": 326345,
+    "Benign": 270279,
+    "password": 156299,
+    "xss": 99944,
+    "scanning": 21467,
+    "dos": 17717,
+    "backdoor": 17247,
+    "mitm": 1295,
+    "ransomware": 142
+   },
+   "unmapped_labels": [],
+   "duplicates_with_identifiers": 268265,
+   "duplicates_behaviour_only": 998290,
+   "behaviour_groups_with_conflicting_family": 102004,
+   "missing_share": {
+    "missed_bytes": 1.0,
+    "src_ip_bytes": 1.0,
+    "dst_ip_bytes": 1.0
+   },
+   "has_timestamps": false,
+   "src_ips": 174,
+   "dst_ips": 1478,
+   "ip_only_rule_accuracy": 0.7473
+  },
+  "identity_by_family": [
+   {
+    "family": "injection_web",
+    "flows": 568483,
+    "src_ips": 10,
+    "dst_ips": 44,
+    "top_src_share": 0.4298510245688965,
+    "src_ips_also_benign": 7
+   },
+   {
+    "family": "ddos",
+    "flows": 326345,
+    "src_ips": 5,
+    "dst_ips": 16,
+    "top_src_share": 0.47261333864468585,
+    "src_ips_also_benign": 3
+   },
+   {
+    "family": "benign",
+    "flows": 270279,
+    "src_ips": 171,
+    "dst_ips": 1385,
+    "top_src_share": 0.41805689676223456,
+    "src_ips_also_benign": 171
+   },
+   {
+    "family": "bruteforce",
+    "flows": 156299,
+    "src_ips": 5,
+    "dst_ips": 8,
+    "top_src_share": 0.3820817791540573,
+    "src_ips_also_benign": 3
+   },
+   {
+    "family": "scanning",
+    "flows": 21467,
+    "src_ips": 3,
+    "dst_ips": 7,
+    "top_src_share": 0.7489635254110961,
+    "src_ips_also_benign": 2
+   },
+   {
+    "family": "dos",
+    "flows": 17717,
+    "src_ips": 2,
+    "dst_ips": 2,
+    "top_src_share": 0.5113732573234746,
+    "src_ips_also_benign": 2
+   },
+   {
+    "family": "backdoor",
+    "flows": 17247,
+    "src_ips": 4,
+    "dst_ips": 9,
+    "top_src_share": 0.9838232736128022,
+    "src_ips_also_benign": 4
+   },
+   {
+    "family": "mitm",
+    "flows": 1295,
+    "src_ips": 2,
+    "dst_ips": 109,
+    "top_src_share": 0.5413127413127413,
+    "src_ips_also_benign": 2
+   },
+   {
+    "family": "malware",
+    "flows": 142,
+    "src_ips": 3,
+    "dst_ips": 2,
+    "top_src_share": 0.6338028169014085,
+    "src_ips_also_benign": 3
+   }
+  ]
+ }
+}

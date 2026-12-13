@@ -1,0 +1,12 @@
+data/raw/
+data/interim/
+results/**/*.npz
+results/**/*.pt
+__pycache__/
+.venv/
+.pytest_cache/
+*.tex
+*.pdf
+*.docx
+*.bib
+papers/

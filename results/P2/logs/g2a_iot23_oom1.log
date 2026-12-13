@@ -1,0 +1,56 @@
+﻿  CTU-Honeypot-Capture-4-1: {'attack_flows': 0, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {}}
+  CTU-Honeypot-Capture-5-1: {'attack_flows': 0, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {}}
+  CTU-IoT-Malware-Capture-1-1: {'attack_flows': 539473, 'flipped_to_dst': 0, 'ambiguous': 0, 'attacker_hosts_by_family': {'scanning': 1, 'botnet_c2': 1}}
+.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:377
++ ... ion\ngids"; .venv\Scripts\python.exe -u scripts\p2_g2a_episodes.py -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<repo>\scripts\p2_g2a_episodes.py", line 115, in <module>
+    main()
+  File "<repo>\scripts\p2_g2a_episodes.py", line 77, in main
+    streams, cuts, orient = ton_stream() if a.dataset == "ton_iot_full" else iot23_streams()
+  File "<repo>\scripts\p2_g2a_episodes.py", line 61, in 
+iot23_streams
+    out[cap.name], infos[cap.name] = two_pass(chunks, track_pairs=False)
+  File "<repo>\scripts\p2_g2a_episodes.py", line 30, in two_pass
+    rc.add(d)
+  File "<repo>\ngids\p2.py", line 71, in add
+    self._parts = [self.counts()]
+  File "<repo>\ngids\p2.py", line 77, in counts
+    return c.groupby(level=[0, 1], sort=False).sum()
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\groupby.py", 
+line 3153, in sum
+    result = self._agg_general(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\groupby.py", 
+line 1908, in _agg_general
+    result = self._cython_agg_general(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\groupby.py", 
+line 2005, in _cython_agg_general
+    new_mgr = data.grouped_reduce(array_func)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\internals\managers.py", line 1491, in 
+grouped_reduce
+    applied = blk.apply(func)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\internals\blocks.py", 
+line 395, in apply
+    result = func(self.values, **kwargs)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\groupby.py", 
+line 1980, in array_func
+    result = self._grouper._cython_operation(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\ops.py", line 
+840, in _cython_operation
+    return cy_op.cython_operation(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\ops.py", line 
+559, in cython_operation
+    return self._cython_op_ndim_compat(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\ops.py", line 
+347, in _cython_op_ndim_compat
+    return self._call_cython_op(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\groupby\ops.py", line 
+427, in _call_cython_op
+    func(
+  File "pandas/_libs/groupby.pyx", line 696, in pandas._libs.groupby.group_sum
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 610. MiB for an array with shape (39995263, 2) and data 
+type float64

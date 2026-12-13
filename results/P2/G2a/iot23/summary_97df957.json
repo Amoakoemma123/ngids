@@ -1,0 +1,788 @@
+{
+ "manifest": {
+  "commit": "97df957",
+  "dirty": false,
+  "config": {
+   "script": "p2_g2a_episodes",
+   "dataset": "iot23",
+   "gaps": [
+    60,
+    300,
+    1800
+   ]
+  },
+  "config_hash": "cca8a5beb5ec",
+  "time": "2026-11-24 21:29:17",
+  "python": "3.10.11"
+ },
+ "result": {
+  "dataset": "iot23",
+  "cuts_flow_60_75": null,
+  "orientation": {
+   "CTU-Honeypot-Capture-4-1": {
+    "attack_flows": 0,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {}
+   },
+   "CTU-Honeypot-Capture-5-1": {
+    "attack_flows": 0,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {}
+   },
+   "CTU-IoT-Malware-Capture-1-1": {
+    "attack_flows": 539473,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1,
+     "scanning": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-17-1": {
+    "attack_flows": 54628417,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "other": 1,
+     "botnet_c2": 1,
+     "scanning": 1,
+     "ddos": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-20-1": {
+    "attack_flows": 16,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-21-1": {
+    "attack_flows": 14,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-3-1": {
+    "attack_flows": 151567,
+    "flipped_to_dst": 0,
+    "ambiguous": 1,
+    "attacker_hosts_by_family": {
+     "other": 2,
+     "scanning": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-33-1": {
+    "attack_flows": 53073800,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "scanning": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-34-1": {
+    "attack_flows": 21222,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "scanning": 1,
+     "botnet_c2": 1,
+     "ddos": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-35-1": {
+    "attack_flows": 2185398,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "other": 1,
+     "ddos": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-36-1": {
+    "attack_flows": 13642435,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "other": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-39-1": {
+    "attack_flows": 19998057,
+    "flipped_to_dst": 0,
+    "ambiguous": 1,
+    "attacker_hosts_by_family": {
+     "other": 2,
+     "scanning": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-42-1": {
+    "attack_flows": 6,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "malware": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-43-1": {
+    "attack_flows": 39584477,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "ddos": 1,
+     "scanning": 1,
+     "botnet_c2": 1,
+     "malware": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-44-1": {
+    "attack_flows": 26,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1,
+     "ddos": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-48-1": {
+    "attack_flows": 3390604,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1,
+     "other": 1,
+     "scanning": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-49-1": {
+    "attack_flows": 5406896,
+    "flipped_to_dst": 0,
+    "ambiguous": 1,
+    "attacker_hosts_by_family": {
+     "malware": 2,
+     "scanning": 1,
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-52-1": {
+    "attack_flows": 19779584,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1,
+     "scanning": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-60-1": {
+    "attack_flows": 3578552,
+    "flipped_to_dst": 40,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1,
+     "ddos": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-7-1": {
+    "attack_flows": 11378759,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1,
+     "ddos": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-8-1": {
+    "attack_flows": 8222,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "botnet_c2": 1
+    }
+   },
+   "CTU-IoT-Malware-Capture-9-1": {
+    "attack_flows": 6355745,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {
+     "scanning": 1
+    }
+   },
+   "Somfy-01": {
+    "attack_flows": 0,
+    "flipped_to_dst": 0,
+    "ambiguous": 0,
+    "attacker_hosts_by_family": {}
+   }
+  },
+  "gaps": {
+   "60": {
+    "episodes": 360,
+    "hosts": 24,
+    "by_status": {
+     "unseen": 6,
+     "passive_only": 5,
+     "active_no_attack": 17,
+     "prior_attack": 332
+    },
+    "first_contact_strict": 6,
+    "first_contact_lenient": 11,
+    "first_contact_strict_by_period": {
+     "all": 6
+    },
+    "first_contact_lenient_by_period": {
+     "all": 11
+    },
+    "by_period_status": {
+     "all": {
+      "unseen": 6,
+      "passive_only": 5,
+      "active_no_attack": 17,
+      "prior_attack": 332
+     }
+    },
+    "by_family_status": {
+     "botnet_c2": {
+      "unseen": 2,
+      "passive_only": 4,
+      "active_no_attack": 10,
+      "prior_attack": 56
+     },
+     "ddos": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 58
+     },
+     "malware": {
+      "unseen": 2,
+      "passive_only": 1,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     },
+     "other": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 208
+     },
+     "scanning": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 4,
+      "prior_attack": 10
+     }
+    },
+    "by_stream_status": {
+     "CTU-IoT-Malware-Capture-1-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 8
+     },
+     "CTU-IoT-Malware-Capture-17-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 3,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-20-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-21-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 4
+     },
+     "CTU-IoT-Malware-Capture-3-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 123
+     },
+     "CTU-IoT-Malware-Capture-33-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-34-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 14
+     },
+     "CTU-IoT-Malware-Capture-35-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 40
+     },
+     "CTU-IoT-Malware-Capture-36-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-39-1": {
+      "unseen": 1,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 57
+     },
+     "CTU-IoT-Malware-Capture-42-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-43-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 3
+     },
+     "CTU-IoT-Malware-Capture-44-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-48-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 49
+     },
+     "CTU-IoT-Malware-Capture-49-1": {
+      "unseen": 1,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-52-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-60-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 24
+     },
+     "CTU-IoT-Malware-Capture-7-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-8-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-9-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 1
+     }
+    },
+    "episodes_with_new_pairs": null,
+    "first_time_attacker": 28,
+    "first_time_attacker_by_period": {
+     "all": 28
+    },
+    "median_flows_per_episode": 6.0
+   },
+   "300": {
+    "episodes": 147,
+    "hosts": 24,
+    "by_status": {
+     "unseen": 6,
+     "passive_only": 5,
+     "active_no_attack": 17,
+     "prior_attack": 119
+    },
+    "first_contact_strict": 6,
+    "first_contact_lenient": 11,
+    "first_contact_strict_by_period": {
+     "all": 6
+    },
+    "first_contact_lenient_by_period": {
+     "all": 11
+    },
+    "by_period_status": {
+     "all": {
+      "unseen": 6,
+      "passive_only": 5,
+      "active_no_attack": 17,
+      "prior_attack": 119
+     }
+    },
+    "by_family_status": {
+     "botnet_c2": {
+      "unseen": 2,
+      "passive_only": 4,
+      "active_no_attack": 10,
+      "prior_attack": 28
+     },
+     "ddos": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 30
+     },
+     "malware": {
+      "unseen": 2,
+      "passive_only": 1,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     },
+     "other": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 52
+     },
+     "scanning": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 4,
+      "prior_attack": 9
+     }
+    },
+    "by_stream_status": {
+     "CTU-IoT-Malware-Capture-1-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 8
+     },
+     "CTU-IoT-Malware-Capture-17-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 3,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-20-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-21-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-3-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 52
+     },
+     "CTU-IoT-Malware-Capture-33-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-34-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 10
+     },
+     "CTU-IoT-Malware-Capture-35-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 7
+     },
+     "CTU-IoT-Malware-Capture-36-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-39-1": {
+      "unseen": 1,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 7
+     },
+     "CTU-IoT-Malware-Capture-42-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-43-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-44-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-48-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 3
+     },
+     "CTU-IoT-Malware-Capture-49-1": {
+      "unseen": 1,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-52-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-60-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 20
+     },
+     "CTU-IoT-Malware-Capture-7-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-8-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-9-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     }
+    },
+    "episodes_with_new_pairs": null,
+    "first_time_attacker": 28,
+    "first_time_attacker_by_period": {
+     "all": 28
+    },
+    "median_flows_per_episode": 47.0
+   },
+   "1800": {
+    "episodes": 96,
+    "hosts": 24,
+    "by_status": {
+     "unseen": 6,
+     "passive_only": 5,
+     "active_no_attack": 17,
+     "prior_attack": 68
+    },
+    "first_contact_strict": 6,
+    "first_contact_lenient": 11,
+    "first_contact_strict_by_period": {
+     "all": 6
+    },
+    "first_contact_lenient_by_period": {
+     "all": 11
+    },
+    "by_period_status": {
+     "all": {
+      "unseen": 6,
+      "passive_only": 5,
+      "active_no_attack": 17,
+      "prior_attack": 68
+     }
+    },
+    "by_family_status": {
+     "botnet_c2": {
+      "unseen": 2,
+      "passive_only": 4,
+      "active_no_attack": 10,
+      "prior_attack": 21
+     },
+     "ddos": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 18
+     },
+     "malware": {
+      "unseen": 2,
+      "passive_only": 1,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     },
+     "other": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 22
+     },
+     "scanning": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 4,
+      "prior_attack": 7
+     }
+    },
+    "by_stream_status": {
+     "CTU-IoT-Malware-Capture-1-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 8
+     },
+     "CTU-IoT-Malware-Capture-17-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 3,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-20-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-21-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-3-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 21
+     },
+     "CTU-IoT-Malware-Capture-33-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-34-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 6
+     },
+     "CTU-IoT-Malware-Capture-35-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 6
+     },
+     "CTU-IoT-Malware-Capture-36-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-39-1": {
+      "unseen": 1,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-42-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 2,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-43-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-44-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-48-1": {
+      "unseen": 0,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 3
+     },
+     "CTU-IoT-Malware-Capture-49-1": {
+      "unseen": 1,
+      "passive_only": 1,
+      "active_no_attack": 0,
+      "prior_attack": 2
+     },
+     "CTU-IoT-Malware-Capture-52-1": {
+      "unseen": 1,
+      "passive_only": 0,
+      "active_no_attack": 0,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-60-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 10
+     },
+     "CTU-IoT-Malware-Capture-7-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 1
+     },
+     "CTU-IoT-Malware-Capture-8-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     },
+     "CTU-IoT-Malware-Capture-9-1": {
+      "unseen": 0,
+      "passive_only": 0,
+      "active_no_attack": 1,
+      "prior_attack": 0
+     }
+    },
+    "episodes_with_new_pairs": null,
+    "first_time_attacker": 28,
+    "first_time_attacker_by_period": {
+     "all": 28
+    },
+    "median_flows_per_episode": 84.5
+   }
+  }
+ }
+}

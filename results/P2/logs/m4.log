@@ -1,0 +1,25 @@
+﻿ton_global_cut {'memory_hosts': 54, 'test_benign_flows': 367615, 'benign_fpr': 0.009915264611074085, 'episodes': 148, 'episode_detection': 0.6081081081081081, 'hosts': 13, 'hosts_detected': 11, 'by_status': {'active_no_attack': {'episodes': 1, 'detected': 0}, 'prior_attack': {'episodes': 146, 'detected': 90}, 'unseen': {'episodes': 1, 'detected': 0}}}
+  CTU-Honeypot-Capture-4-1: {'episodes': 0, 'detected': 0, 'benign_flows': 452, 'benign_fp': 193, 'attacker_ips': []}
+  CTU-Honeypot-Capture-5-1: {'episodes': 0, 'detected': 0, 'benign_flows': 1374, 'benign_fp': 414, 'attacker_ips': []}
+  CTU-IoT-Malware-Capture-1-1: {'episodes': 9, 'detected': 9, 'benign_flows': 469275, 'benign_fp': 469275, 'attacker_ips': ['192.168.100.103']}
+  CTU-IoT-Malware-Capture-17-1: {'episodes': 4, 'detected': 4, 'benign_flows': 31438, 'benign_fp': 31438, 'attacker_ips': ['192.168.100.111']}
+  CTU-IoT-Malware-Capture-20-1: {'episodes': 2, 'detected': 2, 'benign_flows': 3193, 'benign_fp': 3193, 'attacker_ips': ['192.168.100.103']}
+  CTU-IoT-Malware-Capture-21-1: {'episodes': 3, 'detected': 3, 'benign_flows': 3272, 'benign_fp': 3272, 'attacker_ips': ['192.168.100.113']}
+  CTU-IoT-Malware-Capture-3-1: {'episodes': 54, 'detected': 0, 'benign_flows': 4536, 'benign_fp': 0, 'attacker_ips': ['192.168.2.1', '192.168.2.5']}
+  CTU-IoT-Malware-Capture-33-1: {'episodes': 2, 'detected': 2, 'benign_flows': 1380791, 'benign_fp': 1380791, 'attacker_ips': ['192.168.1.197']}
+  CTU-IoT-Malware-Capture-34-1: {'episodes': 11, 'detected': 11, 'benign_flows': 1923, 'benign_fp': 1923, 'attacker_ips': ['192.168.1.195']}
+  CTU-IoT-Malware-Capture-35-1: {'episodes': 8, 'detected': 0, 'benign_flows': 8262389, 'benign_fp': 1482, 'attacker_ips': ['192.168.1.196']}
+  CTU-IoT-Malware-Capture-36-1: {'episodes': 2, 'detected': 2, 'benign_flows': 2663, 'benign_fp': 2663, 'attacker_ips': ['192.168.1.198']}
+  CTU-IoT-Malware-Capture-39-1: {'episodes': 9, 'detected': 1, 'benign_flows': 1943, 'benign_fp': 440, 'attacker_ips': ['192.168.1.1', '192.168.1.194']}
+  CTU-IoT-Malware-Capture-42-1: {'episodes': 2, 'detected': 2, 'benign_flows': 4420, 'benign_fp': 4420, 'attacker_ips': ['192.168.1.197']}
+  CTU-IoT-Malware-Capture-43-1: {'episodes': 4, 'detected': 4, 'benign_flows': 17415523, 'benign_fp': 17415523, 'attacker_ips': ['192.168.1.1', '192.168.1.198']}
+  CTU-IoT-Malware-Capture-44-1: {'episodes': 2, 'detected': 0, 'benign_flows': 211, 'benign_fp': 2, 'attacker_ips': ['192.168.1.199']}
+  CTU-IoT-Malware-Capture-48-1: {'episodes': 4, 'detected': 0, 'benign_flows': 3734, 'benign_fp': 11, 'attacker_ips': ['192.168.1.200']}
+  CTU-IoT-Malware-Capture-49-1: {'episodes': 4, 'detected': 1, 'benign_flows': 3665, 'benign_fp': 7, 'attacker_ips': ['192.168.1.1', '192.168.1.193']}
+  CTU-IoT-Malware-Capture-52-1: {'episodes': 2, 'detected': 2, 'benign_flows': 1794, 'benign_fp': 1794, 'attacker_ips': ['192.168.1.197']}
+  CTU-IoT-Malware-Capture-60-1: {'episodes': 21, 'detected': 21, 'benign_flows': 2476, 'benign_fp': 2476, 'attacker_ips': ['192.168.1.195']}
+  CTU-IoT-Malware-Capture-7-1: {'episodes': 2, 'detected': 0, 'benign_flows': 75955, 'benign_fp': 0, 'attacker_ips': ['192.168.100.108']}
+  CTU-IoT-Malware-Capture-8-1: {'episodes': 1, 'detected': 1, 'benign_flows': 2181, 'benign_fp': 2181, 'attacker_ips': ['192.168.100.113']}
+  CTU-IoT-Malware-Capture-9-1: {'episodes': 1, 'detected': 1, 'benign_flows': 22548, 'benign_fp': 22548, 'attacker_ips': ['192.168.100.111']}
+  Somfy-01: {'episodes': 0, 'detected': 0, 'benign_flows': 130, 'benign_fp': 5, 'attacker_ips': []}
+iot23_cross_capture {'benign_fpr': 0.6984449242750349, 'test_benign_flows': 27695886, 'episodes': 147, 'episode_detection': 0.4489795918367347, 'hosts': 15, 'hosts_detected': 7, 'by_status': {'active_no_attack': {'episodes': 17, 'detected': 14}, 'passive_only': {'episodes': 5, 'detected': 1}, 'prior_attack': {'episodes': 119, 'detected': 46}, 'unseen': {'episodes': 6, 'detected': 5}}}

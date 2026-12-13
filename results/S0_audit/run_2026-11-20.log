@@ -1,0 +1,268 @@
+######## ton_iot_sample 23:57:03
+  read train_test_network.csv: 211,043 flows
+{
+ "rows": 211043,
+ "families": {
+  "benign": 50000,
+  "injection_web": 40000,
+  "backdoor": 20000,
+  "bruteforce": 20000,
+  "ddos": 20000,
+  "dos": 20000,
+  "malware": 20000,
+  "scanning": 20000,
+  "mitm": 1043
+ },
+ "families_orig": {
+  "normal": 50000,
+  "backdoor": 20000,
+  "ddos": 20000,
+  "dos": 20000,
+  "injection": 20000,
+  "password": 20000,
+  "ransomware": 20000,
+  "scanning": 20000,
+  "xss": 20000,
+  "mitm": 1043
+ },
+ "unmapped_labels": [],
+ "duplicates_with_identifiers": 27041,
+ "duplicates_behaviour_only": 118607,
+ "behaviour_groups_with_conflicting_family": 104,
+ "missing_share": {},
+ "has_timestamps": false,
+ "src_ips": 51,
+ "dst_ips": 753,
+ "ip_only_rule_accuracy": 0.6479
+}
+               flows  src_ips  dst_ips  top_src_share  src_ips_also_benign
+family                                                                    
+benign         50000       40      558          0.438                   40
+injection_web  40000        5       19          0.484                    1
+backdoor       20000        3        5          0.993                    1
+bruteforce     20000        2       32          0.514                    1
+ddos           20000        4       13          0.833                    1
+dos            20000        4       80          0.934                    2
+malware        20000        5        6          0.467                    1
+scanning       20000        4       26          0.433                    2
+mitm            1043        6      121          0.502                    4
+######## done ton_iot_sample 23:57:12 exit 0
+######## nf_bot_iot 23:57:12
+  read NF-BoT-IoT.csv: 600,100 flows so far
+{
+ "rows": 600100,
+ "families": {
+  "scanning": 470655,
+  "ddos": 56844,
+  "dos": 56833,
+  "benign": 13859,
+  "other": 1909
+ },
+ "families_orig": {
+  "Reconnaissance": 470655,
+  "DDoS": 56844,
+  "DoS": 56833,
+  "Benign": 13859,
+  "Theft": 1909
+ },
+ "unmapped_labels": [],
+ "duplicates_with_identifiers": 0,
+ "duplicates_behaviour_only": 560199,
+ "behaviour_groups_with_conflicting_family": 31799,
+ "missing_share": {
+  "missed_bytes": 1.0,
+  "src_ip_bytes": 1.0,
+  "dst_ip_bytes": 1.0
+ },
+ "has_timestamps": false,
+ "src_ips": 15,
+ "dst_ips": 129,
+ "ip_only_rule_accuracy": 0.7901
+}
+           flows  src_ips  dst_ips  top_src_share  src_ips_also_benign
+family                                                                
+scanning  470655        8        8          0.264                    8
+ddos       56844        8        8          0.393                    8
+dos        56833        8        8          0.393                    8
+benign     13859       15      129          0.233                   15
+other       1909        4        4          0.674                    4
+######## done nf_bot_iot 23:57:23 exit 0
+######## ton_iot_full 23:57:23
+  read Network_dataset_1.csv: 1,000,000 flows
+  read Network_dataset_2.csv: 1,000,000 flows
+  read Network_dataset_3.csv: 1,000,000 flows
+  read Network_dataset_4.csv: 1,000,000 flows
+  read Network_dataset_5.csv: 1,000,000 flows
+  read Network_dataset_6.csv: 1,000,000 flows
+  read Network_dataset_7.csv: 1,000,000 flows
+  read Network_dataset_8.csv: 1,000,000 flows
+  read Network_dataset_9.csv: 1,000,000 flows
+  read Network_dataset_10.csv: 1,000,000 flows
+  read Network_dataset_11.csv: 1,000,000 flows
+  read Network_dataset_12.csv: 1,000,000 flows
+  read Network_dataset_13.csv: 1,000,000 flows
+  read Network_dataset_14.csv: 1,000,000 flows
+  read Network_dataset_15.csv: 1,000,000 flows
+  read Network_dataset_16.csv: 1,000,000 flows
+  read Network_dataset_17.csv: 1,000,000 flows
+  read Network_dataset_18.csv: 1,000,000 flows
+  read Network_dataset_19.csv: 1,000,000 flows
+  read Network_dataset_20.csv: 1,000,000 flows
+  read Network_dataset_21.csv: 1,000,000 flows
+  read Network_dataset_22.csv: 1,000,000 flows
+  read Network_dataset_23.csv: 339,021 flows
+{
+ "rows": 22339021,
+ "families": {
+  "scanning": 7140161,
+  "ddos": 6165008,
+  "dos": 3375328,
+  "injection_web": 2561603,
+  "bruteforce": 1718568,
+  "benign": 796380,
+  "backdoor": 508116,
+  "malware": 72805,
+  "mitm": 1052
+ },
+ "families_orig": {
+  "scanning": 7140161,
+  "ddos": 6165008,
+  "dos": 3375328,
+  "xss": 2108944,
+  "password": 1718568,
+  "normal": 796380,
+  "backdoor": 508116,
+  "injection": 452659,
+  "ransomware": 72805,
+  "mitm": 1052
+ },
+ "unmapped_labels": [],
+ "duplicates_with_identifiers": 2509527,
+ "duplicates_behaviour_only": 16103268,
+ "behaviour_groups_with_conflicting_family": 30290,
+ "missing_share": {
+  "src_bytes": 0.0
+ },
+ "has_timestamps": true,
+ "src_ips": 23414,
+ "dst_ips": 6523,
+ "ip_only_rule_accuracy": 0.6386,
+ "ts_min": "2019-04-02 09:45:58",
+ "ts_max": "2019-04-29 14:45:56",
+ "ts_span_hours": 653.0,
+ "ts_monotone_share": 1.0,
+ "protocol_T": {
+  "cuts": {
+   "train_end": "2019-04-25 20:50:58",
+   "val_end": "2019-04-26 04:33:34"
+  },
+  "flows_by_family_and_part": {
+   "backdoor": {
+    "train": 0,
+    "val": 0,
+    "test": 508116
+   },
+   "benign": {
+    "train": 393269,
+    "val": 35496,
+    "test": 367615
+   },
+   "bruteforce": {
+    "train": 0,
+    "val": 0,
+    "test": 1718568
+   },
+   "ddos": {
+    "train": 2041995,
+    "val": 3315357,
+    "test": 807656
+   },
+   "dos": {
+    "train": 3375328,
+    "val": 0,
+    "test": 0
+   },
+   "injection_web": {
+    "train": 452659,
+    "val": 0,
+    "test": 2108944
+   },
+   "malware": {
+    "train": 0,
+    "val": 0,
+    "test": 72805
+   },
+   "mitm": {
+    "train": 0,
+    "val": 0,
+    "test": 1052
+   },
+   "scanning": {
+    "train": 7140161,
+    "val": 0,
+    "test": 0
+   }
+  }
+ }
+}
+                 flows  src_ips  dst_ips  top_src_share  src_ips_also_benign            first_ts             last_ts
+family                                                                                                              
+scanning       7140161       64      292          0.473                   17 2019-04-23 12:10:10 2019-04-24 09:22:45
+ddos           6165008       13       49          0.414                    7 2019-04-25 14:48:47 2019-04-26 07:33:32
+dos            3375328        7      128          0.972                    5 2019-04-24 18:13:42 2019-04-25 02:50:21
+injection_web  2561603       12       79          0.399                    5 2019-04-25 05:49:20 2019-04-27 12:40:53
+bruteforce     1718568        7       68          0.632                    2 2019-04-26 13:45:48 2019-04-27 03:47:45
+benign          796380    23360     6080          0.201                23360 2019-04-02 09:45:58 2019-04-29 14:45:56
+backdoor        508116        4       11          0.999                    2 2019-04-28 07:29:59 2019-04-29 09:45:33
+malware          72805        5        6          0.504                    1 2019-04-28 03:49:50 2019-04-28 06:05:25
+mitm              1052        6      121          0.507                    4 2019-04-29 12:20:42 2019-04-29 14:45:29
+######## done ton_iot_full 00:02:31 exit 0
+######## nf_bot_iot_v2 00:02:31
+  read NF-BoT-IoT-v2.csv: 4,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 8,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 12,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 16,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 20,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 24,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 28,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 32,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 36,000,000 flows so far
+  read NF-BoT-IoT-v2.csv: 37,763,497 flows so far
+{
+ "rows": 37763497,
+ "families": {
+  "ddos": 18331847,
+  "dos": 16673183,
+  "scanning": 2620999,
+  "benign": 135037,
+  "other": 2431
+ },
+ "families_orig": {
+  "DDoS": 18331847,
+  "DoS": 16673183,
+  "Reconnaissance": 2620999,
+  "Benign": 135037,
+  "Theft": 2431
+ },
+ "unmapped_labels": [],
+ "duplicates_with_identifiers": 594958,
+ "duplicates_behaviour_only": 37713978,
+ "behaviour_groups_with_conflicting_family": 2713,
+ "missing_share": {
+  "missed_bytes": 1.0,
+  "src_ip_bytes": 1.0,
+  "dst_ip_bytes": 1.0
+ },
+ "has_timestamps": false,
+ "src_ips": 20,
+ "dst_ips": 291,
+ "ip_only_rule_accuracy": 0.4879
+}
+             flows  src_ips  dst_ips  top_src_share  src_ips_also_benign
+family                                                                  
+ddos      18331847        8        8          0.288                    8
+dos       16673183        8        8          0.300                    8
+scanning   2620999        8        8          0.274                    8
+benign      135037       20      291          0.528                   20
+other         2431        4        4          0.699                    4
+######## done nf_bot_iot_v2 00:08:57 exit 0

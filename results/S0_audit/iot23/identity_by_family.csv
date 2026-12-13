@@ -1,0 +1,8 @@
+family,flows,captures,src_ips,top_src_share,src_ips_also_benign
+scanning,154472702,11,9,0.3835,9
+botnet_c2,59702888,17,13,0.3529,13
+benign,27695886,23,48524,0.6289,48524
+ddos,19538713,7,7,0.6989,7
+other,8914,6,8,0.6687,8
+UNMAPPED,35,3,3,0.4571,3
+malware,18,3,3,0.7222,3

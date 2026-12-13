@@ -1,0 +1,50 @@
+# Harmonised attack families used by every paper. Keys: dataset loader name -> original label (lower case) -> family.
+# A family is the unit held out in leave-one-attack-family-out (protocol L) and the label space for cross-dataset
+# experiments (protocol X). Review this table once, before P1 results exist, and do not change it per experiment.
+#
+# Families: benign, dos, ddos, scanning, botnet_c2, mitm, injection_web, bruteforce, malware, backdoor, other
+
+ton_iot:
+  normal: benign
+  dos: dos
+  ddos: ddos
+  scanning: scanning
+  mitm: mitm
+  injection: injection_web
+  xss: injection_web
+  password: bruteforce
+  ransomware: malware
+  backdoor: backdoor
+
+iot23:   # IoT-23 'detailed-label' values (lower case); 'label' benign/malicious decides benign
+  "-": benign
+  benign: benign
+  partofahorizontalportscan: scanning
+  ddos: ddos
+  attack: other
+  c&c: botnet_c2
+  c&c-heartbeat: botnet_c2
+  c&c-heartbeat-attack: botnet_c2
+  c&c-heartbeat-filedownload: botnet_c2
+  c&c-filedownload: botnet_c2
+  c&c-torrent: botnet_c2
+  c&c-mirai: botnet_c2
+  c&c-torii: botnet_c2
+  partofahorizontalportscan-attack: scanning
+  c&c-partofahorizontalportscan: scanning
+  filedownload: malware
+  okiru: botnet_c2
+  okiru-attack: other
+  torrent: other
+
+netflow_bot_iot:   # NF-BoT-IoT (v1, v2) 'Attack' column (lower case)
+  benign: benign
+  ddos: ddos
+  dos: dos
+  reconnaissance: scanning
+  theft: other      # BoT-IoT data exfiltration + keylogging; too small (v1: 1,909 flows) to hold out alone
+
+# Families held out jointly in LOAFO because they are variants of one behaviour (reported in addition to single holds).
+joint_holdouts:
+  - [dos, ddos]
+  - [injection_web]

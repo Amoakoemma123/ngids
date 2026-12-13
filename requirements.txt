@@ -1,0 +1,10 @@
+# Installed already (system Python 3.10.11): torch==2.1.2+cu121, scikit-learn==1.7.2, xgboost==3.2.0, pandas, numpy,
+# scipy, networkx==3.4.2, pyyaml, pytest
+torch==2.1.2
+scikit-learn==1.7.2
+xgboost==3.2.0
+networkx==3.4.2
+pyyaml
+pytest
+# To install (Decision D4), into a virtual environment on E: that reuses the installed torch:
+torch_geometric==2.5.3
