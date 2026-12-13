@@ -1,0 +1,52 @@
+[23:43:03] stream 979153 flows, 29814 nodes, features 44; train/val/test 505075/48877/425201
+[23:44:18] seed 0: epoch 0: mean score attack 0.973 benign 0.009
+[23:45:30] seed 0: epoch 1: mean score attack 0.971 benign 0.008
+[23:46:49] seed 0: epoch 2: mean score attack 0.976 benign 0.008
+[23:48:05] seed 0: epoch 3: mean score attack 0.994 benign 0.002
+[23:49:13] seed 0: epoch 4: mean score attack 0.990 benign 0.003
+[23:49:49] seed 0: normal scored
+[23:50:25] seed 0: attack scored
+[23:51:00] seed 0: placebo scored
+[23:51:36] seed 0: attacker_shuffle scored
+[23:51:37] seed 0: M3 det@test1% normal 0.547 (FPR 0.010) / attack 0.074 (FPR 0.254) / placebo 0.541 (FPR 0.006) / attacker_shuffle 0.365 (FPR 0.011); R +0.466 S +0.182
+[23:52:45] seed 1: epoch 0: mean score attack 0.970 benign 0.010
+[23:53:58] seed 1: epoch 1: mean score attack 0.963 benign 0.013
+[23:55:07] seed 1: epoch 2: mean score attack 0.990 benign 0.004
+[23:56:16] seed 1: epoch 3: mean score attack 0.986 benign 0.004
+[23:57:26] seed 1: epoch 4: mean score attack 0.990 benign 0.003
+[23:58:03] seed 1: normal scored
+[23:58:40] seed 1: attack scored
+[23:59:17] seed 1: placebo scored
+[23:59:55] seed 1: attacker_shuffle scored
+[23:59:56] seed 1: M3 det@test1% normal 0.736 (FPR 0.010) / attack 0.480 (FPR 0.458) / placebo 0.743 (FPR 0.009) / attacker_shuffle 0.486 (FPR 0.010); R +0.264 S +0.250
+[00:01:10] seed 2: epoch 0: mean score attack 0.962 benign 0.013
+[00:02:24] seed 2: epoch 1: mean score attack 0.980 benign 0.008
+[00:03:36] seed 2: epoch 2: mean score attack 0.988 benign 0.004
+[00:04:45] seed 2: epoch 3: mean score attack 0.992 benign 0.003
+[00:05:54] seed 2: epoch 4: mean score attack 0.994 benign 0.002
+[00:06:29] seed 2: normal scored
+[00:07:05] seed 2: attack scored
+[00:07:45] seed 2: placebo scored
+[00:08:26] seed 2: attacker_shuffle scored
+[00:08:27] seed 2: M3 det@test1% normal 0.696 (FPR 0.010) / attack 0.547 (FPR 0.429) / placebo 0.696 (FPR 0.010) / attacker_shuffle 0.946 (FPR 0.012); R +0.149 S -0.250
+[00:09:42] seed 3: epoch 0: mean score attack 0.956 benign 0.013
+[00:10:56] seed 3: epoch 1: mean score attack 0.984 benign 0.005
+[00:12:11] seed 3: epoch 2: mean score attack 0.990 benign 0.004
+[00:13:24] seed 3: epoch 3: mean score attack 0.991 benign 0.003
+[00:14:35] seed 3: epoch 4: mean score attack 0.994 benign 0.002
+[00:15:13] seed 3: normal scored
+[00:15:50] seed 3: attack scored
+[00:16:27] seed 3: placebo scored
+[00:17:02] seed 3: attacker_shuffle scored
+[00:17:04] seed 3: M3 det@test1% normal 0.351 (FPR 0.010) / attack 0.223 (FPR 0.224) / placebo 0.365 (FPR 0.014) / attacker_shuffle 0.338 (FPR 0.009); R +0.142 S +0.014
+[00:18:13] seed 4: epoch 0: mean score attack 0.949 benign 0.016
+[00:19:30] seed 4: epoch 1: mean score attack 0.987 benign 0.004
+[00:20:49] seed 4: epoch 2: mean score attack 0.990 benign 0.004
+[00:21:59] seed 4: epoch 3: mean score attack 0.989 benign 0.004
+[00:23:11] seed 4: epoch 4: mean score attack 0.989 benign 0.004
+[00:23:51] seed 4: normal scored
+[00:24:26] seed 4: attack scored
+[00:25:03] seed 4: placebo scored
+[00:25:39] seed 4: attacker_shuffle scored
+[00:25:40] seed 4: M3 det@test1% normal 0.608 (FPR 0.010) / attack 0.480 (FPR 0.369) / placebo 0.601 (FPR 0.012) / attacker_shuffle 0.561 (FPR 0.030); R +0.122 S +0.047
+[00:25:40] done (2559 s)

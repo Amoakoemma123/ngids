@@ -1,0 +1,8 @@
+﻿[00:36:47] stream 979153 flows (attack 182773), train/val/test 505075/48877/425201; linked attack flows 182751 of 182773; test episodes with flows 151
+[00:36:48] flow features (979153, 44); computing normal history
+[00:37:09] seed 0: attack swap 13 pairs; history
+[00:37:30] seed 0: placebo swap 8 pairs; history
+[00:37:55] seed 0: attacker_shuffle swap 6 pairs; history
+[00:39:12] seed 0: M0_flow trained
+[00:41:13] seed 0: M1_flow+history trained
+[00:41:26] seed 0: M0_flow det@test1% normal 0.162 (FPR 0.000) / attack 0.162 (FPR 0.000) / placebo 0.162 (FPR 0.000) / attacker_shuffle 0.162 (FPR 0.000)
