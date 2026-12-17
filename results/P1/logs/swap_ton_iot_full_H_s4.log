@@ -1,0 +1,71 @@
+[22:56:46] ton_iot_full: 22,339,021 flows
+<repo>\ngids\splits.py:76: UserWarning: you are shuffling a 'Categorical' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(ips)
+  H: families test-only [], train-only ['backdoor', 'malware']
+[22:57:30] seed 4: frame 5,662,254 rows; targets {'train': 348908, 'val': 83593, 'test': 150491}
+[22:57:38]   swap attack: {'windows': 449, 'attacker_nodes': 792, 'matched_exact': 34, 'matched_adjacent': 35, 'matched_far': 660, 'unmatched': 63, 'pairs': 729, 'moved_flows': 1714399, 'far_band_gap_median': 7.0}
+[22:57:41]   swap placebo: {'windows': 1542, 'attacker_nodes': 0, 'matched_exact': 0, 'matched_adjacent': 0, 'matched_far': 0, 'unmatched': 0, 'pairs': 8436, 'moved_flows': 190918, 'far_band_gap_median': None}
+[22:58:14]   identity_only_lr: X (582992, 400)
+[22:58:21]     lr {'C': 0.1} val macroF1 0.7436
+[22:58:31]     lr {'C': 1.0} val macroF1 0.8190
+[22:58:38]     lr {'C': 10.0} val macroF1 0.8007
+[22:58:38]     swap attack: {'attack_n': 120218, 'attack_flip': 0.010580778252840673, 'attack_alarm_before': 0.011063235122860138, 'attack_alarm_after': 0.0006488213079572111, 'attack_correct_before': 0.01105491690096325, 'attack_correct_after': 0.0006155484203696618, 'benign_n': 5668, 'benign_flip': 0.0, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0, 'benign_correct_before': 1.0, 'benign_correct_after': 1.0}
+[22:58:38]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.0, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0, 'benign_correct_before': 1.0, 'benign_correct_after': 1.0}
+[22:58:38]   identity_only_lr: test macroF1 0.0556 supported 0.0556  recall@1%FPR 0.534  attack acc seen 0.000 unseen 0.020
+[22:58:38]   rf_flow: X (582992, 53)
+[22:59:16]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.8496
+[22:59:48]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8355
+[23:00:24]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.8612
+[23:00:55]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8363
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:00:58]     swap attack: {'attack_n': 120218, 'attack_flip': 0.0, 'attack_alarm_before': 0.9644063285032192, 'attack_alarm_after': 0.9644063285032192, 'attack_correct_before': 0.7933587316375251, 'attack_correct_after': 0.7933587316375251, 'benign_n': 5668, 'benign_flip': 0.0, 'benign_alarm_before': 0.009880028228652082, 'benign_alarm_after': 0.009880028228652082, 'benign_correct_before': 0.9901199717713479, 'benign_correct_after': 0.9901199717713479}
+[23:00:59]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.0, 'benign_alarm_before': 0.012583442031765518, 'benign_alarm_after': 0.012583442031765518, 'benign_correct_before': 0.9874165579682345, 'benign_correct_after': 0.9874165579682345}
+[23:00:59]   rf_flow: test macroF1 0.7555 supported 0.7555  recall@1%FPR 0.989  attack acc seen 0.697 unseen 0.889
+[23:00:59]   rf_matched: X (582992, 69)
+[23:01:35]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.7728
+[23:02:09]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.7481
+[23:02:44]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.7686
+[23:03:22]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.7370
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:03:25]     swap attack: {'attack_n': 120218, 'attack_flip': 0.0, 'attack_alarm_before': 0.9027516678034904, 'attack_alarm_after': 0.9027516678034904, 'attack_correct_before': 0.7639787718977191, 'attack_correct_after': 0.7639787718977191, 'benign_n': 5668, 'benign_flip': 0.0, 'benign_alarm_before': 0.000529287226534933, 'benign_alarm_after': 0.000529287226534933, 'benign_correct_before': 0.9994707127734651, 'benign_correct_after': 0.9994707127734651}
+[23:03:27]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.0, 'benign_alarm_before': 0.0008440113557891506, 'benign_alarm_after': 0.0008440113557891506, 'benign_correct_before': 0.9991559886442108, 'benign_correct_after': 0.9991559886442108}
+[23:03:27]   rf_matched: test macroF1 0.7110 supported 0.7110  recall@1%FPR 0.976  attack acc seen 0.609 unseen 0.914
+[23:03:27]   rf_matched_full: X (582992, 85)
+[23:04:08]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.8243
+[23:04:48]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8203
+[23:05:29]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.8256
+[23:06:10]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8259
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:06:13]     swap attack: {'attack_n': 120218, 'attack_flip': 0.5449683075745728, 'attack_alarm_before': 0.9544993262240263, 'attack_alarm_after': 0.4198372955796969, 'attack_correct_before': 0.8098121745495683, 'attack_correct_after': 0.33986591026302215, 'benign_n': 5668, 'benign_flip': 0.17889908256880735, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.17889908256880735, 'benign_correct_before': 1.0, 'benign_correct_after': 0.8211009174311926}
+[23:06:15]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.0032993171180848613, 'benign_alarm_before': 0.0002301849152152229, 'benign_alarm_after': 0.0035295020333000844, 'benign_correct_before': 0.9997698150847848, 'benign_correct_after': 0.9964704979667}
+[23:06:15]   rf_matched_full: test macroF1 0.7729 supported 0.7729  recall@1%FPR 0.968  attack acc seen 0.721 unseen 0.900
+[23:06:15]   rf_flow+identity: X (582992, 453)
+[23:07:13]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.9908
+[23:07:37]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.9690
+[23:08:16]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.9886
+[23:08:39]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.9666
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:08:42]     swap attack: {'attack_n': 120218, 'attack_flip': 0.3982099186477899, 'attack_alarm_before': 0.8989336039528191, 'attack_alarm_after': 0.5300537357134539, 'attack_correct_before': 0.7468349165682344, 'attack_correct_after': 0.4524447254154952, 'benign_n': 5668, 'benign_flip': 0.0017642907551164433, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0017642907551164433, 'benign_correct_before': 1.0, 'benign_correct_after': 0.9982357092448836}
+[23:08:43]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.002071664236937006, 'benign_alarm_before': 0.0002301849152152229, 'benign_alarm_after': 0.002148392542008747, 'benign_correct_before': 0.9997698150847848, 'benign_correct_after': 0.9978516074579913}
+[23:08:43]   rf_flow+identity: test macroF1 0.6723 supported 0.6723  recall@1%FPR 1.000  attack acc seen 0.607 unseen 0.883
+[23:09:06]   graphs: train 1604 windows, val 1598 windows, test 1604 windows
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:12:08]     swap attack: {'attack_n': 120218, 'attack_flip': 0.5629938944251277, 'attack_alarm_before': 0.9671180688416045, 'attack_alarm_after': 0.4547904639904174, 'attack_correct_before': 0.823271057578732, 'attack_correct_after': 0.39705368580412254, 'benign_n': 5668, 'benign_flip': 0.39008468595624557, 'benign_alarm_before': 0.00017642907551164433, 'benign_alarm_after': 0.38990825688073394, 'benign_correct_before': 0.9998235709244884, 'benign_correct_after': 0.6100917431192661}
+[23:12:09]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.008209928642676284, 'benign_alarm_before': 0.0011509245760761145, 'benign_alarm_after': 0.007979743727461061, 'benign_correct_before': 0.9988490754239239, 'benign_correct_after': 0.992020256272539}
+[23:12:09]   gnn_sage: test macroF1 0.8118 supported 0.8118  recall@1%FPR 0.996  attack acc seen 0.784 unseen 0.871  (epoch 39/60, cap False, 161.2 s)
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:17:34]     swap attack: {'attack_n': 120218, 'attack_flip': 0.6451779267663744, 'attack_alarm_before': 0.9562627892661665, 'attack_alarm_after': 0.40883228801011495, 'attack_correct_before': 0.8154020196642766, 'attack_correct_after': 0.2930592756492372, 'benign_n': 5668, 'benign_flip': 0.4287226534932957, 'benign_alarm_before': 0.019054340155257588, 'benign_alarm_after': 0.42537050105857444, 'benign_correct_before': 0.9809456598447425, 'benign_correct_after': 0.5746294989414256}
+[23:17:36]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.04051254507787923, 'benign_alarm_before': 0.007672830507174096, 'benign_alarm_after': 0.03974526202716182, 'benign_correct_before': 0.992327169492826, 'benign_correct_after': 0.9602547379728382}
+[23:17:36]   gnn_gcn: test macroF1 0.7991 supported 0.7991  recall@1%FPR 0.977  attack acc seen 0.754 unseen 0.882  (epoch 79/100, cap False, 320.9 s)
+<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[23:24:36]     swap attack: {'attack_n': 120218, 'attack_flip': 0.6120547671729691, 'attack_alarm_before': 0.9395265268096292, 'attack_alarm_after': 0.38765409506063986, 'attack_correct_before': 0.8141709228235372, 'attack_correct_after': 0.3385183583157264, 'benign_n': 5668, 'benign_flip': 0.31439661256175017, 'benign_alarm_before': 0.0040578687367678196, 'benign_alarm_after': 0.31069160197600565, 'benign_correct_before': 0.9959421312632322, 'benign_correct_after': 0.6893083980239944}
+[23:24:38]     swap placebo: {'attack_n': 0, 'benign_n': 13033, 'benign_flip': 0.012890355252052482, 'benign_alarm_before': 0.005984807795595795, 'benign_alarm_after': 0.008133200337604542, 'benign_correct_before': 0.9940151922044042, 'benign_correct_after': 0.9918667996623954}
+[23:24:38]   gnn_gat: test macroF1 0.7932 supported 0.7932  recall@1%FPR 0.981  attack acc seen 0.770 unseen 0.865  (epoch 78/99, cap False, 415.1 s)
+[23:24:39] saved H_s4_46cc3f82dbdc_a27010a.json (1674.2 s)

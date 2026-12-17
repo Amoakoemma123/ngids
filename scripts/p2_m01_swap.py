@@ -35,6 +35,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--k", type=int, default=3)
+    ap.add_argument("--np", action="store_true", help="randomised Neyman-Pearson test thresholds (ps.np_threshold): "
+                    "realised FPR = target even with tied scores; output ton_np_<commit>.json")
     a = ap.parse_args()
     out = config.RESULTS / "P2" / "swap"
     out.mkdir(parents=True, exist_ok=True)
@@ -83,19 +85,24 @@ def main():
             # "realised FPR <= target"; the realised value and the benign mass at the maximum score are recorded
             rs[name]["benign_mass_at_max_score"] = float((te_b == te_b.max()).mean())
             thrs = {}
+            u = np.random.default_rng(1000 + seed).random(len(d_te))
             for fpr in FPRS:
+                if a.np:
+                    thrs[f"np{fpr}"] = ps.np_threshold(te_b, fpr)
+                    continue
                 # main: threshold fixed from the NORMAL test benign scores (realised test FPR = fpr), same for all
                 # conditions; secondary: deployable validation threshold (realised FPR reported)
-                thrs[f"test{fpr}"] = float(np.quantile(te_b, 1 - fpr, method="higher"))
-                thrs[f"val{fpr}"] = float(np.quantile(va_b, 1 - fpr, method="higher"))
+                thrs[f"test{fpr}"] = (float(np.quantile(te_b, 1 - fpr, method="higher")), 0.0)
+                thrs[f"val{fpr}"] = (float(np.quantile(va_b, 1 - fpr, method="higher")), 0.0)
             for c in conds:
-                for key, thr in thrs.items():
-                    met, et = ps.episode_metrics(d_te, scores[c], thr, ep, seed=seed)
+                for key, (thr, q) in thrs.items():
+                    met, et = ps.episode_metrics(d_te, scores[c], thr, ep, seed=seed, q=q, u=u)
                     rs[name][c][key] = met
-                    if key.startswith("test"):
+                    if not key.startswith("val"):
                         et.to_csv(out / f"episodes_ton_{name}_{c}_{key}_s{seed}_{commit}.csv")
-            log(f"seed {seed}: {name} det@test1% " + " / ".join(
-                f"{c} {rs[name][c]['test0.01']['detection']:.3f} (FPR {rs[name][c]['test0.01']['test_benign_fpr']:.3f})"
+            k1 = "np0.01" if a.np else "test0.01"
+            log(f"seed {seed}: {name} det@{k1} " + " / ".join(
+                f"{c} {rs[name][c][k1]['detection']:.3f} (FPR {rs[name][c][k1]['test_benign_fpr']:.3f})"
                 for c in conds))
         rs["M4_memory"] = {}
         for c in conds:
@@ -115,8 +122,8 @@ def main():
         m4["reliance"] = m4["placebo"]["flag"]["detection"] - m4["attack"]["flag"]["detection"]
         m4["identity_specificity"] = m4["normal"]["flag"]["detection"] - m4["attacker_shuffle"]["flag"]["detection"]
         res["seeds"][seed] = rs
-    runlog.save(res, {"script": "p2_m01_swap", "k": a.k, "seeds": a.seeds, "rf": RF, "fprs": FPRS},
-                out / f"ton_{commit}.json")
+    runlog.save(res, {"script": "p2_m01_swap", "np": a.np, "k": a.k, "seeds": a.seeds, "rf": RF, "fprs": FPRS},
+                out / f"ton_{'np_' if a.np else ''}{commit}.json")
     log(f"done ({time.time() - T0:.0f} s)")
 
 

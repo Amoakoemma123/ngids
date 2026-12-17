@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<repo>\scripts\p1_run.py", line 254, in <module>
+    main()
+  File "<repo>\scripts\p1_run.py", line 147, in main
+    df = load_dataset(a.dataset)                    # reloaded per seed and freed once the frame is built
+  File "<repo>\ngids\data\loaders.py", line 167, in load_dataset
+    df = LOADERS[entry["loader"]](src, entry["has_ts"], **kw)
+  File "<repo>\ngids\data\loaders.py", line 147, in load_prebuilt
+    return pd.read_parquet(path)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\io\parquet.py", line 669, in read_parquet
+    return impl.read(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\io\parquet.py", line 258, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\io\parquet.py", line 141, in _get_path_or_handle
+    handles = get_handle(
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\io\common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: '<repo>\\data\\interim\\p1\\iot23_p1.parquet'

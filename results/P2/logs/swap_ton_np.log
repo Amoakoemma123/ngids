@@ -1,0 +1,43 @@
+[00:14:53] stream 979153 flows (attack 182773), train/val/test 505075/48877/425201; linked attack flows 182751 of 182773; test episodes with flows 151
+[00:14:54] flow features (979153, 44); computing normal history
+[00:15:14] seed 0: attack swap 13 pairs; history
+[00:15:35] seed 0: placebo swap 8 pairs; history
+[00:15:56] seed 0: attacker_shuffle swap 6 pairs; history
+[00:17:24] seed 0: M0_flow trained
+[00:17:39] seed 0: M0_flow det@np0.01 normal 0.169 (FPR 0.010) / attack 0.169 (FPR 0.010) / placebo 0.169 (FPR 0.010) / attacker_shuffle 0.169 (FPR 0.010)
+[00:20:15] seed 0: M1_flow+history trained
+[00:20:29] seed 0: M1_flow+history det@np0.01 normal 0.088 (FPR 0.010) / attack 0.088 (FPR 0.002) / placebo 0.088 (FPR 0.003) / attacker_shuffle 0.128 (FPR 0.028)
+[00:20:29] seed 0: M4 normal 0.622 (FPR 0.010) / attack 0.230 (FPR 0.459) / placebo 0.622 (FPR 0.010) / attacker_shuffle 0.588 (FPR 0.112)
+[00:20:30] seed 1: attack swap 13 pairs; history
+[00:20:52] seed 1: placebo swap 8 pairs; history
+[00:21:13] seed 1: attacker_shuffle swap 6 pairs; history
+[00:22:35] seed 1: M0_flow trained
+[00:22:51] seed 1: M0_flow det@np0.01 normal 0.176 (FPR 0.010) / attack 0.176 (FPR 0.010) / placebo 0.176 (FPR 0.010) / attacker_shuffle 0.176 (FPR 0.010)
+[00:25:15] seed 1: M1_flow+history trained
+[00:25:27] seed 1: M1_flow+history det@np0.01 normal 0.088 (FPR 0.010) / attack 0.081 (FPR 0.012) / placebo 0.088 (FPR 0.008) / attacker_shuffle 0.095 (FPR 0.010)
+[00:25:27] seed 1: M4 normal 0.622 (FPR 0.010) / attack 0.223 (FPR 0.607) / placebo 0.622 (FPR 0.010) / attacker_shuffle 0.926 (FPR 0.112)
+[00:25:28] seed 2: attack swap 13 pairs; history
+[00:25:48] seed 2: placebo swap 8 pairs; history
+[00:26:10] seed 2: attacker_shuffle swap 6 pairs; history
+[00:27:29] seed 2: M0_flow trained
+[00:27:43] seed 2: M0_flow det@np0.01 normal 0.169 (FPR 0.010) / attack 0.169 (FPR 0.010) / placebo 0.169 (FPR 0.010) / attacker_shuffle 0.169 (FPR 0.010)
+[00:30:10] seed 2: M1_flow+history trained
+[00:30:24] seed 2: M1_flow+history det@np0.01 normal 0.101 (FPR 0.010) / attack 0.095 (FPR 0.007) / placebo 0.095 (FPR 0.005) / attacker_shuffle 0.095 (FPR 0.010)
+[00:30:25] seed 2: M4 normal 0.622 (FPR 0.010) / attack 0.230 (FPR 0.459) / placebo 0.622 (FPR 0.010) / attacker_shuffle 0.993 (FPR 0.010)
+[00:30:25] seed 3: attack swap 13 pairs; history
+[00:30:47] seed 3: placebo swap 8 pairs; history
+[00:31:11] seed 3: attacker_shuffle swap 6 pairs; history
+[00:32:31] seed 3: M0_flow trained
+[00:32:46] seed 3: M0_flow det@np0.01 normal 0.176 (FPR 0.010) / attack 0.176 (FPR 0.010) / placebo 0.176 (FPR 0.010) / attacker_shuffle 0.176 (FPR 0.010)
+[00:35:16] seed 3: M1_flow+history trained
+[00:35:29] seed 3: M1_flow+history det@np0.01 normal 0.088 (FPR 0.010) / attack 0.095 (FPR 0.002) / placebo 0.088 (FPR 0.004) / attacker_shuffle 0.122 (FPR 0.029)
+[00:35:30] seed 3: M4 normal 0.622 (FPR 0.010) / attack 0.230 (FPR 0.566) / placebo 0.622 (FPR 0.010) / attacker_shuffle 0.635 (FPR 0.112)
+[00:35:30] seed 4: attack swap 13 pairs; history
+[00:35:52] seed 4: placebo swap 8 pairs; history
+[00:36:14] seed 4: attacker_shuffle swap 6 pairs; history
+[00:37:33] seed 4: M0_flow trained
+[00:37:47] seed 4: M0_flow det@np0.01 normal 0.169 (FPR 0.010) / attack 0.169 (FPR 0.010) / placebo 0.169 (FPR 0.010) / attacker_shuffle 0.169 (FPR 0.010)
+[00:40:10] seed 4: M1_flow+history trained
+[00:40:24] seed 4: M1_flow+history det@np0.01 normal 0.081 (FPR 0.010) / attack 0.115 (FPR 0.012) / placebo 0.081 (FPR 0.008) / attacker_shuffle 0.101 (FPR 0.010)
+[00:40:24] seed 4: M4 normal 0.622 (FPR 0.010) / attack 0.230 (FPR 0.619) / placebo 0.622 (FPR 0.010) / attacker_shuffle 0.993 (FPR 0.112)
+[00:40:25] done (1533 s)

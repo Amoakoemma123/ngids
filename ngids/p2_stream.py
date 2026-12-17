@@ -201,11 +201,24 @@ def make_swaps(d: pd.DataFrame, hosts: pd.Index, kind: str, seed: int) -> tuple[
 
 
 # ---------------------------------------------------------------- metrics
+def np_threshold(benign_scores: np.ndarray, alpha: float) -> tuple[float, float]:
+    """Randomised Neyman-Pearson operating point: flag score > thr, and score == thr with probability q, so that the
+    expected benign FPR equals alpha even when tied scores make alpha unreachable by a plain threshold."""
+    b = np.asarray(benign_scores)
+    thr = float(np.quantile(b, 1 - alpha, method="higher"))
+    gt, eq = float((b > thr).mean()), float((b == thr).mean())
+    q = float(np.clip((alpha - gt) / eq, 0.0, 1.0)) if eq > 0 else 0.0
+    return thr, q
+
+
 def episode_metrics(d_test: pd.DataFrame, score: np.ndarray, thr: float, ep: pd.DataFrame,
-                    n_boot: int = 2000, seed: int = 0) -> dict:
-    """Episode detected iff one of its kept flows scores above thr; delay = first alert ts - episode t0 (full data).
+                    n_boot: int = 2000, seed: int = 0, q: float = 0.0, u: np.ndarray | None = None) -> dict:
+    """Episode detected iff one of its kept flows is flagged (score > thr, or score == thr with probability q using the
+    fixed uniforms u, shared across conditions); delay = first alert ts - episode t0 (full data).
     CIs: bootstrap over attacker hosts (clustered). Realised benign FPR on test benign flows."""
     flag = score > thr
+    if q > 0:
+        flag = flag | ((score == thr) & (u < q))
     benign = d_test["label"].to_numpy() == 0
     x = pd.DataFrame({"eid": d_test["episode"].to_numpy(), "ts": d_test["ts"].to_numpy(), "flag": flag})
     x = x[x["eid"] >= 0]
@@ -223,7 +236,7 @@ def episode_metrics(d_test: pd.DataFrame, score: np.ndarray, thr: float, ep: pd.
     for _ in range(n_boot):
         h = rng.choice(len(hosts), len(hosts), replace=True)
         boots.append(per["sum"].to_numpy()[h].sum() / per["size"].to_numpy()[h].sum())
-    out = {"threshold": float(thr), "test_benign_fpr": float(flag[benign].mean()),
+    out = {"threshold": float(thr), "tie_q": float(q), "test_benign_fpr": float(flag[benign].mean()),
            "episodes": int(len(e)), "detection": float(e["detected"].mean()),
            "detection_ci95": [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))],
            "median_delay_s": float(e.loc[e["detected"], "delay_s"].median()) if e["detected"].any() else None,
@@ -233,3 +246,71 @@ def episode_metrics(d_test: pd.DataFrame, score: np.ndarray, thr: float, ep: pd.
            "by_family": {k: {"episodes": int(len(g)), "detected": int(g["detected"].sum())}
                          for k, g in e.groupby("family")}}
     return out, e[["src", "family", "status", "detected", "delay_s", "k_alert"]]
+
+
+# ---------------------------------------------------------------- IoT-23 stream (capture-disjoint arm, D6)
+def build_iot23_stream(k: int = 3, cap: int = 20, gap: int = 300, cache: bool = True) -> pd.DataFrame:
+    """All captures, thinned per capture: first k flows per (src, dst, family, minute), then first `cap` per
+    (src, family, minute) (scanning hits a new destination per flow, so the first rule alone does not thin it).
+    Columns src_ip/dst_ip are capture-namespaced ('<capture>|<ip>', the G2a host key, used for episode linking and the
+    'reset' keying); src_raw/dst_raw keep the plain IP (the 'carried' keying). Episodes: results/P2/G2a/iot23."""
+    path = config.DATA / "interim" / f"p2_iot23_stream_k{k}_c{cap}_g{gap}.parquet"
+    if cache and path.exists():
+        return pd.read_parquet(path)
+    from .data.schema import harmonise_families
+    cols = ["ts", "src_ip", "dst_ip", "label", "family_orig", "capture"] + NUMERIC + CATEGORICAL
+    src = config.DATA / "interim" / "iot23"
+    out = []
+    for c in sorted(x for x in src.iterdir() if x.is_dir() and (x / "_DONE").exists()):
+        parts = []
+        for f in sorted(c.glob("part-*.parquet")):
+            d = pd.read_parquet(f, columns=cols)
+            for col in ("src_ip", "dst_ip", "family_orig", "capture", *CATEGORICAL):
+                d[col] = d[col].astype(str)
+            d = harmonise_families(d, "iot23")
+            parts.append(_thin(d, k, cap))
+        d = _thin(pd.concat(parts, ignore_index=True), k, cap)
+        out.append(d)
+    d = pd.concat(out, ignore_index=True)
+    d["src_raw"], d["dst_raw"] = d["src_ip"], d["dst_ip"]
+    d["src_ip"] = d["capture"] + "|" + d["src_raw"]
+    d["dst_ip"] = d["capture"] + "|" + d["dst_raw"]
+    d = d.sort_values(["capture", "ts"], kind="mergesort").reset_index(drop=True)
+    ep = pd.read_csv(G2A / "iot23" / f"episodes_g{gap}.csv")
+    d = link_episodes(d, ep.assign(src=ep["host"]))
+    if cache:
+        d.to_parquet(path, index=False)
+    return d
+
+
+def _thin(d: pd.DataFrame, k: int, cap: int) -> pd.DataFrame:
+    d = d.sort_values("ts", kind="mergesort")
+    m = d["ts"] // 60
+    r1 = d.groupby([d["src_ip"], d["dst_ip"], d["family"], m], sort=False).cumcount().to_numpy()
+    d = d[r1 < k]
+    m = d["ts"] // 60
+    r2 = d.groupby([d["src_ip"], d["family"], m], sort=False).cumcount().to_numpy()
+    return d[r2 < cap].reset_index(drop=True)
+
+
+def capture_sequence(d: pd.DataFrame, seed: int, test_share: float = 0.30):
+    """Capture-disjoint split (splits.split_capture_disjoint test-capture rule: scanning, botnet_c2, ddos on both
+    sides; no validation part, thresholds come from test benign scores as on TON) and a stream order: training
+    captures, then test captures, each a contiguous block in its own time order, times shifted so the stream is
+    non-decreasing (one network after another, 1 h apart). Returns (order, period, t, {part: captures})."""
+    from .splits import split_capture_disjoint
+    cap_fam = d[["capture", "family"]].drop_duplicates().reset_index(drop=True)
+    test_caps = set(split_capture_disjoint(cap_fam, test_share=test_share, seed=seed)["test_captures"])
+    rng = np.random.default_rng(seed)
+    allc = sorted(set(d["capture"]))
+    parts = {"train": sorted(c for c in allc if c not in test_caps), "test": sorted(test_caps)}
+    seq = [("train", c) for c in rng.permutation(parts["train"])] + [("test", c) for c in rng.permutation(parts["test"])]
+    order, period, tnew, t_end = [], [], [], 0.0
+    cap_arr, ts = d["capture"].to_numpy(), d["ts"].to_numpy(dtype="float64")
+    for name, c in seq:
+        idx = np.flatnonzero(cap_arr == c)
+        idx = idx[np.argsort(ts[idx], kind="mergesort")]
+        tt = ts[idx] - ts[idx[0]] + t_end + 3600.0
+        t_end = float(tt[-1])
+        order.append(idx); period += [name] * len(idx); tnew.append(tt)
+    return np.concatenate(order), np.array(period), np.concatenate(tnew), parts

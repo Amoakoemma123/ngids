@@ -1,0 +1,16 @@
+,src,family,status,detected,delay_s,k_alert
+9,CTU-IoT-Malware-Capture-17-1|192.168.100.111,scanning,active_no_attack,False,,
+10,CTU-IoT-Malware-Capture-17-1|192.168.100.111,botnet_c2,active_no_attack,True,41957.05200505257,14000.0
+11,CTU-IoT-Malware-Capture-17-1|192.168.100.111,ddos,active_no_attack,False,,
+12,CTU-IoT-Malware-Capture-17-1|192.168.100.111,other,prior_attack,False,,
+13,CTU-IoT-Malware-Capture-20-1|192.168.100.103,botnet_c2,active_no_attack,False,,
+14,CTU-IoT-Malware-Capture-20-1|192.168.100.103,botnet_c2,prior_attack,False,,
+106,CTU-IoT-Malware-Capture-43-1|192.168.1.1,malware,unseen,False,,
+107,CTU-IoT-Malware-Capture-43-1|192.168.1.198,botnet_c2,active_no_attack,True,189.11068105697632,12.0
+108,CTU-IoT-Malware-Capture-43-1|192.168.1.198,scanning,prior_attack,True,56.0270299911499,21.0
+109,CTU-IoT-Malware-Capture-43-1|192.168.1.198,ddos,prior_attack,False,,
+120,CTU-IoT-Malware-Capture-52-1|192.168.1.197,botnet_c2,unseen,False,,
+121,CTU-IoT-Malware-Capture-52-1|192.168.1.197,scanning,prior_attack,True,1057.2504470348358,360.0
+143,CTU-IoT-Malware-Capture-7-1|192.168.100.108,botnet_c2,active_no_attack,True,29.76071310043335,5.0
+144,CTU-IoT-Malware-Capture-7-1|192.168.100.108,ddos,prior_attack,False,,
+145,CTU-IoT-Malware-Capture-8-1|192.168.100.113,botnet_c2,active_no_attack,True,355.56445503234863,31.0

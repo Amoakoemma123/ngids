@@ -112,3 +112,32 @@ def neighbourhood_features(df: pd.DataFrame, windows: np.ndarray, node: str = "i
             feats[f"{role}_sum_{c}"] = np.bincount(g, weights=vals[c], minlength=ng)[g].astype(np.float32)
         del g
     return pd.DataFrame(feats, index=df.index)
+
+
+def neighbourhood_features_other_role(df: pd.DataFrame, windows: np.ndarray, node: str = "ip") -> pd.DataFrame:
+    """The complement of neighbourhood_features: per flow, aggregates of its SOURCE node over the flows it RECEIVES
+    and of its DESTINATION node over the flows it SENDS in the window. Together with neighbourhood_features this gives
+    each endpoint both directions, i.e. the node aggregates a one-hop GNN sees (P1 'matched, full')."""
+    s_cols, d_cols = NODE_KEYS[node]
+    src, dst = _node_ids(df, s_cols), _node_ids(df, d_cols)
+    codes, _ = pd.factorize(np.concatenate([src, dst]))
+    sc, dc = codes[:len(df)], codes[len(df):]
+    del src, dst, codes
+    w = pd.factorize(windows)[0].astype(np.int64)
+    n_nodes = int(max(sc.max(), dc.max())) + 1
+    dport = pd.factorize(df["dst_port"].values)[0]
+    vals = {c: pd.to_numeric(df[c], errors="coerce").fillna(0).values.astype(np.float64) for c in AGG_COLS}
+    k_out, k_in = w * n_nodes + sc, w * n_nodes + dc            # (window, node) keys of a flow's sender / receiver
+    feats = {}
+    # aggregate as receiver (grouped by k_in), looked up at the flow's source; as sender (k_out), at its destination
+    for name, gkey, peer, lookup in (("srcnode_in", k_in, sc, k_out), ("dstnode_out", k_out, dc, k_in)):
+        allk, inv = np.unique(np.concatenate([gkey, lookup]), return_inverse=True)
+        g, l = inv[:len(df)], inv[len(df):]
+        ng = len(allk)
+        feats[f"{name}_flows"] = np.bincount(g, minlength=ng)[l].astype(np.float32)
+        feats[f"{name}_peers"] = _nunique_per_group(g, peer, ng)[l].astype(np.float32)
+        feats[f"{name}_dports"] = _nunique_per_group(g, dport, ng)[l].astype(np.float32)
+        for c in AGG_COLS:
+            feats[f"{name}_sum_{c}"] = np.bincount(g, weights=vals[c], minlength=ng)[l].astype(np.float32)
+        del g, l, inv, allk
+    return pd.DataFrame(feats, index=df.index)

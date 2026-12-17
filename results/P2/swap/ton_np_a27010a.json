@@ -1,0 +1,6455 @@
+{
+ "manifest": {
+  "commit": "f41b7cc",
+  "dirty": false,
+  "config": {
+   "script": "p2_m01_swap",
+   "np": true,
+   "k": 3,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "rf": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 1
+   },
+   "fprs": [
+    0.01,
+    0.001
+   ]
+  },
+  "config_hash": "0df6bf0afd70",
+  "time": "2026-12-14 00:40:25",
+  "python": "3.10.11"
+ },
+ "result": {
+  "stream": {
+   "flows": 979153,
+   "attack": 182773,
+   "k": 3,
+   "swap_at_ts": 1556253218.0
+  },
+  "rf_params": {
+   "n_estimators": 200,
+   "max_depth": null,
+   "min_samples_leaf": 1
+  },
+  "seeds": {
+   "0": {
+    "pairs": {
+     "attack": [
+      [
+       "192.168.1.38",
+       "192.168.1.169",
+       10,
+       10
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.180",
+       14,
+       14
+      ],
+      [
+       "192.168.1.35",
+       "172.17.0.3",
+       9,
+       10
+      ],
+      [
+       "192.168.1.32",
+       "192.168.1.194",
+       14,
+       15
+      ],
+      [
+       "192.168.1.33",
+       "192.168.1.250",
+       11,
+       11
+      ],
+      [
+       "192.168.1.6",
+       "192.168.1.17",
+       11,
+       10
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.186",
+       11,
+       10
+      ],
+      [
+       "192.168.1.31",
+       "192.168.1.79",
+       14,
+       15
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.49",
+       9,
+       10
+      ],
+      [
+       "192.168.1.37",
+       "10.49.22.22",
+       0,
+       1
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.1",
+       13,
+       13
+      ],
+      [
+       "192.168.1.36",
+       "192.168.1.184",
+       11,
+       15
+      ],
+      [
+       "192.168.1.193",
+       "192.168.1.195",
+       15,
+       16
+      ]
+     ],
+     "placebo": [
+      [
+       "172.17.0.6",
+       "10.49.22.22",
+       3,
+       1
+      ],
+      [
+       "192.168.1.194",
+       "192.168.1.184",
+       15,
+       15
+      ],
+      [
+       "192.168.1.1",
+       "192.168.1.180",
+       13,
+       14
+      ],
+      [
+       "192.168.1.190",
+       "192.168.1.152",
+       17,
+       17
+      ],
+      [
+       "192.168.1.169",
+       "192.168.1.49",
+       10,
+       10
+      ],
+      [
+       "192.168.1.195",
+       "192.168.1.79",
+       16,
+       15
+      ],
+      [
+       "192.168.1.17",
+       "192.168.1.186",
+       10,
+       10
+      ],
+      [
+       "192.168.1.250",
+       "172.17.0.3",
+       11,
+       10
+      ]
+     ],
+     "attacker_shuffle": [
+      [
+       "192.168.1.38",
+       "192.168.1.35",
+       10,
+       9
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.32",
+       14,
+       14
+      ],
+      [
+       "192.168.1.33",
+       "192.168.1.6",
+       11,
+       11
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.36",
+       11,
+       11
+      ],
+      [
+       "192.168.1.31",
+       "192.168.1.39",
+       14,
+       13
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.193",
+       9,
+       15
+      ]
+     ]
+    },
+    "M0_flow": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.13748285456754322,
+       "test_benign_fpr": 0.010002312201623982,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08744007273929576,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.007822823999686482,
+       "test_benign_fpr": 0.00103096990057533,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08107834555202977,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.13748285456754322,
+       "test_benign_fpr": 0.010002312201623982,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08744007273929576,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.007822823999686482,
+       "test_benign_fpr": 0.00103096990057533,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08107834555202977,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.13748285456754322,
+       "test_benign_fpr": 0.010002312201623982,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08744007273929576,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.007822823999686482,
+       "test_benign_fpr": 0.00103096990057533,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08107834555202977,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.13748285456754322,
+       "test_benign_fpr": 0.010002312201623982,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08744007273929576,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9989012479782104,
+       "tie_q": 0.007822823999686482,
+       "test_benign_fpr": 0.00103096990057533,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08107834555202977,
+        0.6216216216216216
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 0.00045699985038695376,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     }
+    },
+    "M1_flow+history": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.9235785953177269,
+       "test_benign_fpr": 0.009999591964419297,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04545025728987993,
+        0.30235672757475063
+       ],
+       "median_delay_s": 19.0,
+       "median_flows_to_alert": 21.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8238815789473686,
+       "test_benign_fpr": 0.0009820056308910137,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.0189865918771372,
+        0.25
+       ],
+       "median_delay_s": 98.0,
+       "median_flows_to_alert": 48.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 1
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.9235785953177269,
+       "test_benign_fpr": 0.0019232077037117637,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04400953545232274,
+        0.30439219165927217
+       ],
+       "median_delay_s": 19.0,
+       "median_flows_to_alert": 21.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8238815789473686,
+       "test_benign_fpr": 0.0,
+       "episodes": 148,
+       "detection": 0.0472972972972973,
+       "detection_ci95": [
+        0.011494252873563218,
+        0.2413793103448276
+       ],
+       "median_delay_s": 83.0,
+       "median_flows_to_alert": 47.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 7
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.9235785953177269,
+       "test_benign_fpr": 0.002638630088543721,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04545025728987993,
+        0.30235672757475063
+       ],
+       "median_delay_s": 6.0,
+       "median_flows_to_alert": 16.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8238815789473686,
+       "test_benign_fpr": 2.7202372046842485e-06,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.0189865918771372,
+        0.25
+       ],
+       "median_delay_s": 132.0,
+       "median_flows_to_alert": 68.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 1
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.9235785953177269,
+       "test_benign_fpr": 0.027882431348013548,
+       "episodes": 148,
+       "detection": 0.12837837837837837,
+       "detection_ci95": [
+        0.06328988842747786,
+        0.4883720930232558
+       ],
+       "median_delay_s": 74.0,
+       "median_flows_to_alert": 19.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 18
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 5
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 5
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 4
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8238815789473686,
+       "test_benign_fpr": 0.0014689280905294943,
+       "episodes": 148,
+       "detection": 0.06756756756756757,
+       "detection_ci95": [
+        0.029411764705882353,
+        0.27452205882352937
+       ],
+       "median_delay_s": 492.5,
+       "median_flows_to_alert": 43.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 10
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 5
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 1
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 2.7202372046842485e-06,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.006756756756756757
+     },
+     "identity_specificity": {
+      "np0.01": -0.04054054054054053,
+      "np0.001": -0.013513513513513514
+     }
+    },
+    "M4_memory": {
+     "normal": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.16821338850302942,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attack": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.4587924867048407,
+       "episodes": 148,
+       "detection": 0.22972972972972974,
+       "detection_ci95": [
+        0.1386059616599958,
+        0.6721460506706407
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 33
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 8
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 7
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 11
+        }
+       }
+      }
+     },
+     "placebo": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.16821338850302942,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.1118887967030725,
+       "episodes": 148,
+       "detection": 0.5878378378378378,
+       "detection_ci95": [
+        0.18776525821596243,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 85
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 56
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 4
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "reliance": 0.3918918918918919,
+     "identity_specificity": 0.03378378378378377
+    }
+   },
+   "1": {
+    "pairs": {
+     "attack": [
+      [
+       "192.168.1.193",
+       "192.168.1.194",
+       15,
+       15
+      ],
+      [
+       "192.168.1.38",
+       "172.17.0.3",
+       10,
+       10
+      ],
+      [
+       "192.168.1.35",
+       "192.168.1.17",
+       9,
+       10
+      ],
+      [
+       "192.168.1.37",
+       "10.49.22.22",
+       0,
+       1
+      ],
+      [
+       "192.168.1.6",
+       "192.168.1.250",
+       11,
+       11
+      ],
+      [
+       "192.168.1.32",
+       "192.168.1.180",
+       14,
+       14
+      ],
+      [
+       "192.168.1.33",
+       "192.168.1.186",
+       11,
+       10
+      ],
+      [
+       "192.168.1.36",
+       "192.168.1.169",
+       11,
+       10
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.49",
+       11,
+       10
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.1",
+       14,
+       13
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.184",
+       13,
+       15
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.79",
+       9,
+       15
+      ],
+      [
+       "192.168.1.31",
+       "192.168.1.195",
+       14,
+       16
+      ]
+     ],
+     "placebo": [
+      [
+       "172.17.0.3",
+       "192.168.1.49",
+       10,
+       10
+      ],
+      [
+       "192.168.1.195",
+       "192.168.1.190",
+       16,
+       17
+      ],
+      [
+       "192.168.1.180",
+       "192.168.1.184",
+       14,
+       15
+      ],
+      [
+       "192.168.1.152",
+       "192.168.1.194",
+       17,
+       15
+      ],
+      [
+       "192.168.1.169",
+       "192.168.1.186",
+       10,
+       10
+      ],
+      [
+       "10.49.22.22",
+       "172.17.0.6",
+       1,
+       3
+      ],
+      [
+       "192.168.1.250",
+       "192.168.1.17",
+       11,
+       10
+      ],
+      [
+       "192.168.1.1",
+       "192.168.1.79",
+       13,
+       15
+      ]
+     ],
+     "attacker_shuffle": [
+      [
+       "192.168.1.193",
+       "192.168.1.32",
+       15,
+       14
+      ],
+      [
+       "192.168.1.38",
+       "192.168.1.35",
+       10,
+       9
+      ],
+      [
+       "192.168.1.37",
+       "192.168.1.34",
+       0,
+       9
+      ],
+      [
+       "192.168.1.6",
+       "192.168.1.33",
+       11,
+       11
+      ],
+      [
+       "192.168.1.36",
+       "192.168.1.133",
+       11,
+       11
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.31",
+       14,
+       14
+      ]
+     ]
+    },
+    "M0_flow": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.1373652858878395,
+       "test_benign_fpr": 0.010369544224256354,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.08785800825549779,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.5,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.007705255319982757,
+       "test_benign_fpr": 0.0009684044448675925,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08196051644701596,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.1373652858878395,
+       "test_benign_fpr": 0.010369544224256354,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.08785800825549779,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.5,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.007705255319982757,
+       "test_benign_fpr": 0.0009684044448675925,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08196051644701596,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.1373652858878395,
+       "test_benign_fpr": 0.010369544224256354,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.08785800825549779,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.5,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.007705255319982757,
+       "test_benign_fpr": 0.0009684044448675925,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08196051644701596,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.1373652858878395,
+       "test_benign_fpr": 0.010369544224256354,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.08785800825549779,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.5,
+       "median_flows_to_alert": 2.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988548755645752,
+       "tie_q": 0.007705255319982757,
+       "test_benign_fpr": 0.0009684044448675925,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08196051644701596,
+        0.6400256410256409
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 0.0004651605620010065,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     }
+    },
+    "M1_flow+history": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.037968750000000134,
+       "test_benign_fpr": 0.01000775267603335,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04663070480516715,
+        0.3333333333333333
+       ],
+       "median_delay_s": 41.0,
+       "median_flows_to_alert": 27.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 2
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8949999809265137,
+       "tie_q": 0.4928703703703706,
+       "test_benign_fpr": 0.0010146484773472246,
+       "episodes": 148,
+       "detection": 0.0472972972972973,
+       "detection_ci95": [
+        0.014422212230215828,
+        0.23529411764705882
+       ],
+       "median_delay_s": 311.0,
+       "median_flows_to_alert": 110.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 7
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.037968750000000134,
+       "test_benign_fpr": 0.012292751927968118,
+       "episodes": 148,
+       "detection": 0.08108108108108109,
+       "detection_ci95": [
+        0.04090262379896526,
+        0.3143233082706765
+       ],
+       "median_delay_s": 16.0,
+       "median_flows_to_alert": 18.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 12
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 5
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8949999809265137,
+       "tie_q": 0.4928703703703706,
+       "test_benign_fpr": 0.001017368714551909,
+       "episodes": 148,
+       "detection": 0.033783783783783786,
+       "detection_ci95": [
+        0.009730596988610318,
+        0.1562911184210524
+       ],
+       "median_delay_s": 1266.0,
+       "median_flows_to_alert": 528.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 5
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.037968750000000134,
+       "test_benign_fpr": 0.008041021177046638,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04663070480516715,
+        0.3333333333333333
+       ],
+       "median_delay_s": 27.0,
+       "median_flows_to_alert": 21.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 2
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8949999809265137,
+       "tie_q": 0.4928703703703706,
+       "test_benign_fpr": 0.0006827795383757463,
+       "episodes": 148,
+       "detection": 0.0472972972972973,
+       "detection_ci95": [
+        0.014422212230215828,
+        0.23529411764705882
+       ],
+       "median_delay_s": 235.0,
+       "median_flows_to_alert": 86.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 7
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.037968750000000134,
+       "test_benign_fpr": 0.01026345497327367,
+       "episodes": 148,
+       "detection": 0.0945945945945946,
+       "detection_ci95": [
+        0.043478260869565216,
+        0.3611111111111111
+       ],
+       "median_delay_s": 13.0,
+       "median_flows_to_alert": 22.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 14
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 3
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8949999809265137,
+       "tie_q": 0.4928703703703706,
+       "test_benign_fpr": 0.0010146484773472246,
+       "episodes": 148,
+       "detection": 0.02702702702702703,
+       "detection_ci95": [
+        0.0,
+        0.16227477477477417
+       ],
+       "median_delay_s": 435.0,
+       "median_flows_to_alert": 169.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 4
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 2
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 0.0001523332834623179,
+     "reliance": {
+      "np0.01": 0.006756756756756757,
+      "np0.001": 0.013513513513513514
+     },
+     "identity_specificity": {
+      "np0.01": -0.006756756756756757,
+      "np0.001": 0.02027027027027027
+     }
+    },
+    "M4_memory": {
+     "normal": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.17636916835699798,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attack": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.6070426941229276,
+       "episodes": 148,
+       "detection": 0.22297297297297297,
+       "detection_ci95": [
+        0.1306078083407276,
+        0.6818458980044344
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 32
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 8
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 11
+        }
+       }
+      }
+     },
+     "placebo": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.17636916835699798,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.1118887967030725,
+       "episodes": 148,
+       "detection": 0.9256756756756757,
+       "detection_ci95": [
+        0.5833333333333334,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 135
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 106
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 5
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 5
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "reliance": 0.39864864864864863,
+     "identity_specificity": -0.30405405405405406
+    }
+   },
+   "2": {
+    "pairs": {
+     "attack": [
+      [
+       "192.168.1.30",
+       "192.168.1.180",
+       14,
+       14
+      ],
+      [
+       "192.168.1.38",
+       "192.168.1.169",
+       10,
+       10
+      ],
+      [
+       "192.168.1.35",
+       "192.168.1.49",
+       9,
+       10
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.250",
+       11,
+       11
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.17",
+       9,
+       10
+      ],
+      [
+       "192.168.1.37",
+       "10.49.22.22",
+       0,
+       1
+      ],
+      [
+       "192.168.1.6",
+       "172.17.0.3",
+       11,
+       10
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.1",
+       13,
+       13
+      ],
+      [
+       "192.168.1.33",
+       "192.168.1.186",
+       11,
+       10
+      ],
+      [
+       "192.168.1.31",
+       "192.168.1.79",
+       14,
+       15
+      ],
+      [
+       "192.168.1.32",
+       "192.168.1.184",
+       14,
+       15
+      ],
+      [
+       "192.168.1.36",
+       "192.168.1.194",
+       11,
+       15
+      ],
+      [
+       "192.168.1.193",
+       "192.168.1.195",
+       15,
+       16
+      ]
+     ],
+     "placebo": [
+      [
+       "192.168.1.190",
+       "192.168.1.152",
+       17,
+       17
+      ],
+      [
+       "192.168.1.180",
+       "192.168.1.79",
+       14,
+       15
+      ],
+      [
+       "192.168.1.17",
+       "192.168.1.49",
+       10,
+       10
+      ],
+      [
+       "172.17.0.6",
+       "10.49.22.22",
+       3,
+       1
+      ],
+      [
+       "192.168.1.250",
+       "192.168.1.186",
+       11,
+       10
+      ],
+      [
+       "192.168.1.195",
+       "192.168.1.194",
+       16,
+       15
+      ],
+      [
+       "192.168.1.169",
+       "172.17.0.3",
+       10,
+       10
+      ],
+      [
+       "192.168.1.1",
+       "192.168.1.184",
+       13,
+       15
+      ]
+     ],
+     "attacker_shuffle": [
+      [
+       "192.168.1.30",
+       "192.168.1.31",
+       14,
+       14
+      ],
+      [
+       "192.168.1.38",
+       "192.168.1.35",
+       10,
+       9
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.6",
+       11,
+       11
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.33",
+       9,
+       11
+      ],
+      [
+       "192.168.1.37",
+       "192.168.1.36",
+       0,
+       11
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.32",
+       13,
+       14
+      ]
+     ]
+    },
+    "M0_flow": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.13732609632793827,
+       "test_benign_fpr": 0.01023897283843151,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08712792771166969,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.007666065760081515,
+       "test_benign_fpr": 0.0010200889517565932,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08139092196907095,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.13732609632793827,
+       "test_benign_fpr": 0.01023897283843151,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08712792771166969,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.007666065760081515,
+       "test_benign_fpr": 0.0010200889517565932,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08139092196907095,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.13732609632793827,
+       "test_benign_fpr": 0.01023897283843151,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08712792771166969,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.007666065760081515,
+       "test_benign_fpr": 0.0010200889517565932,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08139092196907095,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.13732609632793827,
+       "test_benign_fpr": 0.01023897283843151,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08712792771166969,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.998907208442688,
+       "tie_q": 0.007666065760081515,
+       "test_benign_fpr": 0.0010200889517565932,
+       "episodes": 148,
+       "detection": 0.16216216216216217,
+       "detection_ci95": [
+        0.08139092196907095,
+        0.6343183239524693
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 23
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 7
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 0.0004678807992056907,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     }
+    },
+    "M1_flow+history": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.7400000095367432,
+       "tie_q": 0.5207165109034274,
+       "test_benign_fpr": 0.00998871101560056,
+       "episodes": 148,
+       "detection": 0.10135135135135136,
+       "detection_ci95": [
+        0.054187192118226604,
+        0.3489872468117021
+       ],
+       "median_delay_s": 7.0,
+       "median_flows_to_alert": 17.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 15
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8700000047683716,
+       "tie_q": 0.4230555555555548,
+       "test_benign_fpr": 0.0010037675285284877,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.0193540595293751,
+        0.2564285714285713
+       ],
+       "median_delay_s": 515.5,
+       "median_flows_to_alert": 132.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.7400000095367432,
+       "tie_q": 0.5207165109034274,
+       "test_benign_fpr": 0.006874039416237096,
+       "episodes": 148,
+       "detection": 0.0945945945945946,
+       "detection_ci95": [
+        0.046830221772994826,
+        0.38472222222222163
+       ],
+       "median_delay_s": 1.0,
+       "median_flows_to_alert": 9.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 14
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8700000047683716,
+       "tie_q": 0.4230555555555548,
+       "test_benign_fpr": 2.7202372046842485e-06,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.018432472929801248,
+        0.24242424242424243
+       ],
+       "median_delay_s": 307.5,
+       "median_flows_to_alert": 103.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.7400000095367432,
+       "tie_q": 0.5207165109034274,
+       "test_benign_fpr": 0.0050542007263033335,
+       "episodes": 148,
+       "detection": 0.0945945945945946,
+       "detection_ci95": [
+        0.048566820276497696,
+        0.3489872468117021
+       ],
+       "median_delay_s": 6.5,
+       "median_flows_to_alert": 18.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 14
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8700000047683716,
+       "tie_q": 0.4230555555555548,
+       "test_benign_fpr": 5.440474409368497e-06,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.0193540595293751,
+        0.2564285714285713
+       ],
+       "median_delay_s": 658.5,
+       "median_flows_to_alert": 171.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.7400000095367432,
+       "tie_q": 0.5207165109034274,
+       "test_benign_fpr": 0.009991431252805244,
+       "episodes": 148,
+       "detection": 0.0945945945945946,
+       "detection_ci95": [
+        0.048566820276497696,
+        0.3489872468117021
+       ],
+       "median_delay_s": 4.5,
+       "median_flows_to_alert": 12.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 14
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8700000047683716,
+       "tie_q": 0.4230555555555548,
+       "test_benign_fpr": 0.0010037675285284877,
+       "episodes": 148,
+       "detection": 0.060810810810810814,
+       "detection_ci95": [
+        0.0201969696969697,
+        0.3055555555555556
+       ],
+       "median_delay_s": 157.0,
+       "median_flows_to_alert": 64.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 9
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 2.7202372046842485e-06,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": 0.006756756756756757,
+      "np0.001": -0.006756756756756757
+     }
+    },
+    "M4_memory": {
+     "normal": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.17636916835699798,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attack": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.4587924867048407,
+       "episodes": 148,
+       "detection": 0.22972972972972974,
+       "detection_ci95": [
+        0.1392223315087239,
+        0.6818181818181818
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 33
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 8
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 7
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 11
+        }
+       }
+      }
+     },
+     "placebo": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.17636916835699798,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.9932432432432432,
+       "detection_ci95": [
+        0.9493508601103537,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 145
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 106
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 5
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 5
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "reliance": 0.3918918918918919,
+     "identity_specificity": -0.3716216216216216
+    }
+   },
+   "3": {
+    "pairs": {
+     "attack": [
+      [
+       "192.168.1.37",
+       "10.49.22.22",
+       0,
+       1
+      ],
+      [
+       "192.168.1.6",
+       "192.168.1.250",
+       11,
+       11
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.180",
+       14,
+       14
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.1",
+       13,
+       13
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.169",
+       11,
+       10
+      ],
+      [
+       "192.168.1.193",
+       "192.168.1.79",
+       15,
+       15
+      ],
+      [
+       "192.168.1.32",
+       "192.168.1.194",
+       14,
+       15
+      ],
+      [
+       "192.168.1.35",
+       "192.168.1.49",
+       9,
+       10
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.186",
+       9,
+       10
+      ],
+      [
+       "192.168.1.38",
+       "192.168.1.17",
+       10,
+       10
+      ],
+      [
+       "192.168.1.33",
+       "172.17.0.3",
+       11,
+       10
+      ],
+      [
+       "192.168.1.31",
+       "192.168.1.184",
+       14,
+       15
+      ],
+      [
+       "192.168.1.36",
+       "192.168.1.195",
+       11,
+       16
+      ]
+     ],
+     "placebo": [
+      [
+       "192.168.1.194",
+       "192.168.1.79",
+       15,
+       15
+      ],
+      [
+       "192.168.1.186",
+       "172.17.0.3",
+       10,
+       10
+      ],
+      [
+       "192.168.1.195",
+       "192.168.1.190",
+       16,
+       17
+      ],
+      [
+       "172.17.0.6",
+       "10.49.22.22",
+       3,
+       1
+      ],
+      [
+       "192.168.1.49",
+       "192.168.1.17",
+       10,
+       10
+      ],
+      [
+       "192.168.1.152",
+       "192.168.1.184",
+       17,
+       15
+      ],
+      [
+       "192.168.1.180",
+       "192.168.1.1",
+       14,
+       13
+      ],
+      [
+       "192.168.1.250",
+       "192.168.1.169",
+       11,
+       10
+      ]
+     ],
+     "attacker_shuffle": [
+      [
+       "192.168.1.37",
+       "192.168.1.35",
+       0,
+       9
+      ],
+      [
+       "192.168.1.6",
+       "192.168.1.133",
+       11,
+       11
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.32",
+       14,
+       14
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.31",
+       13,
+       14
+      ],
+      [
+       "192.168.1.193",
+       "192.168.1.33",
+       15,
+       11
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.38",
+       9,
+       10
+      ]
+     ]
+    },
+    "M0_flow": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.1375612336873457,
+       "test_benign_fpr": 0.010165526433905036,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.007901203119488968,
+       "test_benign_fpr": 0.000995606816914435,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.1375612336873457,
+       "test_benign_fpr": 0.010165526433905036,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.007901203119488968,
+       "test_benign_fpr": 0.000995606816914435,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.1375612336873457,
+       "test_benign_fpr": 0.010165526433905036,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.007901203119488968,
+       "test_benign_fpr": 0.000995606816914435,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.1375612336873457,
+       "test_benign_fpr": 0.010165526433905036,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9988970160484314,
+       "tie_q": 0.007901203119488968,
+       "test_benign_fpr": 0.000995606816914435,
+       "episodes": 148,
+       "detection": 0.17567567567567569,
+       "detection_ci95": [
+        0.0879451316136984,
+        0.6410714285714284
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 25
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 0.00045155937597758525,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     }
+    },
+    "M1_flow+history": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.7699999809265137,
+       "tie_q": 0.9452981651376157,
+       "test_benign_fpr": 0.010005032438828667,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04634732414533739,
+        0.3182059961315279
+       ],
+       "median_delay_s": 19.0,
+       "median_flows_to_alert": 21.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8999999761581421,
+       "tie_q": 0.43672043010752715,
+       "test_benign_fpr": 0.0010119282401425404,
+       "episodes": 148,
+       "detection": 0.04054054054054054,
+       "detection_ci95": [
+        0.010690965381367858,
+        0.2222222222222222
+       ],
+       "median_delay_s": 324.5,
+       "median_flows_to_alert": 113.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 6
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 3
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.7699999809265137,
+       "tie_q": 0.9452981651376157,
+       "test_benign_fpr": 0.0021408266800865034,
+       "episodes": 148,
+       "detection": 0.0945945945945946,
+       "detection_ci95": [
+        0.04924087183308495,
+        0.3489398084815316
+       ],
+       "median_delay_s": 6.5,
+       "median_flows_to_alert": 18.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 14
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8999999761581421,
+       "tie_q": 0.43672043010752715,
+       "test_benign_fpr": 0.0,
+       "episodes": 148,
+       "detection": 0.04054054054054054,
+       "detection_ci95": [
+        0.007721265221265221,
+        0.20596785225718148
+       ],
+       "median_delay_s": 493.0,
+       "median_flows_to_alert": 189.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 6
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 3
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.7699999809265137,
+       "tie_q": 0.9452981651376157,
+       "test_benign_fpr": 0.0038164927981720006,
+       "episodes": 148,
+       "detection": 0.08783783783783784,
+       "detection_ci95": [
+        0.04634732414533739,
+        0.3182059961315279
+       ],
+       "median_delay_s": 8.0,
+       "median_flows_to_alert": 17.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 13
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 3
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8999999761581421,
+       "tie_q": 0.43672043010752715,
+       "test_benign_fpr": 0.0,
+       "episodes": 148,
+       "detection": 0.04054054054054054,
+       "detection_ci95": [
+        0.010690965381367858,
+        0.2222222222222222
+       ],
+       "median_delay_s": 445.5,
+       "median_flows_to_alert": 167.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 6
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 3
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.7699999809265137,
+       "tie_q": 0.9452981651376157,
+       "test_benign_fpr": 0.02872842511867035,
+       "episodes": 148,
+       "detection": 0.12162162162162163,
+       "detection_ci95": [
+        0.05386753440444715,
+        0.5
+       ],
+       "median_delay_s": 16.5,
+       "median_flows_to_alert": 14.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 17
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 6
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8999999761581421,
+       "tie_q": 0.43672043010752715,
+       "test_benign_fpr": 0.0012649103001781755,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.01760578680811532,
+        0.28308625336927185
+       ],
+       "median_delay_s": 130.0,
+       "median_flows_to_alert": 44.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 3.8083320865579475e-05,
+     "reliance": {
+      "np0.01": -0.006756756756756757,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": -0.033783783783783786,
+      "np0.001": -0.013513513513513514
+     }
+    },
+    "M4_memory": {
+     "normal": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.15575234663885465,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attack": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.5661384872760905,
+       "episodes": 148,
+       "detection": 0.22972972972972974,
+       "detection_ci95": [
+        0.13877551020408163,
+        0.6769354838709677
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 33
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 8
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 7
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 11
+        }
+       }
+      }
+     },
+     "placebo": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.15575234663885465,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.1118887967030725,
+       "episodes": 148,
+       "detection": 0.6351351351351351,
+       "detection_ci95": [
+        0.19402985074626866,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 92
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 54
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 7
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 4
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "reliance": 0.3918918918918919,
+     "identity_specificity": -0.013513513513513487
+    }
+   },
+   "4": {
+    "pairs": {
+     "attack": [
+      [
+       "192.168.1.193",
+       "192.168.1.184",
+       15,
+       15
+      ],
+      [
+       "192.168.1.37",
+       "10.49.22.22",
+       0,
+       1
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.250",
+       11,
+       11
+      ],
+      [
+       "192.168.1.30",
+       "192.168.1.180",
+       14,
+       14
+      ],
+      [
+       "192.168.1.6",
+       "192.168.1.186",
+       11,
+       10
+      ],
+      [
+       "192.168.1.35",
+       "192.168.1.17",
+       9,
+       10
+      ],
+      [
+       "192.168.1.38",
+       "192.168.1.169",
+       10,
+       10
+      ],
+      [
+       "192.168.1.36",
+       "192.168.1.49",
+       11,
+       10
+      ],
+      [
+       "192.168.1.34",
+       "172.17.0.3",
+       9,
+       10
+      ],
+      [
+       "192.168.1.32",
+       "192.168.1.79",
+       14,
+       15
+      ],
+      [
+       "192.168.1.31",
+       "192.168.1.1",
+       14,
+       13
+      ],
+      [
+       "192.168.1.33",
+       "192.168.1.194",
+       11,
+       15
+      ],
+      [
+       "192.168.1.39",
+       "192.168.1.195",
+       13,
+       16
+      ]
+     ],
+     "placebo": [
+      [
+       "192.168.1.250",
+       "172.17.0.3",
+       11,
+       10
+      ],
+      [
+       "192.168.1.190",
+       "192.168.1.152",
+       17,
+       17
+      ],
+      [
+       "10.49.22.22",
+       "172.17.0.6",
+       1,
+       3
+      ],
+      [
+       "192.168.1.180",
+       "192.168.1.184",
+       14,
+       15
+      ],
+      [
+       "192.168.1.186",
+       "192.168.1.17",
+       10,
+       10
+      ],
+      [
+       "192.168.1.79",
+       "192.168.1.194",
+       15,
+       15
+      ],
+      [
+       "192.168.1.1",
+       "192.168.1.195",
+       13,
+       16
+      ],
+      [
+       "192.168.1.169",
+       "192.168.1.49",
+       10,
+       10
+      ]
+     ],
+     "attacker_shuffle": [
+      [
+       "192.168.1.193",
+       "192.168.1.30",
+       15,
+       14
+      ],
+      [
+       "192.168.1.37",
+       "192.168.1.35",
+       0,
+       9
+      ],
+      [
+       "192.168.1.133",
+       "192.168.1.6",
+       11,
+       11
+      ],
+      [
+       "192.168.1.38",
+       "192.168.1.36",
+       10,
+       11
+      ],
+      [
+       "192.168.1.34",
+       "192.168.1.33",
+       9,
+       11
+      ],
+      [
+       "192.168.1.32",
+       "192.168.1.31",
+       14,
+       14
+      ]
+     ]
+    },
+    "M0_flow": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.998917281627655,
+       "tie_q": 0.10205549241682016,
+       "test_benign_fpr": 0.010100240740992614,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9993627667427063,
+       "tie_q": 0.21735000000000002,
+       "test_benign_fpr": 0.0010146484773472246,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.998917281627655,
+       "tie_q": 0.10205549241682016,
+       "test_benign_fpr": 0.010100240740992614,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9993627667427063,
+       "tie_q": 0.21735000000000002,
+       "test_benign_fpr": 0.0010146484773472246,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.998917281627655,
+       "tie_q": 0.10205549241682016,
+       "test_benign_fpr": 0.010100240740992614,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9993627667427063,
+       "tie_q": 0.21735000000000002,
+       "test_benign_fpr": 0.0010146484773472246,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.998917281627655,
+       "tie_q": 0.10205549241682016,
+       "test_benign_fpr": 0.010100240740992614,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.9993627667427063,
+       "tie_q": 0.21735000000000002,
+       "test_benign_fpr": 0.0010146484773472246,
+       "episodes": 148,
+       "detection": 0.16891891891891891,
+       "detection_ci95": [
+        0.08433417882054534,
+        0.625
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 3.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 24
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 1
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 6
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 8
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 0.0004678807992056907,
+     "reliance": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     },
+     "identity_specificity": {
+      "np0.01": 0.0,
+      "np0.001": 0.0
+     }
+    },
+    "M1_flow+history": {
+     "normal": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.523498233215548,
+       "test_benign_fpr": 0.010005032438828667,
+       "episodes": 148,
+       "detection": 0.08108108108108109,
+       "detection_ci95": [
+        0.04568383161876821,
+        0.2692567567567566
+       ],
+       "median_delay_s": 35.0,
+       "median_flows_to_alert": 24.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 12
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 2
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8410000000000003,
+       "test_benign_fpr": 0.000995606816914435,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.019152844463844028,
+        0.22459183673469332
+       ],
+       "median_delay_s": 98.0,
+       "median_flows_to_alert": 42.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attack": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.523498233215548,
+       "test_benign_fpr": 0.011580049780340846,
+       "episodes": 148,
+       "detection": 0.11486486486486487,
+       "detection_ci95": [
+        0.043916563475826426,
+        0.5
+       ],
+       "median_delay_s": 79.0,
+       "median_flows_to_alert": 30.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 17
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 2
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 6
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8410000000000003,
+       "test_benign_fpr": 4.352379527494798e-05,
+       "episodes": 148,
+       "detection": 0.033783783783783786,
+       "detection_ci95": [
+        0.005126262626262626,
+        0.2
+       ],
+       "median_delay_s": 113.0,
+       "median_flows_to_alert": 46.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 5
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 3
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 1
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "placebo": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.523498233215548,
+       "test_benign_fpr": 0.008220556832555799,
+       "episodes": 148,
+       "detection": 0.08108108108108109,
+       "detection_ci95": [
+        0.04568383161876821,
+        0.2692567567567566
+       ],
+       "median_delay_s": 35.0,
+       "median_flows_to_alert": 24.5,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 12
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 2
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8410000000000003,
+       "test_benign_fpr": 0.00094120207282075,
+       "episodes": 148,
+       "detection": 0.05405405405405406,
+       "detection_ci95": [
+        0.019152844463844028,
+        0.22459183673469332
+       ],
+       "median_delay_s": 98.0,
+       "median_flows_to_alert": 42.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 8
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 0
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "np0.01": {
+       "threshold": 0.7599999904632568,
+       "tie_q": 0.523498233215548,
+       "test_benign_fpr": 0.009996871727214612,
+       "episodes": 148,
+       "detection": 0.10135135135135136,
+       "detection_ci95": [
+        0.0509912236849414,
+        0.3721656976744182
+       ],
+       "median_delay_s": 29.0,
+       "median_flows_to_alert": 21.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 15
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 3
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 5
+        }
+       }
+      },
+      "np0.001": {
+       "threshold": 0.8650000095367432,
+       "tie_q": 0.8410000000000003,
+       "test_benign_fpr": 0.000995606816914435,
+       "episodes": 148,
+       "detection": 0.060810810810810814,
+       "detection_ci95": [
+        0.02074191439777184,
+        0.25
+       ],
+       "median_delay_s": 113.0,
+       "median_flows_to_alert": 46.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 9
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 0
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 4
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 0
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 3
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 1
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 1
+        }
+       }
+      }
+     },
+     "benign_mass_at_max_score": 4.896426968431647e-05,
+     "reliance": {
+      "np0.01": -0.033783783783783786,
+      "np0.001": 0.02027027027027027
+     },
+     "identity_specificity": {
+      "np0.01": -0.02027027027027027,
+      "np0.001": -0.006756756756756757
+     }
+    },
+    "M4_memory": {
+     "normal": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.16831683168316833,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attack": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.6188621247772805,
+       "episodes": 148,
+       "detection": 0.22972972972972974,
+       "detection_ci95": [
+        0.14098250632632853,
+        0.6750367647058821
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 2.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 0
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 33
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 8
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 7
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 0
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 11
+        }
+       }
+      }
+     },
+     "placebo": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.009915264611074085,
+       "episodes": 148,
+       "detection": 0.6216216216216216,
+       "detection_ci95": [
+        0.16831683168316833,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 91
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 0
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 55
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 8
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 4
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 2
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "attacker_shuffle": {
+      "flag": {
+       "threshold": 0.5,
+       "tie_q": 0.0,
+       "test_benign_fpr": 0.1118887967030725,
+       "episodes": 148,
+       "detection": 0.9932432432432432,
+       "detection_ci95": [
+        0.9531063988095239,
+        1.0
+       ],
+       "median_delay_s": 0.0,
+       "median_flows_to_alert": 1.0,
+       "by_status": {
+        "active_no_attack": {
+         "episodes": 1,
+         "detected": 1
+        },
+        "prior_attack": {
+         "episodes": 146,
+         "detected": 145
+        },
+        "unseen": {
+         "episodes": 1,
+         "detected": 1
+        }
+       },
+       "by_family": {
+        "backdoor": {
+         "episodes": 106,
+         "detected": 106
+        },
+        "bruteforce": {
+         "episodes": 8,
+         "detected": 7
+        },
+        "ddos": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "injection_web": {
+         "episodes": 6,
+         "detected": 6
+        },
+        "malware": {
+         "episodes": 5,
+         "detected": 5
+        },
+        "mitm": {
+         "episodes": 17,
+         "detected": 17
+        }
+       }
+      }
+     },
+     "reliance": 0.3918918918918919,
+     "identity_specificity": -0.3716216216216216
+    }
+   }
+  }
+ }
+}

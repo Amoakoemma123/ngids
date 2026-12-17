@@ -1,0 +1,74 @@
+[11:44:30] stream 747950 flows, attack 443285, linked 443285
+[11:44:32] seed 0: train 677965 / test 69985 flows; test captures ['CTU-Honeypot-Capture-4-1', 'CTU-Honeypot-Capture-5-1', 'CTU-IoT-Malware-Capture-21-1', 'CTU-IoT-Malware-Capture-3-1', 'CTU-IoT-Malware-Capture-35-1', 'CTU-IoT-Malware-Capture-39-1', 'CTU-IoT-Malware-Capture-44-1']; 76 test episodes; reused attacker IPs ['192.168.1.1', '192.168.100.113']
+[11:45:47] seed 0: M0_flow scored
+[11:48:22] seed 0: M1_flow+history scored
+[11:50:49] seed 0: epoch 0: mean score attack 0.912 benign 0.138
+[11:53:17] seed 0: epoch 1: mean score attack 0.921 benign 0.122
+[11:55:45] seed 0: epoch 2: mean score attack 0.923 benign 0.120
+[11:58:12] seed 0: epoch 3: mean score attack 0.923 benign 0.121
+[12:00:39] seed 0: epoch 4: mean score attack 0.923 benign 0.119
+[12:01:29] seed 0: M3_tgn scored
+[12:01:29] seed 0: M0_flow np0.01 carried det 0.066 FPR 0.011 / reset det 0.066 FPR 0.011; carry effect +0.000
+[12:01:30] seed 0: M1_flow+history np0.01 carried det 0.132 FPR 0.010 / reset det 0.132 FPR 0.010; carry effect +0.000
+[12:01:30] seed 0: M4_memory flag carried det 0.053 FPR 0.062 / reset det 0.000 FPR 0.000; carry effect +0.053
+[12:01:30] seed 0: M3_tgn np0.01 carried det 0.184 FPR 0.010 / reset det 0.171 FPR 0.005; carry effect +0.013
+[12:01:32] seed 1: train 563456 / test 184494 flows; test captures ['CTU-Honeypot-Capture-4-1', 'CTU-IoT-Malware-Capture-17-1', 'CTU-IoT-Malware-Capture-34-1', 'CTU-IoT-Malware-Capture-35-1', 'CTU-IoT-Malware-Capture-44-1', 'CTU-IoT-Malware-Capture-60-1', 'CTU-IoT-Malware-Capture-7-1']; 48 test episodes; reused attacker IPs ['192.168.100.111']
+[12:02:39] seed 1: M0_flow scored
+[12:04:56] seed 1: M1_flow+history scored
+[12:06:55] seed 1: epoch 0: mean score attack 0.887 benign 0.155
+[12:08:56] seed 1: epoch 1: mean score attack 0.901 benign 0.136
+[12:10:55] seed 1: epoch 2: mean score attack 0.901 benign 0.136
+[12:12:56] seed 1: epoch 3: mean score attack 0.902 benign 0.134
+[12:14:56] seed 1: epoch 4: mean score attack 0.902 benign 0.132
+[12:16:33] seed 1: M3_tgn scored
+[12:16:34] seed 1: M0_flow np0.01 carried det 0.208 FPR 0.010 / reset det 0.208 FPR 0.010; carry effect +0.000
+[12:16:34] seed 1: M1_flow+history np0.01 carried det 0.021 FPR 0.010 / reset det 0.042 FPR 0.010; carry effect -0.021
+[12:16:34] seed 1: M4_memory flag carried det 0.083 FPR 0.352 / reset det 0.000 FPR 0.000; carry effect +0.083
+[12:16:35] seed 1: M3_tgn np0.01 carried det 0.271 FPR 0.010 / reset det 0.229 FPR 0.000; carry effect +0.042
+[12:16:37] seed 2: train 401773 / test 346177 flows; test captures ['CTU-IoT-Malware-Capture-1-1', 'CTU-IoT-Malware-Capture-20-1', 'CTU-IoT-Malware-Capture-21-1', 'CTU-IoT-Malware-Capture-34-1', 'CTU-IoT-Malware-Capture-36-1', 'CTU-IoT-Malware-Capture-44-1', 'CTU-IoT-Malware-Capture-52-1']; 31 test episodes; reused attacker IPs ['192.168.1.195', '192.168.1.197', '192.168.1.198', '192.168.100.113']
+[12:17:31] seed 2: M0_flow scored
+[12:18:39] seed 2: M1_flow+history scored
+[12:20:10] seed 2: epoch 0: mean score attack 0.896 benign 0.193
+[12:21:40] seed 2: epoch 1: mean score attack 0.904 benign 0.177
+[12:23:10] seed 2: epoch 2: mean score attack 0.904 benign 0.172
+[12:24:40] seed 2: epoch 3: mean score attack 0.908 benign 0.166
+[12:26:10] seed 2: epoch 4: mean score attack 0.908 benign 0.165
+[12:28:32] seed 2: M3_tgn scored
+[12:28:32] seed 2: M0_flow np0.01 carried det 0.065 FPR 0.010 / reset det 0.065 FPR 0.010; carry effect +0.000
+[12:28:33] seed 2: M1_flow+history np0.01 carried det 0.161 FPR 0.010 / reset det 0.226 FPR 0.010; carry effect -0.065
+[12:28:33] seed 2: M4_memory flag carried det 0.581 FPR 0.049 / reset det 0.000 FPR 0.000; carry effect +0.581
+[12:28:33] seed 2: M3_tgn np0.01 carried det 0.677 FPR 0.010 / reset det 0.677 FPR 0.009; carry effect +0.000
+[12:28:35] seed 3: train 562555 / test 185395 flows; test captures ['CTU-Honeypot-Capture-5-1', 'CTU-IoT-Malware-Capture-17-1', 'CTU-IoT-Malware-Capture-20-1', 'CTU-IoT-Malware-Capture-43-1', 'CTU-IoT-Malware-Capture-52-1', 'CTU-IoT-Malware-Capture-7-1', 'CTU-IoT-Malware-Capture-8-1']; 15 test episodes; reused attacker IPs ['192.168.1.1', '192.168.1.197', '192.168.1.198', '192.168.100.103', '192.168.100.111', '192.168.100.113']
+[12:29:46] seed 3: M0_flow scored
+[12:32:05] seed 3: M1_flow+history scored
+[12:34:06] seed 3: epoch 0: mean score attack 0.874 benign 0.145
+[12:36:07] seed 3: epoch 1: mean score attack 0.884 benign 0.134
+[12:38:09] seed 3: epoch 2: mean score attack 0.888 benign 0.127
+[12:40:13] seed 3: epoch 3: mean score attack 0.891 benign 0.126
+[12:42:17] seed 3: epoch 4: mean score attack 0.893 benign 0.125
+[12:43:47] seed 3: M3_tgn scored
+[12:43:47] seed 3: M0_flow np0.01 carried det 0.733 FPR 0.010 / reset det 0.733 FPR 0.010; carry effect +0.000
+[12:43:47] seed 3: M1_flow+history np0.01 carried det 0.400 FPR 0.010 / reset det 0.667 FPR 0.023; carry effect -0.267
+[12:43:47] seed 3: M4_memory flag carried det 0.867 FPR 0.738 / reset det 0.000 FPR 0.000; carry effect +0.867
+[12:43:48] seed 3: M3_tgn np0.01 carried det 0.667 FPR 0.010 / reset det 0.533 FPR 0.000; carry effect +0.133
+[12:43:50] seed 4: train 620180 / test 127770 flows; test captures ['CTU-IoT-Malware-Capture-36-1', 'CTU-IoT-Malware-Capture-42-1', 'CTU-IoT-Malware-Capture-49-1', 'CTU-IoT-Malware-Capture-60-1', 'CTU-IoT-Malware-Capture-7-1', 'CTU-IoT-Malware-Capture-9-1', 'Somfy-01']; 32 test episodes; reused attacker IPs ['192.168.1.1', '192.168.1.195', '192.168.1.197', '192.168.1.198', '192.168.100.111']
+[12:45:03] seed 4: M0_flow scored
+[12:47:27] seed 4: M1_flow+history scored
+[12:49:39] seed 4: epoch 0: mean score attack 0.887 benign 0.148
+[12:51:56] seed 4: epoch 1: mean score attack 0.904 benign 0.125
+[12:54:09] seed 4: epoch 2: mean score attack 0.905 benign 0.126
+[12:56:25] seed 4: epoch 3: mean score attack 0.906 benign 0.126
+[12:58:41] seed 4: epoch 4: mean score attack 0.906 benign 0.124
+[12:59:52] seed 4: M3_tgn scored
+[12:59:52] seed 4: M0_flow np0.01 carried det 0.250 FPR 0.010 / reset det 0.250 FPR 0.010; carry effect +0.000
+[12:59:52] seed 4: M1_flow+history np0.01 carried det 0.094 FPR 0.010 / reset det 0.156 FPR 0.011; carry effect -0.062
+[12:59:52] seed 4: M4_memory flag carried det 0.844 FPR 0.615 / reset det 0.000 FPR 0.000; carry effect +0.844
+[12:59:53] seed 4: M3_tgn np0.01 carried det 0.938 FPR 0.010 / reset det 0.812 FPR 0.004; carry effect +0.125
+Traceback (most recent call last):
+  File "<repo>\scripts\p2_iot23_carry.py", line 129, in <module>
+    main()
+  File "<repo>\scripts\p2_iot23_carry.py", line 123, in main
+    runlog.save(res, {"script": "p2_iot23_carry", "seeds": a.seeds, "rf": RF, "fprs": FPRS, "hp": hp},
+  File "<repo>\ngids\runlog.py", line 37, in save
+    raise FileExistsError(f"{path} exists; results are append-only")
+FileExistsError: <repo>\results\P2\iot23\carry_f41b7cc.json exists; results are append-only

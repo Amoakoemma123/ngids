@@ -1,0 +1,3 @@
+rows 747950 attack 443285 linked 443285 episodes 147 s 1370
+{'benign': 304665, 'scanning': 281729, 'botnet_c2': 127946, 'ddos': 29086, 'other': 4513, 'malware': 11}
+{'CTU-IoT-Malware-Capture-7-1': 38965, 'CTU-IoT-Malware-Capture-9-1': 41471, 'CTU-IoT-Malware-Capture-33-1': 95894, 'CTU-IoT-Malware-Capture-17-1': 109695, 'CTU-IoT-Malware-Capture-1-1': 286295}

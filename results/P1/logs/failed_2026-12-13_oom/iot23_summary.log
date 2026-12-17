@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<repo>\scripts\p1_summary.py", line 84, in <module>
+    main()
+  File "<repo>\scripts\p1_summary.py", line 47, in main
+    models = list(next(iter(runs.values()))[1]["models"])
+StopIteration
+Traceback (most recent call last):
+  File "<repo>\scripts\p1_summary.py", line 84, in <module>
+    main()
+  File "<repo>\scripts\p1_summary.py", line 47, in main
+    models = list(next(iter(runs.values()))[1]["models"])
+StopIteration

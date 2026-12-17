@@ -10,13 +10,15 @@ chronological and host- or capture-disjoint splits, with five seeds and Holm-cor
 ```
 configs/    datasets.yaml (paths), attack_mapping.yaml (label -> harmonised family), protocols.yaml (splits)
 ngids/      data/ (loaders to a shared Zeek schema), splits.py (TF, H, TFC, CD and others), graph.py, features.py
-            (train-only preprocessing), models/ (baselines, GNN edge classifiers), p1.py, p2*.py, metrics.py,
+            (train-only preprocessing), models/ (baselines, GNN edge classifiers), p1.py, p1_swap.py (identity-swap
+            counterfactuals), p2*.py, metrics.py,
             stats.py (paired tests, Holm), runlog.py (run records with commit and config hash)
 scripts/    one script per stage: 00_audit*.py (data audits), 01_iot23_convert.py, p1_iot23_prep.py,
-            p1_run.py, p1_summary.py, p2_*.py
+            p1_run.py, p1_summary.py, p1_swap_summary.py, p2_*.py
 tests/      protocol rules on synthetic data: python -m pytest -q tests
 results/    S0_audit/<dataset>/ (audits), P1/<dataset>/ (per-seed run records + summary_<protocol>.{json,md}),
-            P2/ (temporal-memory experiments), */logs/ (run logs)
+            P1_swap/<dataset>/ (identity-swap runs), P2/ (temporal-memory experiments; P2/iot23: capture-disjoint
+            carried-vs-reset memory arm), */logs/ (run logs)
 ```
 
 ## Data
@@ -34,10 +36,14 @@ python scripts/01_iot23_convert.py && python scripts/p1_iot23_prep.py
 python scripts/p1_run.py --dataset ton_iot_full --protocol TF --seeds 0 1 2 3 4     # also: --protocol H
 python scripts/p1_run.py --dataset iot23_p1 --protocol TFC --seeds 0 1 2 3 4        # also: --protocol CD
 python scripts/p1_summary.py --dataset iot23_p1 --protocol CD --ref rf_flow
+python scripts/p1_run.py --dataset ton_iot_full --protocol H --seeds 0 1 2 3 4 --swap --stage P1_swap
+python scripts/p2_iot23_carry.py --seeds 0 1 2 3 4                                 # IoT-23 memory arm (GPU for TGN)
 ```
 
 Each run writes a JSON record (configuration, commit, metrics per detector and seed) to `results/P1/<dataset>/`;
-existing records are never overwritten.
+existing records are never overwritten. `results/P2/iot23/carry_tgn_rebuilt_f41b7cc.json` is the
+summary of the TGN run rebuilt from its per-episode files (`scripts/p2_iot23_carry_rebuild.py`), because the run's own
+summary could not be saved under a name already in use.
 
 Environment: Python 3.10, PyTorch 2.1.2, PyTorch Geometric, scikit-learn, pandas (see `requirements.txt`).
 Local paths in the logs are replaced by `<repo>` and `<home>`.

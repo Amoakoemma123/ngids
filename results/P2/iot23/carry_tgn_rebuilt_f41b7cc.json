@@ -1,0 +1,3742 @@
+{
+ "manifest": {
+  "commit": "f41b7cc",
+  "dirty": true,
+  "config": {
+   "script": "p2_iot23_carry_rebuild",
+   "source_commit": "f41b7cc",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "config_hash": "b8aed8818315",
+  "time": "2026-12-17 22:56:59",
+  "python": "3.10.11"
+ },
+ "result": {
+  "source_run": {
+   "script": "p2_iot23_carry.py",
+   "commit": "f41b7cc",
+   "log": "results\\P2\\logs\\iot23_carry_tgn.log",
+   "ran": "2026-12-17 11:44-12:59",
+   "note": "Rebuild the summary of the 2026-12-17 IoT-23 carry run WITH TGN (p2_iot23_carry.py at f41b7cc) from its per-episode\nCSVs. That run computed all seeds but runlog.save refused to write: carry_f41b7cc.json already held the 2026-12-14\n--skip-tgn run of the same commit (append-only results).\n\nRecomputed per (model, condition, operating point, seed) with the same code as ps.episode_metrics: episodes, detection,\nclustered bootstrap CI (same seed, same host order), median delay, median flows to alert, by_status, by_family, and the\ncarry effect. NOT recoverable from the CSVs: threshold, tie_q and test_benign_fpr (flow-level). For M3_tgn at np0.01 the\nrealised FPRs are taken from the run log (3 decimals); all others are null.\nCheck: M0/M1/M4 are recomputed too and compared with carry_f41b7cc.json (the CPU run, same code and seeds).\nOutput: results/P2/iot23/carry_tgn_rebuilt_f41b7cc.json"
+  },
+  "seeds": {
+   "0": {
+    "models": {
+     "M0_flow": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.06578947368421052,
+        "detection_ci95": [
+         0.03075757575757576,
+         0.18181818181818182
+        ],
+        "median_delay_s": 1080.0628259181976,
+        "median_flows_to_alert": 50.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 3
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.02631578947368421,
+        "detection_ci95": [
+         0.0,
+         0.035398230088495575
+        ],
+        "median_delay_s": 1483.0141090154648,
+        "median_flows_to_alert": 359.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.06578947368421052,
+        "detection_ci95": [
+         0.03075757575757576,
+         0.18181818181818182
+        ],
+        "median_delay_s": 1080.0628259181976,
+        "median_flows_to_alert": 50.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 3
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.02631578947368421,
+        "detection_ci95": [
+         0.0,
+         0.035398230088495575
+        ],
+        "median_delay_s": 1483.0141090154648,
+        "median_flows_to_alert": 359.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.0
+      }
+     },
+     "M1_flow+history": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.13157894736842105,
+        "detection_ci95": [
+         0.06151515151515152,
+         0.3783783783783784
+        ],
+        "median_delay_s": 218.58897757530212,
+        "median_flows_to_alert": 24.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 8
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 4
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.11842105263157894,
+        "detection_ci95": [
+         0.04613636363636364,
+         0.3783783783783784
+        ],
+        "median_delay_s": 272.079332113266,
+        "median_flows_to_alert": 28.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 7
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 4
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.13157894736842105,
+        "detection_ci95": [
+         0.06151515151515152,
+         0.3783783783783784
+        ],
+        "median_delay_s": 218.58897757530212,
+        "median_flows_to_alert": 24.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 8
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 4
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.11842105263157894,
+        "detection_ci95": [
+         0.04613636363636364,
+         0.3783783783783784
+        ],
+        "median_delay_s": 272.079332113266,
+        "median_flows_to_alert": 28.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 7
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 4
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.0
+      }
+     },
+     "M3_tgn": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.01,
+        "episodes": 76,
+        "detection": 0.18421052631578946,
+        "detection_ci95": [
+         0.08069955156950673,
+         0.7142857142857143
+        ],
+        "median_delay_s": 0.8952280282974243,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 8
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 1
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.18421052631578946,
+        "detection_ci95": [
+         0.08069955156950673,
+         0.7142857142857143
+        ],
+        "median_delay_s": 0.8952280282974243,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 8
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.005,
+        "episodes": 76,
+        "detection": 0.17105263157894737,
+        "detection_ci95": [
+         0.07894218814753419,
+         0.625
+        ],
+        "median_delay_s": 0.9030790328979492,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 7
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 1
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.17105263157894737,
+        "detection_ci95": [
+         0.07894218814753419,
+         0.625
+        ],
+        "median_delay_s": 0.9030790328979492,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 7
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.01315789473684209,
+       "np0.001": 0.01315789473684209
+      }
+     },
+     "M4_memory": {
+      "carried": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.05263157894736842,
+        "detection_ci95": [
+         0.0,
+         0.5
+        ],
+        "median_delay_s": 0.8690735101699829,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "reset": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 76,
+        "detection": 0.0,
+        "detection_ci95": [
+         0.0,
+         0.0
+        ],
+        "median_delay_s": null,
+        "median_flows_to_alert": null,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 69,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 16,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 5,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 51,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "flag": 0.05263157894736842
+      }
+     }
+    }
+   },
+   "1": {
+    "models": {
+     "M0_flow": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.20833333333333334,
+        "detection_ci95": [
+         0.03571428571428571,
+         0.5
+        ],
+        "median_delay_s": 572.7798620462418,
+        "median_flows_to_alert": 27.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 5
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 5
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 7
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 2
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.10416666666666667,
+        "detection_ci95": [
+         0.0,
+         0.3611111111111111
+        ],
+        "median_delay_s": 377.1852989196777,
+        "median_flows_to_alert": 54.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 4
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.20833333333333334,
+        "detection_ci95": [
+         0.03571428571428571,
+         0.5
+        ],
+        "median_delay_s": 572.7798620462418,
+        "median_flows_to_alert": 27.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 5
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 5
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 7
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 2
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.10416666666666667,
+        "detection_ci95": [
+         0.0,
+         0.3611111111111111
+        ],
+        "median_delay_s": 377.1852989196777,
+        "median_flows_to_alert": 54.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 4
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.0
+      }
+     },
+     "M1_flow+history": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.020833333333333332,
+        "detection_ci95": [
+         0.0,
+         0.11538461538461539
+        ],
+        "median_delay_s": 29.763959884643555,
+        "median_flows_to_alert": 22.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 1
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.020833333333333332,
+        "detection_ci95": [
+         0.0,
+         0.11538461538461539
+        ],
+        "median_delay_s": 71.21407794952393,
+        "median_flows_to_alert": 39.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 1
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.041666666666666664,
+        "detection_ci95": [
+         0.0,
+         0.1388888888888889
+        ],
+        "median_delay_s": 3869.2525519132614,
+        "median_flows_to_alert": 198.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.020833333333333332,
+        "detection_ci95": [
+         0.0,
+         0.11538461538461539
+        ],
+        "median_delay_s": 71.21407794952393,
+        "median_flows_to_alert": 39.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 1
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": -0.020833333333333332,
+       "np0.001": 0.0
+      }
+     },
+     "M3_tgn": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.01,
+        "episodes": 48,
+        "detection": 0.2708333333333333,
+        "detection_ci95": [
+         0.038461538461538464,
+         0.5609756097560976
+        ],
+        "median_delay_s": 0.9030790328979492,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 6
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 5
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 2
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.22916666666666666,
+        "detection_ci95": [
+         0.019230769230769232,
+         0.5
+        ],
+        "median_delay_s": 0.9030790328979492,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 10
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 6
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 5
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.0,
+        "episodes": 48,
+        "detection": 0.22916666666666666,
+        "detection_ci95": [
+         0.0,
+         0.5238095238095238
+        ],
+        "median_delay_s": 0.799083948135376,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 5
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.22916666666666666,
+        "detection_ci95": [
+         0.0,
+         0.5238095238095238
+        ],
+        "median_delay_s": 0.799083948135376,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 11
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 5
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.04166666666666666,
+       "np0.001": 0.0
+      }
+     },
+     "M4_memory": {
+      "carried": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.08333333333333333,
+        "detection_ci95": [
+         0.0,
+         0.4002564102564089
+        ],
+        "median_delay_s": 0.38454103469848633,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 3
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 1
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 48,
+        "detection": 0.0,
+        "detection_ci95": [
+         0.0,
+         0.0
+        ],
+        "median_delay_s": null,
+        "median_flows_to_alert": null,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 6,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 40,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 12,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 30,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "flag": 0.08333333333333333
+      }
+     }
+    }
+   },
+   "2": {
+    "models": {
+     "M0_flow": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.06451612903225806,
+        "detection_ci95": [
+         0.0,
+         0.19047619047619047
+        ],
+        "median_delay_s": 3.457302451133728,
+        "median_flows_to_alert": 6.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.06451612903225806,
+        "detection_ci95": [
+         0.0,
+         0.19047619047619047
+        ],
+        "median_delay_s": 64.80840253829956,
+        "median_flows_to_alert": 40.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.06451612903225806,
+        "detection_ci95": [
+         0.0,
+         0.19047619047619047
+        ],
+        "median_delay_s": 3.457302451133728,
+        "median_flows_to_alert": 6.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.06451612903225806,
+        "detection_ci95": [
+         0.0,
+         0.19047619047619047
+        ],
+        "median_delay_s": 64.80840253829956,
+        "median_flows_to_alert": 40.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.0
+      }
+     },
+     "M1_flow+history": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.16129032258064516,
+        "detection_ci95": [
+         0.08695652173913043,
+         0.3333333333333333
+        ],
+        "median_delay_s": 1.016239881515503,
+        "median_flows_to_alert": 4.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.16129032258064516,
+        "detection_ci95": [
+         0.08695652173913043,
+         0.3333333333333333
+        ],
+        "median_delay_s": 33.83518695831299,
+        "median_flows_to_alert": 13.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.22580645161290322,
+        "detection_ci95": [
+         0.11761285909712722,
+         0.562723214285713
+        ],
+        "median_delay_s": 33.83518695831299,
+        "median_flows_to_alert": 4.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.1935483870967742,
+        "detection_ci95": [
+         0.09085858585858586,
+         0.478804347826084
+        ],
+        "median_delay_s": 31.455580472946167,
+        "median_flows_to_alert": 6.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": -0.06451612903225806,
+       "np0.001": -0.03225806451612903
+      }
+     },
+     "M3_tgn": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.01,
+        "episodes": 31,
+        "detection": 0.6774193548387096,
+        "detection_ci95": [
+         0.2857142857142857,
+         0.976204318936877
+        ],
+        "median_delay_s": 0.799083948135376,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 15
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 13
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 4
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.6129032258064516,
+        "detection_ci95": [
+         0.27586206896551724,
+         0.8833430232558138
+        ],
+        "median_delay_s": 0.8597259521484375,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 13
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 12
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 3
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.009,
+        "episodes": 31,
+        "detection": 0.6774193548387096,
+        "detection_ci95": [
+         0.3142857142857143,
+         0.96
+        ],
+        "median_delay_s": 0.8597259521484375,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 3
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 14
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 14
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 4
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 3
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.5806451612903226,
+        "detection_ci95": [
+         0.25,
+         0.8461538461538461
+        ],
+        "median_delay_s": 0.8750245571136475,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 12
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 13
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 3
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.032258064516129004
+      }
+     },
+     "M4_memory": {
+      "carried": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.5806451612903226,
+        "detection_ci95": [
+         0.11428571428571428,
+         0.9534883720930233
+        ],
+        "median_delay_s": 0.8111649751663208,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 14
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 11
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 3
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 3
+         }
+        }
+       }
+      },
+      "reset": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 31,
+        "detection": 0.0,
+        "detection_ci95": [
+         0.0,
+         0.0
+        ],
+        "median_delay_s": null,
+        "median_flows_to_alert": null,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 22,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 4,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 4,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "flag": 0.5806451612903226
+      }
+     }
+    }
+   },
+   "3": {
+    "models": {
+     "M0_flow": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.7333333333333333,
+        "detection_ci95": [
+         0.5454545454545454,
+         0.9090909090909091
+        ],
+        "median_delay_s": 1.3371810913085938,
+        "median_flows_to_alert": 2.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 3
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.4666666666666667,
+        "detection_ci95": [
+         0.14285714285714285,
+         0.7692307692307693
+        ],
+        "median_delay_s": 0.9089488983154296,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 5
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.7333333333333333,
+        "detection_ci95": [
+         0.5454545454545454,
+         0.9090909090909091
+        ],
+        "median_delay_s": 1.3371810913085938,
+        "median_flows_to_alert": 2.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 3
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.4666666666666667,
+        "detection_ci95": [
+         0.14285714285714285,
+         0.7692307692307693
+        ],
+        "median_delay_s": 0.9089488983154296,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 5
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.0
+      }
+     },
+     "M1_flow+history": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.4,
+        "detection_ci95": [
+         0.2,
+         0.6003846153846133
+        ],
+        "median_delay_s": 272.3375680446625,
+        "median_flows_to_alert": 27.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 4
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.26666666666666666,
+        "detection_ci95": [
+         0.055482456140350876,
+         0.5384615384615384
+        ],
+        "median_delay_s": 875.908327937126,
+        "median_flows_to_alert": 206.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 3
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.6666666666666666,
+        "detection_ci95": [
+         0.46153846153846156,
+         0.8181818181818182
+        ],
+        "median_delay_s": 4.309831500053406,
+        "median_flows_to_alert": 1.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.5333333333333333,
+        "detection_ci95": [
+         0.2727272727272727,
+         0.7142857142857143
+        ],
+        "median_delay_s": 0.647431969642639,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": -0.2666666666666666,
+       "np0.001": -0.26666666666666666
+      }
+     },
+     "M3_tgn": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.01,
+        "episodes": 15,
+        "detection": 0.6666666666666666,
+        "detection_ci95": [
+         0.46153846153846156,
+         0.8181818181818182
+        ],
+        "median_delay_s": 0.38529050350189203,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 3
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.6666666666666666,
+        "detection_ci95": [
+         0.46153846153846156,
+         0.8181818181818182
+        ],
+        "median_delay_s": 193.07348251342773,
+        "median_flows_to_alert": 46.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 7
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 3
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.0,
+        "episodes": 15,
+        "detection": 0.5333333333333333,
+        "detection_ci95": [
+         0.35714285714285715,
+         0.6923076923076923
+        ],
+        "median_delay_s": 2897.1334149837494,
+        "median_flows_to_alert": 641.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 2
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.4666666666666667,
+        "detection_ci95": [
+         0.23076923076923078,
+         0.6666666666666666
+        ],
+        "median_delay_s": 9206.893582105637,
+        "median_flows_to_alert": 1941.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 1
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.1333333333333333,
+       "np0.001": 0.19999999999999996
+      }
+     },
+     "M4_memory": {
+      "carried": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.8666666666666667,
+        "detection_ci95": [
+         0.5384615384615384,
+         1.0
+        ],
+        "median_delay_s": 0.3846659660339355,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 5
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 6
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 3
+         }
+        }
+       }
+      },
+      "reset": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 15,
+        "detection": 0.0,
+        "detection_ci95": [
+         0.0,
+         0.0
+        ],
+        "median_delay_s": null,
+        "median_flows_to_alert": null,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 7,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 6,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 2,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 7,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 3,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "flag": 0.8666666666666667
+      }
+     }
+    }
+   },
+   "4": {
+    "models": {
+     "M0_flow": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.25,
+        "detection_ci95": [
+         0.12903225806451613,
+         0.6875
+        ],
+        "median_delay_s": 18.304798483848572,
+        "median_flows_to_alert": 2.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 4
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 2
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.09375,
+        "detection_ci95": [
+         0.0,
+         0.375
+        ],
+        "median_delay_s": 0.1952109336853027,
+        "median_flows_to_alert": 3.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.25,
+        "detection_ci95": [
+         0.12903225806451613,
+         0.6875
+        ],
+        "median_delay_s": 18.304798483848572,
+        "median_flows_to_alert": 2.5,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 4
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 2
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.09375,
+        "detection_ci95": [
+         0.0,
+         0.375
+        ],
+        "median_delay_s": 0.1952109336853027,
+        "median_flows_to_alert": 3.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.0,
+       "np0.001": 0.0
+      }
+     },
+     "M1_flow+history": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.09375,
+        "detection_ci95": [
+         0.0,
+         0.46153846153846156
+        ],
+        "median_delay_s": 29.763710021972656,
+        "median_flows_to_alert": 21.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.09375,
+        "detection_ci95": [
+         0.0,
+         0.46153846153846156
+        ],
+        "median_delay_s": 191.5412259101868,
+        "median_flows_to_alert": 67.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.15625,
+        "detection_ci95": [
+         0.03294930875576037,
+         0.6153846153846154
+        ],
+        "median_delay_s": 29.763710021972656,
+        "median_flows_to_alert": 21.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 2
+         }
+        }
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.09375,
+        "detection_ci95": [
+         0.0,
+         0.46153846153846156
+        ],
+        "median_delay_s": 191.5412259101868,
+        "median_flows_to_alert": 67.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 1
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 2
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": -0.0625,
+       "np0.001": 0.0
+      }
+     },
+     "M3_tgn": {
+      "carried": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.01,
+        "episodes": 32,
+        "detection": 0.9375,
+        "detection_ci95": [
+         0.75,
+         1.0
+        ],
+        "median_delay_s": 0.6747579574584961,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 5
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 23
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 5
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 20
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.78125,
+        "detection_ci95": [
+         0.3076923076923077,
+         0.8913190364277319
+        ],
+        "median_delay_s": 0.7614080905914307,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 21
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 19
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "reset": {
+       "np0.01": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": 0.004,
+        "episodes": 32,
+        "detection": 0.8125,
+        "detection_ci95": [
+         0.38461538461538464,
+         0.918918918918919
+        ],
+        "median_delay_s": 0.7112654447555542,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 22
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 20
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 2
+         }
+        },
+        "test_benign_fpr_source": "run log, 3 decimals"
+       },
+       "np0.001": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.78125,
+        "detection_ci95": [
+         0.3076923076923077,
+         0.8913190364277319
+        ],
+        "median_delay_s": 0.7614080905914307,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 2
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 2
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 21
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 19
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 1
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 2
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "np0.01": 0.125,
+       "np0.001": 0.0
+      }
+     },
+     "M4_memory": {
+      "carried": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.84375,
+        "detection_ci95": [
+         0.26666666666666666,
+         1.0
+        ],
+        "median_delay_s": 0.6414499282836914,
+        "median_flows_to_alert": 1.0,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 4
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 1
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 21
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 1
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 3
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 20
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 2
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 1
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 1
+         }
+        }
+       }
+      },
+      "reset": {
+       "flag": {
+        "threshold": null,
+        "tie_q": null,
+        "test_benign_fpr": null,
+        "episodes": 32,
+        "detection": 0.0,
+        "detection_ci95": [
+         0.0,
+         0.0
+        ],
+        "median_delay_s": null,
+        "median_flows_to_alert": null,
+        "by_status": {
+         "active_no_attack": {
+          "episodes": 5,
+          "detected": 0
+         },
+         "passive_only": {
+          "episodes": 2,
+          "detected": 0
+         },
+         "prior_attack": {
+          "episodes": 24,
+          "detected": 0
+         },
+         "unseen": {
+          "episodes": 1,
+          "detected": 0
+         }
+        },
+        "by_family": {
+         "botnet_c2": {
+          "episodes": 5,
+          "detected": 0
+         },
+         "ddos": {
+          "episodes": 21,
+          "detected": 0
+         },
+         "malware": {
+          "episodes": 3,
+          "detected": 0
+         },
+         "other": {
+          "episodes": 1,
+          "detected": 0
+         },
+         "scanning": {
+          "episodes": 2,
+          "detected": 0
+         }
+        }
+       }
+      },
+      "carry_effect": {
+       "flag": 0.84375
+      }
+     }
+    }
+   }
+  }
+ }
+}

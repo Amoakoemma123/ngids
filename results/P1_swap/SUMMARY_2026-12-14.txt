@@ -1,0 +1,60 @@
+
+=== iot23_p1 TFC  seeds=5  attacker nodes 738, paired 424 (exact 25, adj 23, far 376, unmatched 313), far gap median 10.0
+model              F1sup | ATTACK: att alarm b->a  flip | ben alarm b->a | PLACEBO ben flip
+identity_only_lr   0.642 | 0.988->0.589 0.399 | 0.126->0.539 | 0.010
+rf_flow            0.817 | 0.890->0.890 0.000 | 0.137->0.137 | 0.000
+rf_matched         0.921 | 0.970->0.970 0.000 | 0.050->0.050 | 0.000
+rf_matched_full    0.920 | 0.977->0.974 0.021 | 0.048->0.041 | 0.000
+rf_flow+identity   0.984 | 0.987->0.849 0.143 | 0.004->0.593 | 0.000
+gnn_gcn            0.856 | 0.961->0.961 0.084 | 0.065->0.079 | 0.021
+gnn_sage           0.935 | 0.984->0.983 0.036 | 0.047->0.049 | 0.011
+gnn_gat            0.880 | 0.985->0.981 0.035 | 0.073->0.082 | 0.026
+  gnn_gcn - matched_full -0.064 wins 1/5 p=0.280
+  gnn_sage - matched_full +0.015 wins 3/5 p=0.190
+  gnn_gat - matched_full -0.040 wins 3/5 p=0.424
+  matched_full - matched -0.001
+
+=== iot23_p1 CD  seeds=5  attacker nodes 921, paired 567 (exact 0, adj 1, far 565, unmatched 354), far gap median 10.0
+model              F1sup | ATTACK: att alarm b->a  flip | ben alarm b->a | PLACEBO ben flip
+identity_only_lr   0.109 | 0.000->0.000 0.000 | 0.000->0.000 | 0.000
+rf_flow            0.219 | 0.244->0.244 0.000 | 0.450->0.450 | 0.000
+rf_matched         0.467 | 0.574->0.574 0.000 | 0.430->0.430 | 0.000
+rf_matched_full    0.453 | 0.612->0.564 0.093 | 0.430->0.421 | 0.000
+rf_flow+identity   0.195 | 0.230->0.230 0.000 | 0.368->0.368 | 0.000
+gnn_gcn            0.388 | 0.506->0.589 0.333 | 0.431->0.430 | 0.039
+gnn_sage           0.402 | 0.564->0.472 0.155 | 0.436->0.446 | 0.050
+gnn_gat            0.281 | 0.360->0.574 0.245 | 0.447->0.454 | 0.030
+  gnn_gcn - matched_full -0.066 wins 1/5 p=0.428
+  gnn_sage - matched_full -0.051 wins 2/5 p=0.415
+  gnn_gat - matched_full -0.172 wins 0/5 p=0.072
+  matched_full - matched -0.014
+
+=== ton_iot_full TF  seeds=5  attacker nodes 558, paired 108 (exact 26, adj 10, far 73, unmatched 450), far gap median 5.0
+model              F1sup | ATTACK: att alarm b->a  flip | ben alarm b->a | PLACEBO ben flip
+identity_only_lr   0.742 | 0.999->0.852 0.147 | 0.000->0.135 | 0.000
+rf_flow            0.867 | 0.961->0.961 0.000 | 0.038->0.038 | 0.000
+rf_matched         0.843 | 0.861->0.861 0.000 | 0.008->0.008 | 0.000
+rf_matched_full    0.876 | 0.897->0.011 0.887 | 0.007->0.007 | 0.014
+rf_flow+identity   0.928 | 0.977->0.892 0.492 | 0.008->0.024 | 0.042
+gnn_gcn            0.770 | 0.910->0.691 0.835 | 0.125->0.039 | 0.089
+gnn_sage           0.903 | 0.914->0.605 0.402 | 0.046->0.052 | 0.032
+gnn_gat            0.871 | 0.881->0.539 0.427 | 0.046->0.106 | 0.045
+  gnn_gcn - matched_full -0.106 wins 0/5 p=0.000
+  gnn_sage - matched_full +0.027 wins 4/5 p=0.115
+  gnn_gat - matched_full -0.005 wins 2/5 p=0.785
+  matched_full - matched +0.032
+
+=== ton_iot_full H  seeds=4  attacker nodes 734, paired 686 (exact 70, adj 42, far 575, unmatched 48), far gap median 7.0
+model              F1sup | ATTACK: att alarm b->a  flip | ben alarm b->a | PLACEBO ben flip
+identity_only_lr   0.112 | 0.019->0.003 0.018 | 0.000->0.000 | 0.000
+rf_flow            0.755 | 0.980->0.980 0.000 | 0.010->0.010 | 0.000
+rf_matched         0.716 | 0.949->0.949 0.000 | 0.007->0.007 | 0.000
+rf_matched_full    0.700 | 0.968->0.273 0.699 | 0.006->0.075 | 0.002
+rf_flow+identity   0.669 | 0.924->0.535 0.401 | 0.000->0.003 | 0.002
+gnn_gcn            0.675 | 0.962->0.299 0.743 | 0.013->0.224 | 0.092
+gnn_sage           0.783 | 0.975->0.296 0.710 | 0.019->0.231 | 0.085
+gnn_gat            0.743 | 0.978->0.311 0.725 | 0.054->0.203 | 0.095
+  gnn_gcn - matched_full -0.024 wins 2/4 p=0.647
+  gnn_sage - matched_full +0.083 wins 4/4 p=0.033
+  gnn_gat - matched_full +0.043 wins 3/4 p=0.338
+  matched_full - matched -0.016

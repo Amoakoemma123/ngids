@@ -1,0 +1,58 @@
+[14:11:55] iot23_p1: 5,794,475 flows
+[14:12:04] seed 0: frame 5,637,359 rows; targets {'train': 207402, 'val': 38184, 'test': 50458}
+[14:12:13]   swap attack: {'windows': 680, 'attacker_nodes': 738, 'matched_exact': 25, 'matched_adjacent': 23, 'matched_far': 377, 'unmatched': 313, 'pairs': 425, 'moved_flows': 744579, 'far_band_gap_median': 9.0}
+[14:12:14]   swap placebo: {'windows': 296, 'attacker_nodes': 0, 'matched_exact': 0, 'matched_adjacent': 0, 'matched_far': 0, 'unmatched': 0, 'pairs': 338, 'moved_flows': 760, 'far_band_gap_median': None}
+[14:13:02]   identity_only_lr: X (296044, 400)
+[14:13:04]     lr {'C': 0.1} val macroF1 0.6162
+[14:13:06]     lr {'C': 1.0} val macroF1 0.6169
+[14:13:10]     lr {'C': 10.0} val macroF1 0.6169
+[14:13:10]     swap attack: {'attack_n': 14254, 'attack_flip': 0.3994668163322576, 'attack_alarm_before': 0.987722744492774, 'attack_alarm_after': 0.5883962396520275, 'attack_correct_before': 0.865862214115336, 'attack_correct_after': 0.5883962396520275, 'benign_n': 7044, 'benign_flip': 0.6607041453719478, 'benign_alarm_before': 0.12677455990914252, 'benign_alarm_after': 0.5415956842703009, 'benign_correct_before': 0.8732254400908575, 'benign_correct_after': 0.45840431572969903}
+[14:13:10]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.0078125, 'benign_alarm_before': 0.00390625, 'benign_alarm_after': 0.00390625, 'benign_correct_before': 0.99609375, 'benign_correct_after': 0.99609375}
+[14:13:10]   identity_only_lr: test macroF1 0.5347 supported 0.6417  recall@1%FPR 0.739  attack acc seen 0.755 unseen nan
+[14:13:10]   rf_flow: X (296044, 31)
+[14:13:32]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.8042
+[14:13:46]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.8181
+[14:13:59]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.8192
+[14:14:10]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.8202
+[14:14:11]     swap attack: {'attack_n': 14254, 'attack_flip': 0.0, 'attack_alarm_before': 0.8906271923670549, 'attack_alarm_after': 0.8906271923670549, 'attack_correct_before': 0.854076048828399, 'attack_correct_after': 0.854076048828399, 'benign_n': 7044, 'benign_flip': 0.0, 'benign_alarm_before': 0.13827370812038614, 'benign_alarm_after': 0.13827370812038614, 'benign_correct_before': 0.8617262918796138, 'benign_correct_after': 0.8617262918796138}
+[14:14:11]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.0, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0, 'benign_correct_before': 1.0, 'benign_correct_after': 1.0}
+[14:14:11]   rf_flow: test macroF1 0.8022 supported 0.8172  recall@1%FPR 0.878  attack acc seen 0.913 unseen nan
+[14:14:11]   rf_matched: X (296044, 47)
+[14:14:23]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.7861
+[14:14:35]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.7932
+[14:14:47]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.7851
+[14:15:01]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.7947
+[14:15:02]     swap attack: {'attack_n': 14254, 'attack_flip': 0.0, 'attack_alarm_before': 0.9717973902062579, 'attack_alarm_after': 0.9717973902062579, 'attack_correct_before': 0.9467517889715168, 'attack_correct_after': 0.9467517889715168, 'benign_n': 7044, 'benign_flip': 0.0, 'benign_alarm_before': 0.048409994321408294, 'benign_alarm_after': 0.048409994321408294, 'benign_correct_before': 0.9515900056785918, 'benign_correct_after': 0.9515900056785918}
+[14:15:03]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.0, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0, 'benign_correct_before': 1.0, 'benign_correct_after': 1.0}
+[14:15:03]   rf_matched: test macroF1 0.7654 supported 0.9184  recall@1%FPR 0.957  attack acc seen 0.947 unseen nan
+[14:15:03]   rf_matched_full: X (296044, 63)
+[14:15:18]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.7824
+[14:15:31]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.7989
+[14:15:48]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.7841
+[14:16:02]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.7946
+[14:16:03]     swap attack: {'attack_n': 14254, 'attack_flip': 0.024554511014452083, 'attack_alarm_before': 0.977760628595482, 'attack_alarm_after': 0.9753753332397923, 'attack_correct_before': 0.9519433141574295, 'attack_correct_after': 0.9547495439876525, 'benign_n': 7044, 'benign_flip': 0.008659852356615559, 'benign_alarm_before': 0.04613855763770585, 'benign_alarm_after': 0.04003407155025554, 'benign_correct_before': 0.9538614423622942, 'benign_correct_after': 0.9599659284497445}
+[14:16:04]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.0, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0, 'benign_correct_before': 1.0, 'benign_correct_after': 1.0}
+[14:16:04]   rf_matched_full: test macroF1 0.7680 supported 0.9215  recall@1%FPR 0.959  attack acc seen 0.951 unseen nan
+[14:16:04]   rf_flow+identity: X (296044, 431)
+[14:17:42]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 1} val macroF1 0.9766
+[14:17:52]     rf {'n_estimators': 200, 'max_depth': None, 'min_samples_leaf': 5} val macroF1 0.9274
+[14:18:08]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 1} val macroF1 0.9834
+[14:18:16]     rf {'n_estimators': 200, 'max_depth': 20, 'min_samples_leaf': 5} val macroF1 0.9252
+[14:18:17]     swap attack: {'attack_n': 14254, 'attack_flip': 0.1426967868668444, 'attack_alarm_before': 0.9875824330012628, 'attack_alarm_after': 0.8490248351339975, 'attack_correct_before': 0.9773396941209485, 'attack_correct_after': 0.8362564894064823, 'benign_n': 7044, 'benign_flip': 0.5894378194207837, 'benign_alarm_before': 0.004542873367404884, 'benign_alarm_after': 0.5905735377626349, 'benign_correct_before': 0.9954571266325951, 'benign_correct_after': 0.4094264622373651}
+[14:18:17]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.0, 'benign_alarm_before': 0.0, 'benign_alarm_after': 0.0, 'benign_correct_before': 1.0, 'benign_correct_after': 1.0}
+[14:18:17]   rf_flow+identity: test macroF1 0.9865 supported 0.9838  recall@1%FPR 0.994  attack acc seen 0.989 unseen nan
+[14:19:02]   graphs: train 2981 windows, val 1110 windows, test 1614 windows
+[14:24:20]     swap attack: {'attack_n': 14254, 'attack_flip': 0.031149151115476358, 'attack_alarm_before': 0.9790935877648379, 'attack_alarm_after': 0.9836537112389505, 'attack_correct_before': 0.9623965202750105, 'attack_correct_after': 0.9542584537673635, 'benign_n': 7044, 'benign_flip': 0.008659852356615559, 'benign_alarm_before': 0.037194775695627486, 'benign_alarm_after': 0.039324247586598526, 'benign_correct_before': 0.9628052243043725, 'benign_correct_after': 0.9606757524134015}
+[14:24:22]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.0, 'benign_alarm_before': 0.00390625, 'benign_alarm_after': 0.00390625, 'benign_correct_before': 0.99609375, 'benign_correct_after': 0.99609375}
+[14:24:22]   gnn_sage: test macroF1 0.7883 supported 0.9460  recall@1%FPR 0.973  attack acc seen 0.981 unseen nan  (epoch 34/55, cap False, 284.3 s)
+[14:29:05]     swap attack: {'attack_n': 14254, 'attack_flip': 0.10923249614143399, 'attack_alarm_before': 0.939736214395959, 'attack_alarm_after': 0.9690613161217904, 'attack_correct_before': 0.9022028904167251, 'attack_correct_after': 0.9047986530096815, 'benign_n': 7044, 'benign_flip': 0.04145371947756956, 'benign_alarm_before': 0.07509937535491198, 'benign_alarm_after': 0.0982396365701306, 'benign_correct_before': 0.924900624645088, 'benign_correct_after': 0.9017603634298694}
+[14:29:06]     swap placebo: {'attack_n': 0, 'benign_n': 256, 'benign_flip': 0.00390625, 'benign_alarm_before': 0.02734375, 'benign_alarm_after': 0.0234375, 'benign_correct_before': 0.97265625, 'benign_correct_after': 0.9765625}
+[14:29:06]   gnn_gcn: test macroF1 0.7409 supported 0.8890  recall@1%FPR 0.885  attack acc seen 0.950 unseen nan  (epoch 18/39, cap False, 278.4 s)
+Traceback (most recent call last):
+  File "<repo>\scripts\p1_run.py", line 308, in <module>
+    main()
+  File "<repo>\scripts\p1_run.py", line 284, in main
+    y1, p1_, _, r1 = p1.predict_gnn(model, gs, tinfo["mu"], tinfo["sd"], dev)
+  File "<repo>\ngids\p1.py", line 154, in predict_gnn
+    logits, yy, rr = np.vstack(ls), np.concatenate(ys), np.concatenate(rows)
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 10.8 MiB for an array with shape (1413822,) and data type int64

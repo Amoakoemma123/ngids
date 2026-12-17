@@ -27,7 +27,7 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ngids import config, graph, metrics, p1, runlog, splits  # noqa: E402
+from ngids import config, graph, metrics, p1, p1_swap, runlog, splits  # noqa: E402
 from ngids.data import load_dataset  # noqa: E402
 from ngids.data.schema import CATEGORICAL, NUMERIC  # noqa: E402
 from ngids.features import FlowFeatures  # noqa: E402
@@ -140,6 +140,7 @@ def main():
     ap.add_argument("--patience", type=int, default=20)
     ap.add_argument("--skip-baselines", action="store_true")
     ap.add_argument("--stage", default="P1", help="results subfolder (P1_smoke for tests)")
+    ap.add_argument("--swap", action="store_true", help="also score identity-swap counterfactuals (ngids/p1_swap.py)")
     a = ap.parse_args()
     out_dir = config.RESULTS / a.stage / a.dataset
     for seed in a.seeds:
@@ -173,6 +174,17 @@ def main():
 
         windows = p1.windows_per_part(frame, parts, minutes=a.window_min)
         ff = FlowFeatures().fit(frame.iloc[parts["train"]])
+        SW = {}                                   # identity-swap counterfactuals: kind -> swapped frame, masks, stats
+        if a.swap:
+            for c in ("src_ip", "dst_ip"):
+                if not isinstance(frame[c].dtype, pd.CategoricalDtype):
+                    frame[c] = frame[c].astype(str).astype("category")
+            for kind in ("attack", "placebo"):
+                codes, moved, st = p1_swap.make_swap(frame, parts["test"], windows, y, is_t, benign, kind, seed=seed)
+                SW[kind] = {"frame": p1_swap.swapped_frame(frame, codes), "moved_te": moved[te], "stats": st}
+                log(f"  swap {kind}: {st}")
+            res["swap"] = {k: {"stats": v["stats"], "models": {}} for k, v in SW.items()}
+        te_pos_in_test = np.searchsorted(parts["test"], te)
         # FlowFeatures.transform is row-wise, so per-subset transforms equal slices of the full matrix; the full
         # (frame rows x features) matrix is never held (peak memory on the H frame)
         if not a.skip_baselines:
@@ -180,17 +192,38 @@ def main():
             L = np.log1p(nb.clip(lower=0).values).astype(np.float32)
             del nb
             mu, sd = L[parts["train"]].mean(0), L[parts["train"]].std(0) + 1e-8
+            nb2 = graph.neighbourhood_features_other_role(frame, windows)      # other direction of each endpoint
+            L2 = np.log1p(nb2.clip(lower=0).values).astype(np.float32)
+            del nb2
+            mu2, sd2 = L2[parts["train"]].mean(0), L2[parts["train"]].std(0) + 1e-8
             allt = np.concatenate([tgt["train"], tgt["val"], tgt["test"]])
             pos = {k: np.arange(len(v)) + o for (k, v), o in zip(tgt.items(), np.cumsum([0, len(tgt["train"]), len(tgt["val"])]))}
             import scipy.sparse as sp
             Xid = p1.identity_matrix(frame.iloc[allt].reset_index(drop=True), pos["train"], sparse=True)
             Xf_t = ff.transform(frame.iloc[allt])
             feats = {"flow": Xf_t, "matched": np.hstack([Xf_t, (L[allt] - mu) / sd]),
+                     "matched_full": np.hstack([Xf_t, (L[allt] - mu) / sd, (L2[allt] - mu2) / sd2]),
                      "flow+identity": sp.hstack([sp.csr_matrix(Xf_t), Xid], format="csr"), "identity_only": Xid}
-            del L, Xf_t
+            swX = {}
+            if SW:
+                Xf_te = ff.transform(frame.iloc[te])
+                for kind, sw in SW.items():
+                    fs = sw["frame"]
+                    nbs = graph.neighbourhood_features(fs.iloc[parts["test"]].reset_index(drop=True), windows[parts["test"]])
+                    Ls = np.log1p(nbs.clip(lower=0).values).astype(np.float32)[te_pos_in_test]
+                    nbs2 = graph.neighbourhood_features_other_role(fs.iloc[parts["test"]].reset_index(drop=True),
+                                                                    windows[parts["test"]])
+                    Ls2 = np.log1p(nbs2.clip(lower=0).values).astype(np.float32)[te_pos_in_test]
+                    Xid_s = p1.identity_matrix(fs.iloc[allt].reset_index(drop=True), pos["train"], sparse=True)[pos["test"]]
+                    swX[kind] = {"flow": Xf_te, "matched": np.hstack([Xf_te, (Ls - mu) / sd]),
+                                 "matched_full": np.hstack([Xf_te, (Ls - mu) / sd, (Ls2 - mu2) / sd2]),
+                                 "flow+identity": sp.hstack([sp.csr_matrix(Xf_te), Xid_s], format="csr"),
+                                 "identity_only": Xid_s}
+                    del nbs, Ls, nbs2, Ls2
+            del L, L2, Xf_t
             yt = y[allt]
             for name, kind in (("identity_only_lr", "lr"), ("rf_flow", "rf"), ("rf_matched", "rf"),
-                               ("rf_flow+identity", "rf")):
+                               ("rf_matched_full", "rf"), ("rf_flow+identity", "rf")):
                 X = feats[name.split("_", 1)[1] if kind == "rf" else "identity_only"]
                 log(f"  {name}: X {X.shape}")
                 f, params, m = tune_fit(kind, X[pos["train"]], yt[pos["train"]], X[pos["val"]], yt[pos["val"]], seed)
@@ -201,11 +234,17 @@ def main():
                 r = evaluate(yt[pos["test"]], pred, 1 - P_te[:, bcol], va_ben, classes, benign, host_seen, is_attack)
                 r.update(tuned=params, val_macro_f1=float(f))
                 res["models"][name] = r
+                fk = name.split("_", 1)[1] if kind == "rf" else "identity_only"
+                for sk, sx in swX.items():
+                    pred1 = m.classes_[m.predict_proba(sx[fk]).argmax(1)]
+                    eff = p1_swap.swap_effect(yt[pos["test"]], pred, pred1, SW[sk]["moved_te"], benign)
+                    res["swap"][sk]["models"][name] = eff
+                    log(f"    swap {sk}: {eff}")
                 log(f"  {name}: test macroF1 {r['macro_f1']:.4f} supported {r['macro_f1_supported']:.4f}  recall@1%FPR {r['recall_at_1pct_fpr']['recall']:.3f}  "
                     f"attack acc seen {r['attack_accuracy_src_seen']:.3f} unseen {r['attack_accuracy_src_unseen']:.3f}")
                 del m
                 gc.collect()
-            del feats, Xid
+            del feats, Xid, swX
         yctx = np.where(is_t, y, -100)
         for k in ("val", "test"):                                   # untrainable-family targets become context
             bad = np.setdiff1d(parts[k][is_t[parts[k]]], tgt[k])
@@ -217,6 +256,13 @@ def main():
             del Xk
             gc.collect()
         log(f"  graphs: " + ", ".join(f"{k} {len(s.items)} windows" for k, s in sets.items()))
+        sw_sets = {}
+        if SW:
+            Xk = ff.transform(frame.iloc[parts["test"]])
+            for sk, sw in SW.items():
+                sw_sets[sk] = p1.GraphSet(sw["frame"], parts["test"], windows, Xk, yctx[parts["test"]], seed=seed)
+            del Xk
+            gc.collect()
         pos_te = {r: i for i, r in enumerate(te)}
         for kind in a.gnn:
             model, tinfo = p1.train_gnn(kind, sets["train"], sets["val"], len(classes), seed=seed, epochs=a.epochs,
@@ -234,6 +280,14 @@ def main():
                          is_attack)
             r["train"] = {k: v for k, v in tinfo.items() if k not in ("mu", "sd")}
             res["models"][f"gnn_{kind}"] = r
+            for sk, gs in sw_sets.items():
+                y1, p1_, _, r1 = p1.predict_gnn(model, gs, tinfo["mu"], tinfo["sd"], dev)
+                o1 = np.array([pos_te[q] for q in r1]); inv1 = np.empty_like(o1); inv1[o1] = np.arange(len(o1))
+                p1_, y1 = p1_[inv1], y1[inv1]
+                assert (y1 == y[te]).all()
+                eff = p1_swap.swap_effect(y[te], pt, p1_, SW[sk]["moved_te"], benign)
+                res["swap"][sk]["models"][f"gnn_{kind}"] = eff
+                log(f"    swap {sk}: {eff}")
             log(f"  gnn_{kind}: test macroF1 {r['macro_f1']:.4f} supported {r['macro_f1_supported']:.4f}  recall@1%FPR {r['recall_at_1pct_fpr']['recall']:.3f}  "
                 f"attack acc seen {r['attack_accuracy_src_seen']:.3f} unseen {r['attack_accuracy_src_unseen']:.3f}  "
                 f"(epoch {tinfo['restored_epoch']}/{tinfo['epochs_run']}, cap {tinfo['hit_epoch_cap']}, {tinfo['train_s']} s)")
@@ -242,11 +296,11 @@ def main():
         res["wall_s"] = round(time.time() - t0, 1)
         cfg = {"stage": "P1", "dataset": a.dataset, "protocol": a.protocol, "seed": seed, "window_min": a.window_min,
                "ctx_cap": a.ctx_cap, "caps": [a.tcap, a.vcap, a.scap], "gnn": a.gnn, "epochs": a.epochs,
-               "patience": a.patience, "skip_baselines": a.skip_baselines}
+               "patience": a.patience, "skip_baselines": a.skip_baselines, **({"swap": True} if a.swap else {})}
         p = out_dir / f"{a.protocol}_s{seed}_{runlog.config_hash(cfg)}_{runlog.git_commit()}.json"
         runlog.save(res, cfg, p)
         log(f"saved {p.name} ({res['wall_s']} s)")
-        del frame, sets
+        del frame, sets, sw_sets, SW
         gc.collect()
 
 

@@ -1,0 +1,32 @@
+[00:40:40] stream 747950 flows, attack 443285, linked 443285
+[00:40:42] seed 0: train 677965 / test 69985 flows; test captures ['CTU-Honeypot-Capture-4-1', 'CTU-Honeypot-Capture-5-1', 'CTU-IoT-Malware-Capture-21-1', 'CTU-IoT-Malware-Capture-3-1', 'CTU-IoT-Malware-Capture-35-1', 'CTU-IoT-Malware-Capture-39-1', 'CTU-IoT-Malware-Capture-44-1']; 76 test episodes; reused attacker IPs ['192.168.1.1', '192.168.100.113']
+[00:42:12] seed 0: M0_flow scored
+[00:45:28] seed 0: M1_flow+history scored
+[00:45:28] seed 0: M0_flow np0.01 carried det 0.066 FPR 0.011 / reset det 0.066 FPR 0.011; carry effect +0.000
+[00:45:29] seed 0: M1_flow+history np0.01 carried det 0.132 FPR 0.010 / reset det 0.132 FPR 0.010; carry effect +0.000
+[00:45:29] seed 0: M4_memory flag carried det 0.053 FPR 0.062 / reset det 0.000 FPR 0.000; carry effect +0.053
+[00:45:31] seed 1: train 563456 / test 184494 flows; test captures ['CTU-Honeypot-Capture-4-1', 'CTU-IoT-Malware-Capture-17-1', 'CTU-IoT-Malware-Capture-34-1', 'CTU-IoT-Malware-Capture-35-1', 'CTU-IoT-Malware-Capture-44-1', 'CTU-IoT-Malware-Capture-60-1', 'CTU-IoT-Malware-Capture-7-1']; 48 test episodes; reused attacker IPs ['192.168.100.111']
+[00:46:51] seed 1: M0_flow scored
+[00:49:38] seed 1: M1_flow+history scored
+[00:49:38] seed 1: M0_flow np0.01 carried det 0.208 FPR 0.010 / reset det 0.208 FPR 0.010; carry effect +0.000
+[00:49:38] seed 1: M1_flow+history np0.01 carried det 0.021 FPR 0.010 / reset det 0.042 FPR 0.010; carry effect -0.021
+[00:49:39] seed 1: M4_memory flag carried det 0.083 FPR 0.352 / reset det 0.000 FPR 0.000; carry effect +0.083
+[00:49:40] seed 2: train 401773 / test 346177 flows; test captures ['CTU-IoT-Malware-Capture-1-1', 'CTU-IoT-Malware-Capture-20-1', 'CTU-IoT-Malware-Capture-21-1', 'CTU-IoT-Malware-Capture-34-1', 'CTU-IoT-Malware-Capture-36-1', 'CTU-IoT-Malware-Capture-44-1', 'CTU-IoT-Malware-Capture-52-1']; 31 test episodes; reused attacker IPs ['192.168.1.195', '192.168.1.197', '192.168.1.198', '192.168.100.113']
+[00:50:43] seed 2: M0_flow scored
+[00:52:04] seed 2: M1_flow+history scored
+[00:52:04] seed 2: M0_flow np0.01 carried det 0.065 FPR 0.010 / reset det 0.065 FPR 0.010; carry effect +0.000
+[00:52:04] seed 2: M1_flow+history np0.01 carried det 0.161 FPR 0.010 / reset det 0.226 FPR 0.010; carry effect -0.065
+[00:52:05] seed 2: M4_memory flag carried det 0.581 FPR 0.049 / reset det 0.000 FPR 0.000; carry effect +0.581
+[00:52:06] seed 3: train 562555 / test 185395 flows; test captures ['CTU-Honeypot-Capture-5-1', 'CTU-IoT-Malware-Capture-17-1', 'CTU-IoT-Malware-Capture-20-1', 'CTU-IoT-Malware-Capture-43-1', 'CTU-IoT-Malware-Capture-52-1', 'CTU-IoT-Malware-Capture-7-1', 'CTU-IoT-Malware-Capture-8-1']; 15 test episodes; reused attacker IPs ['192.168.1.1', '192.168.1.197', '192.168.1.198', '192.168.100.103', '192.168.100.111', '192.168.100.113']
+[00:53:31] seed 3: M0_flow scored
+[00:56:33] seed 3: M1_flow+history scored
+[00:56:34] seed 3: M0_flow np0.01 carried det 0.733 FPR 0.010 / reset det 0.733 FPR 0.010; carry effect +0.000
+[00:56:34] seed 3: M1_flow+history np0.01 carried det 0.400 FPR 0.010 / reset det 0.667 FPR 0.023; carry effect -0.267
+[00:56:34] seed 3: M4_memory flag carried det 0.867 FPR 0.738 / reset det 0.000 FPR 0.000; carry effect +0.867
+[00:56:36] seed 4: train 620180 / test 127770 flows; test captures ['CTU-IoT-Malware-Capture-36-1', 'CTU-IoT-Malware-Capture-42-1', 'CTU-IoT-Malware-Capture-49-1', 'CTU-IoT-Malware-Capture-60-1', 'CTU-IoT-Malware-Capture-7-1', 'CTU-IoT-Malware-Capture-9-1', 'Somfy-01']; 32 test episodes; reused attacker IPs ['192.168.1.1', '192.168.1.195', '192.168.1.197', '192.168.1.198', '192.168.100.111']
+[00:58:11] seed 4: M0_flow scored
+[01:01:11] seed 4: M1_flow+history scored
+[01:01:12] seed 4: M0_flow np0.01 carried det 0.250 FPR 0.010 / reset det 0.250 FPR 0.010; carry effect +0.000
+[01:01:12] seed 4: M1_flow+history np0.01 carried det 0.094 FPR 0.010 / reset det 0.156 FPR 0.011; carry effect -0.062
+[01:01:12] seed 4: M4_memory flag carried det 0.844 FPR 0.615 / reset det 0.000 FPR 0.000; carry effect +0.844
+[01:01:13] done (1234 s)

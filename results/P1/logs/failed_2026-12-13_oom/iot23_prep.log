@@ -1,0 +1,28 @@
+[00:26:12] CTU-Honeypot-Capture-4-1: 452 flows, 357 first occurrences, kept 452 (0 s)
+[00:26:12] CTU-Honeypot-Capture-5-1: 1,374 flows, 1,115 first occurrences, kept 1,374 (0 s)
+[00:26:18] CTU-IoT-Malware-Capture-1-1: 1,008,748 flows, 18,251 first occurrences, kept 1,008,748 (6 s)
+Traceback (most recent call last):
+  File "<repo>\scripts\p1_iot23_prep.py", line 100, in <module>
+    main()
+  File "<repo>\scripts\p1_iot23_prep.py", line 66, in main
+    p_first = np.where(first, np.minimum(1.0, CAP_FIRST / pd.Series(f).map(fam_first).fillna(1).values), 0.0)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\series.py", line 4719, in map
+    new_values = self._map_values(arg, na_action=na_action)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\base.py", line 925, in _map_values
+    return algorithms.map_array(arr, mapper, na_action=na_action, convert=convert)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\algorithms.py", line 1732, in map_array
+    indexer = mapper.index.get_indexer(arr)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\indexes\base.py", line 3887, in get_indexer
+    target = self._maybe_cast_listlike_indexer(target)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\indexes\base.py", line 6729, in _maybe_cast_listlike_indexer
+    target_index = ensure_index(target)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\indexes\base.py", line 7715, in ensure_index
+    return Index(index_like, copy=copy)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\indexes\base.py", line 566, in __new__
+    arr = sanitize_array(data, None, dtype=dtype, copy=copy)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\construction.py", line 604, in sanitize_array
+    subarr = maybe_infer_to_datetimelike(data)
+  File "<home>\AppData\Local\Python\pythoncore-3.10-64\lib\site-packages\pandas\core\dtypes\cast.py", line 1200, in maybe_infer_to_datetimelike
+    return lib.maybe_convert_objects(  # type: ignore[return-value]
+  File "pandas/_libs/lib.pyx", line 2557, in pandas._libs.lib.maybe_convert_objects
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 417. MiB for an array with shape (54659855,) and data type int64
