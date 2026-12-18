@@ -38,12 +38,16 @@ python scripts/p1_run.py --dataset iot23_p1 --protocol TFC --seeds 0 1 2 3 4    
 python scripts/p1_summary.py --dataset iot23_p1 --protocol CD --ref rf_flow
 python scripts/p1_run.py --dataset ton_iot_full --protocol H --seeds 0 1 2 3 4 --swap --stage P1_swap
 python scripts/p2_iot23_carry.py --seeds 0 1 2 3 4                                 # IoT-23 memory arm (GPU for TGN)
+python scripts/p2_paper_values.py     # every P2 number/table from results/P2 -> papers/P2/{values.json,macros.tex,tables}
+python scripts/p2_paper_figure.py     # P2 figure (per-seed memory effects) -> papers/P2/figures
 ```
 
 Each run writes a JSON record (configuration, commit, metrics per detector and seed) to `results/P1/<dataset>/`;
 existing records are never overwritten. `results/P2/iot23/carry_tgn_rebuilt_f41b7cc.json` is the
 summary of the TGN run rebuilt from its per-episode files (`scripts/p2_iot23_carry_rebuild.py`), because the run's own
 summary could not be saved under a name already in use.
+`scripts/p2_paper_values.py` computes one value (the share of test benign flows that involve swap partners) from the
+rebuilt TON_IoT stream in `data/interim`; without it, that value is skipped with a note.
 
 Environment: Python 3.10, PyTorch 2.1.2, PyTorch Geometric, scikit-learn, pandas (see `requirements.txt`).
 Local paths in the logs are replaced by `<repo>` and `<home>`.
