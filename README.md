@@ -51,3 +51,7 @@ rebuilt TON_IoT stream in `data/interim`; without it, that value is skipped with
 
 Environment: Python 3.10, PyTorch 2.1.2, PyTorch Geometric, scikit-learn, pandas (see `requirements.txt`).
 Local paths in the logs are replaced by `<repo>` and `<home>`.
+
+## Licence
+
+Code: MIT (`LICENSE`). Result files in `results/`: CC BY 4.0 (`LICENSE-RESULTS.md`).
