@@ -378,7 +378,7 @@ lines += [r"\bottomrule", r"\end{tabular}"]
 (T / "ton_swap.tex").write_text("\n".join(lines) + "\n")
 
 lines = [r"\begin{tabular}{@{}lcccc@{}}", r"\toprule",
-         r"Model & Carried & Reset & Carry (seeds $+$/$-$) & FPR \\% car./res. \\", r"\midrule"]
+         r"Model & Carried & Reset & Carry ($+$/$-$) & FPR \\% (c./r.) \\", r"\midrule"]
 for m in MODELS:
     mm = MAC[m]
     lines.append(f"{LAB[m]} & {V[f'Iot{mm}Car']} & {V[f'Iot{mm}Res']} & {V[f'Iot{mm}C']} "
@@ -392,6 +392,84 @@ for n in names:
     lines.append(f"{n.replace('%', chr(92) + '%').replace(' - ', ' vs ')} & {J['holm'][n]['mean']:+.3f} & {pfmt(J['holm'][n]['p_holm'])} \\\\")
 lines += [r"\bottomrule", r"\end{tabular}"]
 (T / "holm.tex").write_text("\n".join(lines) + "\n")
+
+# ------------------------------------------------------------------ swap sensitivity: activity-band gap
+# Episode-level decision changes between placebo and attack swap, split by the activity-band gap of the attacker's
+# swap partner (pairs as recorded in each run). Lost = detected under placebo, missed under swap; gained = reverse.
+SW = R / "swap"
+GAPS = [("All pairs", lambda g: g >= 0, "All"), ("Gap $\\le 1$ band", lambda g: g <= 1, "Le"),
+        ("Same band", lambda g: g == 0, "Zero")]
+band_rows = []
+plac_chg = {}
+for m, tag, jf, sha in [("M3_tgn", "test0.01", TON_TGN, "526c10c"), ("M1_flow+history", "np0.01", TON_NP, "a27010a")]:
+    res = load(jf)["seeds"]
+    parts = []
+    for sd in SEEDS:
+        gap = {a: abs(ba - bb) for a, b, ba, bb in res[sd]["pairs"]["attack"]}
+        A = pd.read_csv(SW / f"episodes_ton_{m}_attack_{tag}_s{sd}_{sha}.csv")
+        P = pd.read_csv(SW / f"episodes_ton_{m}_placebo_{tag}_s{sd}_{sha}.csv")
+        assert (A["src"].to_numpy() == P["src"].to_numpy()).all()
+        Nn = pd.read_csv(SW / f"episodes_ton_{m}_normal_{tag}_s{sd}_{sha}.csv")
+        assert (Nn["src"].to_numpy() == P["src"].to_numpy()).all()
+        plac_chg[m] = plac_chg.get(m, 0) + int((Nn["detected"].astype(bool) != P["detected"].astype(bool)).sum())
+        parts.append(pd.DataFrame({"seed": sd, "src": A["src"], "gap": A["src"].map(gap),
+                                   "P": P["detected"].astype(bool), "A": A["detected"].astype(bool)}))
+    t = pd.concat(parts, ignore_index=True)
+    assert t["gap"].notna().all()
+    mm = MAC[m]
+    put(f"Plac{mm}ChgN", plac_chg[m], "{:d}"); put(f"Plac{mm}Chg", 100 * plac_chg[m] / len(t), "{:.0f}")
+    for lab, f, suf in GAPS:
+        x = t[f(t["gap"])]
+        lost = int((x["P"] & ~x["A"]).sum()); gain = int((~x["P"] & x["A"]).sum())
+        put(f"Band{mm}{suf}N", len(x), "{:d}"); put(f"Band{mm}{suf}Lost", lost, "{:d}")
+        put(f"Band{mm}{suf}Gain", gain, "{:d}"); put(f"Band{mm}{suf}Chg", 100 * (lost + gain) / len(x), "{:.0f}")
+        rseed = [x[x["seed"] == sd]["P"].mean() - x[x["seed"] == sd]["A"].mean() for sd in SEEDS]
+        put(f"Band{mm}{suf}R", float(np.mean(rseed)), "{:+.3f}")
+        put(f"Band{mm}{suf}Rpos", int(sum(r > 0 for r in rseed)), "{:d}")
+        band_rows.append(({"M3_tgn": "M3 TGN", "M1_flow+history": "M1 hist.\\ RF"}[m], lab, len(x), x["src"].nunique(), lost, gain, 100 * (lost + gain) / len(x), np.mean(rseed)))
+    if m == "M3_tgn":
+        # host 192.168.1.37 (band 0: almost no training traffic): seeds in which the swap makes it fully detected
+        h = t[t["src"] == "192.168.1.37"].groupby("seed").agg(P=("P", "mean"), A=("A", "mean"), gap=("gap", "first"))
+        put("BandHostThreeSevenSeedsFull", int((h["A"] >= 0.999).sum()), "{:d}")
+        put("BandHostThreeSevenPmin", float(h["P"].min()), "{:.2f}")
+        put("BandHostThreeSevenPmax", float(h["P"].max()), "{:.2f}")
+        # host .33 (56 episodes): placebo vs swap detection per seed, and its partner gap
+        h33 = t[t["src"] == "192.168.1.33"].groupby("seed").agg(P=("P", "mean"), A=("A", "mean"), gap=("gap", "first"))
+        put("BandHostThreeThreeN", int((t["src"] == "192.168.1.33").sum() // len(SEEDS)), "{:d}")
+        put("BandHostThreeThreeAmax", float(h33["A"].max()), "{:.2f}")
+        put("BandHostThreeThreePmin", float(h33["P"].min()), "{:.2f}")
+        put("BandHostThreeThreeLeSeeds", int((h33["gap"] <= 1).sum()), "{:d}")
+        put("BandHostThreeSevenN", int((t["src"] == "192.168.1.37").sum() // len(SEEDS)), "{:d}")
+lines = [r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
+         r"Model & Partner gap & Ep. & Hosts & Lost & Gain & Chg.\,\% & $R$ \\", r"\midrule"]
+for row in band_rows:
+    lines.append(f"{row[0]} & {row[1]} & {row[2]} & {row[3]} & {row[4]} & {row[5]} & {row[6]:.0f} & {row[7]:+.3f} \\\\")
+lines += [r"\bottomrule", r"\end{tabular}"]
+(T / "band_sens.tex").write_text("\n".join(lines) + "\n")
+
+# ------------------------------------------------------------------ episode status (first contact)
+STAT = [("unseen", "Unseen (first contact)"), ("passive_only", "Passive only"),
+        ("active_no_attack", "Active, no attack"), ("prior_attack", "Prior attack")]
+et = pd.read_csv(SW / "episodes_ton_M3_tgn_normal_test0.01_s0_526c10c.csv")
+ti = pd.concat([pd.read_csv(R / "iot23" / f"episodes_iot23_M3_tgn_reset_np0.01_s{sd}_f41b7cc.csv") for sd in SEEDS])
+ton_det = pd.concat([pd.read_csv(SW / f"episodes_ton_M3_tgn_normal_test0.01_s{sd}_526c10c.csv") for sd in SEEDS])
+lines = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
+         r" & \multicolumn{2}{c}{\TON{}} & \multicolumn{2}{c}{IoT-23 (5 seeds)} \\",
+         r"\cmidrule(lr){2-3}\cmidrule(l){4-5}", r"Status & Ep. & TGN det. & Ep. & TGN det. (reset) \\", r"\midrule"]
+for st, lab in STAT:
+    n_t = int((et["status"] == st).sum()); n_i = int((ti["status"] == st).sum())
+    d_t = ton_det[ton_det["status"] == st]["detected"].mean() if n_t else float("nan")
+    d_i = ti[ti["status"] == st]["detected"].mean() if n_i else float("nan")
+    f = lambda v: "--" if np.isnan(v) else f"{v:.2f}"
+    lines.append(f"{lab} & {n_t} & {f(d_t)} & {n_i} & {f(d_i)} \\\\")
+    key = {"unseen": "Unseen", "passive_only": "Passive", "active_no_attack": "Active", "prior_attack": "Prior"}[st]
+    put(f"StatTon{key}", n_t, "{:d}"); put(f"StatIot{key}", n_i, "{:d}")
+    if n_i:
+        put(f"StatIot{key}Det", float(d_i), "{:.2f}")
+lines += [r"\bottomrule", r"\end{tabular}"]
+(T / "status.tex").write_text("\n".join(lines) + "\n")
+put("StatIotTotal", len(ti), "{:d}")
+put("StatIotFirstShare", 100 * (ti["status"] == "unseen").mean(), "{:.0f}")
 
 # ------------------------------------------------------------------ write
 (HERE / "values.json").write_text(json.dumps(J, indent=1, default=float))

@@ -1,7 +1,7 @@
 {
  "upload_type": "software",
- "title": "ngids: temporal graph memory in streaming IoT intrusion detection, code and results for the P2 study (release p2-v1)",
- "description": "<p>Code and result files for the study <em>Does Temporal Graph Memory Detect Attacks or Remember Attackers? A Test-Time Memory Intervention for Streaming IoT Intrusion Detection</em>.</p><p>The release contains the pipeline (ngids/), the P2 experiment scripts (scripts/p2_*.py), the per-seed result files under results/P2/ (TON_IoT memory re-keying runs, IoT-23 carried-vs-reset memory runs, episode tables), and the two scripts that recompute every number, table and the figure in the paper from those files: scripts/p2_paper_values.py and scripts/p2_paper_figure.py. The rest of the repository (the P1 identity, neighbourhood and behaviour study) is included unchanged.</p><p>The datasets (TON_IoT, IoT-23) are not included; obtain them from their providers.</p><p>Licences: code under the MIT licence (LICENSE); result files under CC BY 4.0 (LICENSE-RESULTS.md).</p>",
+ "title": "ngids: temporal graph memory in streaming IoT intrusion detection, code and results for the P2 study (release p2-v2)",
+ "description": "<p>Code and result files for the study <em>Does Temporal Graph Memory Detect Attacks or Remember Attackers? A Test-Time Memory Intervention for Streaming IoT Intrusion Detection</em>.</p><p>The release contains the pipeline (ngids/), the P2 experiment scripts (scripts/p2_*.py), the per-seed result files under results/P2/ (TON_IoT memory re-keying runs, IoT-23 carried-vs-reset memory runs, episode tables), and the two scripts that recompute every number, table and the figure in the paper from those files: scripts/p2_paper_values.py and scripts/p2_paper_figure.py. The rest of the repository (the P1 identity, neighbourhood and behaviour study) is included unchanged.</p><p>Release p2-v2 extends p2-v1 with the activity-band sensitivity of the memory swap and the episode-status table (scripts/p2_paper_values.py); results are unchanged.</p><p>The datasets (TON_IoT, IoT-23) are not included; obtain them from their providers.</p><p>Licences: code under the MIT licence (LICENSE); result files under CC BY 4.0 (LICENSE-RESULTS.md).</p>",
  "creators": [
   {
    "name": "Amoako, Emmanuel Kwame",
@@ -20,6 +20,6 @@
  "license": "MIT",
  "access_right": "open",
  "language": "eng",
- "version": "p2-v1",
+ "version": "p2-v2",
  "notes": "AI assistance (Claude, Anthropic) was used for code generation and writing; the author checked the code and results and takes responsibility for them."
 }
